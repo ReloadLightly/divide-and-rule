@@ -1,0 +1,10 @@
+{
+  "frontier": "Can rewarding a first sale teach the supplier to return so often that the buyers learn to refuse?",
+  "studies": [
+    {"id":"m1","evidence":"docs/m1_report.md","claim":"Equal sharing raises uniform refusal, yet new suppliers can discover pre-existing holes in frozen policies.","limit":"Discovery is sufficient in a frozen probe. Formation during training remains open."},
+    {"id":"m2","evidence":"docs/h3_report.md","parent":"m1","claim":"Rotation harms standard panel generalization despite weaker familiar exploitation.","contrary":"Diverse supplier identities can end with identical actions. High exploration is inconclusive."},
+    {"id":"m3","evidence":"docs/m3_report.md","parent":"m2","claim":"Independent replay removes much of the live penalty. The largest live benefit occurs under fixed assignment.","limit":"Offers are endogenous to the donors."},
+    {"id":"m3b","evidence":"docs/m3b_report.md","parent":"m3","claim":"More early exposure reverses some strict signing preferences. Equal-count timing has no effect under constant exploration with aligned draws.","limit":"Response-independent paths after an endogenous first thousand markets."},
+    {"id":"m4","parent":"m3b","protocol":"docs/lab/m4_protocol.md","hypothesis":"H6 predicts lower terminal AA when the supplier receives immediate focal credit after a first sale.","alternatives":["entrenchment","discovery alone","one update dominates","continued feedback matters"],"status":"prospective"}
+  ]
+}

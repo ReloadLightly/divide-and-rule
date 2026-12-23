@@ -1,23 +1,23 @@
 # Research status
 
-2026-12-23 10:54 UTC · **M4 · development and precision planning**
+2026-12-23 11:01 UTC · **M4 · prospective protocol**
 
 ## Question and hypotheses
 
-Does a supplier learning from early sales entrench or reverse joint signing? Compare active and masked profit feedback, then isolate timing and the first joint action.
+Does supplier credit for repeated sales amplify an initial preference for signing? H6 predicts the opposite. A first sale can attract high-exploration encounters and help buyers escape. The sole primary comparison uses active minus masked credit through round 1,000 on final AA.
 
 ## Verified evidence
 
-[Baseline verification](docs/lab/baseline.md) passed through M3b, including all historical viewers and the 960-million-market study's deep audit. The new integer recount independently recovered M3's −4.4375 point interaction.
+The [baseline audit](docs/lab/baseline.md) and seven new development tests passed, including separate scalar learning, timing invariance, restart and worker equivalence. See the [protocol](docs/lab/m4_protocol.md) and [research memory](docs/lab/memory.json).
 
 ## Execution
 
-64/64 disjoint development blocks complete. Estimated 98.33% half-width 0.72 points at 1,000 blocks. M4 production 0/1,000, approximately nine minutes at the measured three-worker rate, excluding verification. M5 and M6 await new results.
+Production 0/1,000 blocks. 64 development blocks ran twice with identical hashes. Estimated generation 3–9 minutes, plus roughly 20–35 minutes for scalar validation at three workers. No M5 or M6 data.
 
 ## Obstacles
 
-No baseline defects. Remote Git requires network access outside the sandbox. Limited RAM favors three workers.
+No open technical blocker. The forced first event limits generalization to later encounters. The study separates timing from the total effect of the credit intervention.
 
 ## Next steps and recovery
 
-Recount with `.venv/bin/python scripts/lab_baseline.py`. Complete the independent simulator, test recovery and publish M4's prospective specification and implementation. Do not launch on production seeds before checking the remote tag.
+After verifying the public tag `m4-protocol-v1`, run `.venv/bin/python -m lab resume m4 --workers 3`. Publish `results/lab/m4/seal.json` and its shards before `.venv/bin/python -m lab analyze m4`, then run `.venv/bin/python -m lab validate m4 --deep`. Review the evidence before choosing M5.

@@ -1,0 +1,9 @@
+{
+  "id": "m4", "question": "Does early supplier credit after a first sale stabilize joint signing?",
+  "primary": "mixed/active-blind/AA", "direction": -1,
+  "blocks": 1000, "seed": 300000000, "bootstrap": 390000000, "draws": 20000,
+  "pairs": 20, "panel": 8, "rounds": 8000,
+  "sources": ["lab/reference.py", "lab/check_m4.py", "lab/audit.py", "tests/test_lab_m4.py"],
+  "arms": ["active","blind","once","refusal","blindR","base","early","late","earlyR","lateR","flatE","flatL"],
+  "landmarks": [2,10,50,200,1000,1001,2000,3001,4001,6000,8000]
+}
