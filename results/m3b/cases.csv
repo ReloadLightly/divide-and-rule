@@ -1,0 +1,11 @@
+case,block,pair,offer,selection,C,E,L
+0,0,0,9,anchor,RR,RR,RR
+1,0,4,6,anchor,AA,RR,AA
+2,0,4,6,escape,AA,RR,AA
+3,0,4,6,early_only,AA,RR,AA
+4,1,1,9,escape,AA,RR,AA
+5,1,1,9,early_only,AA,RR,AA
+6,9,0,9,entrench,RR,AA,RR
+7,9,0,9,late_only,RR,AA,RR
+8,40,0,6,entrench,RR,AA,RR
+9,40,0,6,late_only,RR,AA,RR

@@ -1,0 +1,27 @@
+Independent audit 50/800 blocks
+Independent audit 100/800 blocks
+Independent audit 150/800 blocks
+Independent audit 200/800 blocks
+Independent audit 250/800 blocks
+Independent audit 300/800 blocks
+Independent audit 350/800 blocks
+Independent audit 400/800 blocks
+Independent audit 450/800 blocks
+Independent audit 500/800 blocks
+Independent audit 550/800 blocks
+Independent audit 600/800 blocks
+Independent audit 650/800 blocks
+Independent audit 700/800 blocks
+Independent audit 750/800 blocks
+Independent audit 800/800 blocks
+{
+  "numerator": 1153,
+  "denominator": 4401,
+  "nonempty_blocks": 798,
+  "empty_draws": 0,
+  "mean": 0.26198591229266077,
+  "sd": 0.19374527196258,
+  "mcse": 0.00684992978137861,
+  "lo": 0.2485628549451602,
+  "hi": 0.2754429823599819
+}

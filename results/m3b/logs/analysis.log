@@ -1,0 +1,36 @@
+Wed Dec 23 10:16:35 UTC 2026
+training seal d0339a062cc01e84b773402af1b4174dfa7e1898 2026-12-23T11:14:52+01:00
+{
+  "budget": {
+    "blocks": 800,
+    "live_markets": 51200000,
+    "donor_markets": 51200000,
+    "panel_markets": 51200000,
+    "fork_markets": 806400000,
+    "total_markets": 960000000,
+    "heldout_matches": 972800,
+    "full_menu": 1824000,
+    "constant_checks": 12800
+  },
+  "primary": {
+    "orientation": "pooled",
+    "initial": "AA",
+    "comparison": "E-C",
+    "metric": "RR",
+    "numerator": 1153.0,
+    "denominator": 4401,
+    "mean": 0.26198591229266077,
+    "lo": 0.2485628549451602,
+    "hi": 0.2754429823599819,
+    "mcse": 0.006849929781378602,
+    "sd": 0.1937452719625798,
+    "normal_lo": 0.24856029662453039,
+    "normal_hi": 0.27541152796079116,
+    "nonempty_blocks": 798,
+    "empty_draws": 0,
+    "verdict": "support"
+  },
+  "bootstrap_draws": 20000,
+  "bootstrap_seed": 91000000
+}
+Wed Dec 23 10:17:28 UTC 2026
