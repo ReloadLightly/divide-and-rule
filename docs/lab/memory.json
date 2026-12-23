@@ -1,5 +1,5 @@
 {
-  "frontier": "Does a learning supplier find which buyers need early practice once the menu and initial history are unrestricted?",
+  "frontier": "Does feedback during the middle of training outweigh equally long and nearly exploration-matched feedback at the edges?",
   "studies": [
     {
       "id": "m1",
@@ -89,6 +89,24 @@
         "scored": "2dab5b7",
         "replayed": "293767b"
       }
+    },
+    {
+      "id": "m5",
+      "parent": "m4",
+      "status": "design",
+      "question": "When does the causal link from buyer responses back to offer selection create the fixed-training advantage?",
+      "hypothesis": "H7 predicts a larger fixed-minus-rotating panel gap with own feedback in the middle half than in the outer halves combined.",
+      "alternatives": [
+        "initial profit sorting persists",
+        "late matching dominates",
+        "only the marginal offer schedule matters",
+        "continuity across epochs is necessary"
+      ],
+      "basis": [
+        "docs/m3_retrospective.md",
+        "docs/lab/m4_report.md",
+        "docs/lab/experience.md"
+      ]
     }
   ],
   "methods": "docs/lab/method.md",

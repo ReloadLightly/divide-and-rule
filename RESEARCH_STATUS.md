@@ -1,23 +1,23 @@
 # Research status
 
-2026-12-23 11:51 UTC · **M4 · review complete, release prepared**
+2026-12-23 11:55 UTC · **M5 · selecting and implementing the feedback intervention**
 
 ## Question and hypotheses
 
-Does a supplier that learns from early profits entrench or reverse the first sale? H6 predicts fewer terminal joint signing preferences under immediate credit than under a temporary block on focal updates. The registered timing and first-action contrasts test other explanations.
+Which part of training makes feedback more valuable under fixed assignment than under rotation? H7 predicts a larger fixed advantage when buyers influence the supplier in the middle 4,000 rounds than when they influence it in the outer 4,000. Early selection, persistent sorting, and history-only explanations compete.
 
 ## Verified evidence
 
-H6 is supported. The first sale increased later signing by 23.33 points versus first refusal. Active credit versus a temporary mask reduced it by 20.425 points [−21.219, −19.644 in signed units]. [Review](docs/lab/m4_report.md), [paper](manuscript/paper.pdf) and [memory](docs/lab/memory.json) integrate the opposing effects. Full scalar audit `293767b` and fresh two-worker execution both agree with the three-worker seal.
+M4 is complete. All 1,000 blocks, 1,320 series and the alternate worker reconstruction agree. [Release](https://github.com/ReloadLightly/divide-and-rule/releases/tag/m4-v1.0) tag `d19664e` and three uploaded digests verified. M4 corrected the interpretation of visit totals. More early exposure can lead to fewer total visits. The new [theory](docs/lab/experience.md) motivates balancing opportunities for joint exploration.
 
 ## Execution
 
-M4 complete at 1,000/1,000 blocks for production, analysis, independent replay and alternate worker reconstruction. Verified 89 files, 80 plotted estimates, 240,000 viewer policies and a repeat PDF build. No active training.
+M5 production 0 blocks. Sample size and runtime await disjoint development benchmarks. M6 awaits M5. No active jobs.
 
 ## Obstacles
 
-Two verification interruptions recovered. The result concerns a first trial under ties at selected offers. A panel gain of 2.35 points is far smaller than the local gain.
+M4's tied first trial and selected offers limit transport. M5 will use an unrestricted menu and matched populations. Carryover can persist indefinitely, so retain the full state across switches.
 
 ## Next steps and recovery
 
-Check `m4-v1.0` and release asset digests. Reproduce with `make lab-verify STUDIES=m4` and `make paper`. Next compare explanations of the menu-wide effects with naturally competing offers and choose M5 from that evidence. M5 and M6 have no production data.
+Implement all feedback histories across three epochs and both assignment regimes. Verify the exposure and prefix identities and original-learner endpoints. Pilot, specify and publish before production. Resume with `.venv/bin/python -m lab status` and [the operating guide](docs/lab/operations.md).
