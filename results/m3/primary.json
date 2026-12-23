@@ -1,0 +1,23 @@
+{
+  "budget": {
+    "blocks": 800,
+    "live_markets": 102400000,
+    "replay_markets": 102400000,
+    "holdout_markets": 51200000,
+    "total_markets": 256000000,
+    "heldout_matches": 204800,
+    "full_menu": 384000
+  },
+  "primary": {
+    "comparison": "feedback",
+    "metric": "heldout",
+    "mean": -0.044375,
+    "lo": -0.0562109375,
+    "hi": -0.03298779296875004,
+    "sd": 0.16784234763856834,
+    "mcse": 0.005934123109275079,
+    "normal_lo": -0.05600566757400599,
+    "normal_hi": -0.032744332425994005,
+    "verdict": "support"
+  }
+}
