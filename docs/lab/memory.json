@@ -1,10 +1,87 @@
 {
-  "frontier": "Can rewarding a first sale teach the supplier to return so often that the buyers learn to refuse?",
+  "frontier": "How far can the first-sale feedback result extend beyond a tied initial supplier?",
   "studies": [
-    {"id":"m1","evidence":"docs/m1_report.md","claim":"Equal sharing raises uniform refusal, yet new suppliers can discover pre-existing holes in frozen policies.","limit":"Discovery is sufficient in a frozen probe. Formation during training remains open."},
-    {"id":"m2","evidence":"docs/h3_report.md","parent":"m1","claim":"Rotation harms standard panel generalization despite weaker familiar exploitation.","contrary":"Diverse supplier identities can end with identical actions. High exploration is inconclusive."},
-    {"id":"m3","evidence":"docs/m3_report.md","parent":"m2","claim":"Independent replay removes much of the live penalty. The largest live benefit occurs under fixed assignment.","limit":"Offers are endogenous to the donors."},
-    {"id":"m3b","evidence":"docs/m3b_report.md","parent":"m3","claim":"More early exposure reverses some strict signing preferences. Equal-count timing has no effect under constant exploration with aligned draws.","limit":"Response-independent paths after an endogenous first thousand markets."},
-    {"id":"m4","parent":"m3b","protocol":"docs/lab/m4_protocol.md","hypothesis":"H6 predicts lower terminal AA when the supplier receives immediate focal credit after a first sale.","alternatives":["entrenchment","discovery alone","one update dominates","continued feedback matters"],"status":"prospective"}
-  ]
+    {
+      "id": "m1",
+      "evidence": "docs/m1_report.md",
+      "claim": "Equal sharing raises uniform refusal, yet new suppliers can discover pre-existing holes in frozen policies.",
+      "limit": "Discovery is sufficient in a frozen probe. Formation during training remains open.",
+      "protocol": "docs/protocol.md",
+      "estimates": "results/contrasts.csv",
+      "question": "Can an agreement to share the proceeds protect two buyers?",
+      "hypothesis": "Sharing protects on a uniform menu. A familiar seller learns exploitable rows.",
+      "next": "Separate familiar exploitation and generalization via randomized supplier diversity.",
+      "status": "historical"
+    },
+    {
+      "id": "m2",
+      "evidence": "docs/h3_report.md",
+      "parent": "m1",
+      "claim": "Rotation harms standard panel generalization despite weaker familiar exploitation.",
+      "contrary": "Diverse supplier identities can end with identical actions. High exploration is inconclusive.",
+      "protocol": "docs/h3_protocol.md",
+      "estimates": "results/h3/summary.csv",
+      "question": "Does rotating suppliers improve transfer to unfamiliar suppliers?",
+      "hypothesis": "H3 predicted better transfer under rotation.",
+      "next": "Break feedback by replaying each live offer tape for a fresh pair.",
+      "status": "historical"
+    },
+    {
+      "id": "m3",
+      "evidence": "docs/m3_report.md",
+      "parent": "m2",
+      "claim": "Independent replay removes much of the live penalty. The largest live benefit occurs under fixed assignment.",
+      "limit": "Offers are endogenous to the donors.",
+      "protocol": "docs/m3_protocol.md",
+      "estimates": "results/m3/summary.csv",
+      "question": "How much does the rotation contrast change with independent replay?",
+      "hypothesis": "H4 predicted a negative rotation by feedback interaction.",
+      "contrary": "The live advantage is concentrated under fixed training. The rotating live versus replay interval includes zero.",
+      "next": "Manipulate exposure directly among strict signing pairs at selected offers.",
+      "status": "historical"
+    },
+    {
+      "id": "m3b",
+      "evidence": "docs/m3b_report.md",
+      "parent": "m3",
+      "claim": "More early exposure reverses some strict signing preferences. Equal-count timing has no effect under constant exploration with aligned draws.",
+      "limit": "Response-independent paths after an endogenous first thousand markets.",
+      "protocol": "docs/m3b_protocol.md",
+      "estimates": "results/m3b/summary.csv",
+      "question": "Can extra early practice reverse joint preference for signing?",
+      "hypothesis": "H5 predicted more strict joint refusal following added early visits.",
+      "next": "Move the intervention before preferences form and manipulate credit separately from timing.",
+      "status": "historical"
+    },
+    {
+      "id": "m4",
+      "parent": "m3b",
+      "protocol": "docs/lab/m4_protocol.md",
+      "hypothesis": "H6 predicts lower terminal AA when the supplier receives immediate focal credit after a first sale.",
+      "alternatives": [
+        "entrenchment",
+        "discovery alone",
+        "one update dominates",
+        "continued feedback matters"
+      ],
+      "status": "audited",
+      "question": "What does early supplier credit do to a joint vulnerability after a first sale?",
+      "tag": "m4-protocol-v1",
+      "training": "results/lab/m4/seal.json",
+      "analysis": "results/lab/m4/analysis.json",
+      "estimates": "results/lab/m4/summary.csv",
+      "theory": "docs/lab/experience.md",
+      "exploratory": [
+        "results/lab/m4/first_return.json",
+        "results/lab/m4/accounting.csv"
+      ],
+      "limit": "The first state is tied and every positive profit initially dominates. Focal offers were selected in earlier studies. Credit affects later visits and adaptation.",
+      "audit": "results/lab/m4/audit.json",
+      "decision": "support"
+    }
+  ],
+  "methods": "docs/lab/method.md",
+  "operations": "docs/lab/operations.md",
+  "literature": "docs/lab/literature.md",
+  "live": "RESEARCH_STATUS.md"
 }

@@ -1,0 +1,86 @@
+Wed Dec 23 11:07:41 UTC 2026
+2dab5b7d83faff6a8774ab648499f520d11bd4ac
+Reconstructed 1320 estimates, MCSEs and intervals from 1000 blocks.
+Replay 25/1000, 73s, ETA 2865s
+Replay 50/1000, 125s, ETA 2378s
+Replay 75/1000, 180s, ETA 2215s
+Replay 100/1000, 235s, ETA 2118s
+Replay 125/1000, 298s, ETA 2085s
+Replay 150/1000, 359s, ETA 2032s
+Wed Dec 23 11:15:17 UTC 2026
+4f534db34fad7dfa6e1930673f5bce1a0cab65dc
+Reconstructed 1320 estimates, MCSEs and intervals from 1000 blocks.
+Replay 25/1000, 0s, ETA 19s
+Replay 50/1000, 1s, ETA 13s
+Replay 75/1000, 1s, ETA 10s
+Replay 100/1000, 1s, ETA 9s
+Replay 125/1000, 1s, ETA 8s
+Replay 150/1000, 1s, ETA 8s
+Replay 175/1000, 24s, ETA 113s
+Replay 200/1000, 82s, ETA 328s
+Replay 225/1000, 147s, ETA 507s
+Replay 250/1000, 208s, ETA 625s
+Replay 275/1000, 284s, ETA 749s
+Replay 300/1000, 342s, ETA 797s
+Replay 325/1000, 399s, ETA 829s
+Replay 350/1000, 450s, ETA 836s
+Replay 375/1000, 496s, ETA 827s
+Replay 400/1000, 553s, ETA 830s
+Replay 425/1000, 608s, ETA 823s
+Replay 450/1000, 663s, ETA 811s
+Replay 475/1000, 718s, ETA 794s
+Replay 500/1000, 778s, ETA 778s
+Replay 525/1000, 833s, ETA 754s
+Replay 550/1000, 881s, ETA 721s
+Replay 575/1000, 945s, ETA 699s
+Replay 600/1000, 1020s, ETA 680s
+Wed Dec 23 11:32:38 UTC 2026
+External termination (status 143), resuming after validated receipts
+9c9d20c28e28b617ce5b789866f9d5fd2f49825a
+Reconstructed 1320 estimates, MCSEs and intervals from 1000 blocks.
+Replay 25/1000, 0s, ETA 9s
+Replay 50/1000, 0s, ETA 7s
+Replay 75/1000, 1s, ETA 7s
+Replay 100/1000, 1s, ETA 6s
+Replay 125/1000, 1s, ETA 6s
+Replay 150/1000, 1s, ETA 6s
+Replay 175/1000, 1s, ETA 6s
+Replay 200/1000, 1s, ETA 6s
+Replay 225/1000, 2s, ETA 5s
+Replay 250/1000, 2s, ETA 5s
+Replay 275/1000, 2s, ETA 5s
+Replay 300/1000, 2s, ETA 5s
+Replay 325/1000, 2s, ETA 5s
+Replay 350/1000, 2s, ETA 4s
+Replay 375/1000, 3s, ETA 4s
+Replay 400/1000, 3s, ETA 4s
+Replay 425/1000, 3s, ETA 4s
+Replay 450/1000, 3s, ETA 4s
+Replay 475/1000, 3s, ETA 4s
+Replay 500/1000, 3s, ETA 3s
+Replay 525/1000, 4s, ETA 3s
+Replay 550/1000, 4s, ETA 3s
+Replay 575/1000, 4s, ETA 3s
+Replay 600/1000, 4s, ETA 3s
+Replay 625/1000, 69s, ETA 41s
+Replay 650/1000, 121s, ETA 65s
+Replay 675/1000, 170s, ETA 82s
+Replay 700/1000, 219s, ETA 94s
+Replay 725/1000, 282s, ETA 107s
+Replay 750/1000, 332s, ETA 111s
+Replay 775/1000, 387s, ETA 112s
+Replay 800/1000, 439s, ETA 110s
+Replay 825/1000, 500s, ETA 106s
+Replay 850/1000, 562s, ETA 99s
+Replay 875/1000, 617s, ETA 88s
+Replay 900/1000, 676s, ETA 75s
+Replay 925/1000, 753s, ETA 61s
+Replay 950/1000, 835s, ETA 44s
+Replay 975/1000, 919s, ETA 24s
+All blocks independently replayed.
+{'analysis': 'a59fbbe9e41092627b23d87ab8facdd150f6df56b71d222b295b416f0f1c0e4e', 'sources': {'lab/reference.py': 'a0917cee0c0009e7e6e8c23ed1acc8a5436d6ff601f409fe2957152d545770f2', 'lab/audit.py': '3551321d465c1bf0a69473806107e1b863138d8bfffdde4a961f1b8a6928329d', 'lab/check_m4.py': 'f7da07dc7f66a9b06ec1cada6e1b3f52d09bc35bb9bd00cb8ed786a91a968bf9'}, 'blocks': 1000, 'series': 1320, 'resamples': 20000, 'scalar_replay': 1000}
+
+real	16m40.401s
+user	64m27.058s
+sys	0m12.848s
+Wed Dec 23 11:49:18 UTC 2026

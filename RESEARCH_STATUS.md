@@ -1,6 +1,6 @@
 # Research status
 
-2026-12-23 11:40 UTC · **M4 · testing the limits of the proposed mechanism**
+2026-12-23 11:49 UTC · **M4 · independent numerical audit complete**
 
 ## Question and hypotheses
 
@@ -8,16 +8,16 @@ Does a supplier that learns from early profits entrench or reverse the first sal
 
 ## Verified evidence
 
-A new [proof](docs/lab/experience.md) shows that strict joint refusal requires a joint refusal experience. Under equal sharing the signing analogue holds too. [Independent checks](scripts/check_m4_accounting.py) cover all 240,000 M4 terminal focal states. The [tests](tests/test_lab_integrity.py) enumerate short histories, verify a boundary with unequal sharing and match all updates in an untouched M3 development panel.
+[Full replay](results/lab/m4/audit.json) recovered every block, table digest, frozen policy, panel, landmark, schedule result, and all 1,320 series and bootstrap intervals. H6 is supported. Credit reduced strict AA by 20.425 points [19.644, 21.219 in magnitude]. Protocol `d68dce3`, training `76702eb`, scoring `2dab5b7`.
 
 ## Execution
 
-1,000/1,000 M4 blocks scored, at least 790/1,000 independently replayed. About eight minutes of replay remaining. M5 and M6 await review.
+Training, analysis and independent replay each complete for 1,000/1,000 blocks. A separate clean two-worker rebuild has passed 640/1,000, about 2–3 minutes to go. Reports and browser checks in progress.
 
 ## Obstacles
 
-Two process terminations left 168 and then 600 valid receipts. Rechecked sources, ledgers and receipt keys on resumption. The ETA in the log counts reused blocks. Estimates here use only recent throughput.
+The two interrupted replay attempts resumed with 168 and 600 validated receipts. Replay finished without numerical differences. No change to design or exclusions.
 
 ## Next steps and recovery
 
-Resume with `.venv/bin/python -m lab validate m4 --deep --workers 4` if interrupted. Finish the release checks and paper section, then assess successor hypotheses. Protocol `d68dce3`, seal `76702eb`, scoring `2dab5b7` and exploratory accounting `9c9d20c` remain unchanged.
+If needed, resume the worker comparison with `.venv/bin/python -m lab resume m4 --root .lab-work/reproduce-m4/out --work .lab-work/reproduce-m4/checkpoints --workers 2` and compare the seal. Then `make lab-report lab-check-viewer STUDY=m4` and `make paper`. Complete the scientific review and release before choosing M5.

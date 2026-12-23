@@ -1,0 +1,12 @@
+{
+  "analysis": "a59fbbe9e41092627b23d87ab8facdd150f6df56b71d222b295b416f0f1c0e4e",
+  "blocks": 1000,
+  "resamples": 20000,
+  "scalar_replay": 1000,
+  "series": 1320,
+  "sources": {
+    "lab/audit.py": "3551321d465c1bf0a69473806107e1b863138d8bfffdde4a961f1b8a6928329d",
+    "lab/check_m4.py": "f7da07dc7f66a9b06ec1cada6e1b3f52d09bc35bb9bd00cb8ed786a91a968bf9",
+    "lab/reference.py": "a0917cee0c0009e7e6e8c23ed1acc8a5436d6ff601f409fe2957152d545770f2"
+  }
+}
