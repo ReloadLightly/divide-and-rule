@@ -1,6 +1,6 @@
 # Research status
 
-2026-12-23 11:10 UTC · **M4 · statistical reconstruction complete, scalar replay running**
+2026-12-23 11:28 UTC · **M4 · halfway through independent scalar replication**
 
 ## Question and hypotheses
 
@@ -8,16 +8,16 @@ Does a supplier that learns from early profits entrench or reverse the first sal
 
 ## Verified evidence
 
-The [analysis](results/lab/m4/analysis.json) at `2dab5b7` followed public protocol `d68dce3` and training seal `76702eb`. Independent code reconstructed all 1,320 estimates and uncertainty intervals, including the −20.425 point primary difference. [Literature](docs/lab/literature.md) and [operating guide](docs/lab/operations.md) added.
+Registered `d68dce3`, sealed `76702eb` and scored `2dab5b7`. Independent checks reproduce all 1,320 estimates and intervals. New [exploratory accounting](results/lab/m4/accounting.csv) identifies effects at alternative offers. A separate [first-return calculation](results/lab/m4/first_return.json) locates 3,209 of 3,268 net lost joint signing preferences outside the set that could have switched on the very next visit. Both calculations passed a second implementation.
 
 ## Execution
 
-1,000/1,000 blocks scored. At least 60/1,000 independently simulated again. Estimated 40 minutes of replay remaining at the observed rate. No M5 or M6 production.
+1,000/1,000 M4 blocks scored. 500/1,000 independently simulated again. About 19 minutes remaining at the recent rate. No M5 or M6 production.
 
 ## Obstacles
 
-Full scalar replay is slower than the development timing under sustained load. Four workers fit local memory. A post-analysis decomposition suggests costs on other offers, pending additional verification.
+A terminated verification process left 168 completed receipts. Resumption checked the receipts and continued. The log ETA includes reused blocks and understates time remaining.
 
 ## Next steps and recovery
 
-If interrupted run `.venv/bin/python -m lab validate m4 --deep --workers 4`. It checks all ledgers before resuming matched replay receipts. Review the statistical and behavioral evidence separately, finish the report, then select M5.
+If interrupted run `.venv/bin/python -m lab validate m4 --deep --workers 4`. Recheck exploratory results with `.venv/bin/python scripts/check_m4_accounting.py`. Finish the review and paper section after replay, then weigh successor questions.
