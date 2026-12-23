@@ -1,6 +1,6 @@
 # Research status
 
-2026-12-23 12:03 UTC · **M5 · prospective protocol v1, awaiting verified publication**
+2026-12-23 12:07 UTC · **M5 · production in progress**
 
 ## Question and hypotheses
 
@@ -8,16 +8,16 @@ Which part of training makes feedback more valuable under fixed assignment than 
 
 ## Verified evidence
 
-M4 [release](https://github.com/ReloadLightly/divide-and-rule/releases/tag/m4-v1.0) verified. All 1,764 endpoints agree for 64 M5 development blocks. Independent from-zero replay of a complete pilot block, role-switch, identity, prefix isolation, seed and recovery tests passed. See the [design and competing predictions](docs/lab/m5_protocol.md).
+Protocol commit `200dd4f` and annotated `m5-protocol-v1` were checked remotely before execution. M4 is complete. The M5 development reader matched all 256 frozen policies and replayed 48 full trajectories, including both sources of profit.
 
 ## Execution
 
-Production 0/2,000. Projected 0.16-point primary half-width. About 6–12 minutes for generation on three workers, plus sealing, analysis and 40–90 minutes for full scalar replay. No M6 data.
+1,020/2,000 training blocks completed. About 3.5 minutes of generation left, then compression and seal checks. No outcome inspection. No M6 data.
 
 ## Obstacles
 
-No current blocker. Switching leaves learned values intact. The matched exploration calculation balances a reference probability, not realized visits.
+Memory is sufficient for three bounded workers. Browser testing waits until training finishes. The feedback schedules balance duration and a reference joint exploration probability while allowing prior states and individual exploration rates to vary.
 
 ## Next steps and recovery
 
-Verify remote main and peeled `m5-protocol-v1` match. Only then execute `.venv/bin/python -u -m lab resume m5 --workers 3`. Monitor progress only until publication of the complete training seal. Publish scoring and independent audit separately. See [operations](docs/lab/operations.md).
+If interrupted run `.venv/bin/python -u -m lab resume m5 --workers 3`. Verify the seal and publish all ordered training shards before scoring with `.venv/bin/python -m lab analyze m5`. See [methods](docs/lab/m5_protocol.md).

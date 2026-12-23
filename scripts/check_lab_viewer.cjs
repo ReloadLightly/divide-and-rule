@@ -71,6 +71,32 @@ for(const record of blocks()){
         assert.deepEqual([f.n,s],data.path[j]);
       }
     }
+    if(sid==="m5"){
+      const opposite=name[0]+(7-parseInt(name.slice(1),2)).toString(2).padStart(3,"0");
+      const peer=record.data[(i+8)%16].a[opposite];
+      assert.equal(sha(Buffer.from(result.all.map(f=>f.h))),data.offerDigest);
+      assert.equal(sha(Buffer.from(result.all.map(f=>f.action))),data.actionDigest);
+      for(const [stage,[a,z]] of [[0,1552],[1552,5552],[5552,8000]].entries()){
+        const own=name[stage+1]==="1";
+        const linked=(own?data:peer).path[stage];
+        const values=result.all.slice(a,z);
+        const counts=Array(15).fill(0);
+        let paid=0;
+        for(const f of values) {
+          ++counts[f.h];
+          assert.ok(f.flag.endsWith(own?"Own":"Peer"));
+          const offers=[100,650,800,1100],d=(f.action>>1)*offers[f.h>>2]+(f.action&1)*offers[f.h%4];
+          assert.equal(f.reward,d?d/2:1000);
+          paid+=d?1950-d:0;
+          if(own)assert.equal(f.profit,d?1950-d:0);
+        }
+        assert.deepEqual(counts,data.path[stage].counts);
+        assert.equal(paid,data.path[stage].profit);
+        assert.equal(values.reduce((v,f)=>v+f.profit,0),linked.profit);
+        const [x,y,r,s]=values.at(-1).v;
+        assert.equal(String(x===y||r===s?4:2*(x<y)+(r<s)),data.path[stage].pref[k]);
+      }
+    }
     n++;
   }
 }
