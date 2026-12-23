@@ -1,0 +1,8 @@
+Wed Dec 23 11:06:18 UTC 2026
+76702eb19e5a35348c5838f9201a77d716561ece
+{'endpoint': 'mixed/active-blind/AA', 'numerator': -3268.0, 'denominator': 16000.0, 'mean': -0.20425, 'lo': -0.2121875, 'hi': -0.1964375, 'coverage': 0.9833333333333333, 'sd': 0.10343542133324728, 'mcse': 0.0032709152215223167, 'nonempty': 1000, 'empty_draws': 0, 'decision': 'support'}
+
+real	0m40.720s
+user	0m40.660s
+sys	0m0.472s
+Wed Dec 23 11:06:58 UTC 2026
