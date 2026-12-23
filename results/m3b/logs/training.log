@@ -1,0 +1,182 @@
+Wed Dec 23 10:11:49 UTC 2026
+protocol d80e66cc1a39402236b4c979e3ce36cb1b1d7870 2026-12-23T11:11:30+01:00
+Validated 0/800 blocks | 4 workers | 960,000,000 markets pending
+saved 0000 | 1/800 blocks 0.12% | 1,200,000 markets | 2,136,933/s | elapsed 0.6s | ETA 449s | RSS 291 MiB | disk 0.2 MiB
+saved 0004 | 5/800 blocks 0.62% | 6,000,000 markets | 5,951,677/s | elapsed 1.0s | ETA 160s | RSS 322 MiB | disk 0.8 MiB
+saved 0008 | 10/800 blocks 1.25% | 12,000,000 markets | 8,666,358/s | elapsed 1.4s | ETA 109s | RSS 328 MiB | disk 1.6 MiB
+saved 0013 | 15/800 blocks 1.88% | 18,000,000 markets | 9,221,165/s | elapsed 2.0s | ETA 102s | RSS 348 MiB | disk 2.4 MiB
+saved 0016 | 20/800 blocks 2.50% | 24,000,000 markets | 7,965,219/s | elapsed 3.0s | ETA 118s | RSS 384 MiB | disk 3.1 MiB
+saved 0025 | 25/800 blocks 3.12% | 30,000,000 markets | 7,233,188/s | elapsed 4.1s | ETA 129s | RSS 384 MiB | disk 3.9 MiB
+saved 0030 | 30/800 blocks 3.75% | 36,000,000 markets | 7,476,924/s | elapsed 4.8s | ETA 124s | RSS 385 MiB | disk 4.7 MiB
+saved 0034 | 35/800 blocks 4.38% | 42,000,000 markets | 7,573,412/s | elapsed 5.5s | ETA 121s | RSS 385 MiB | disk 5.5 MiB
+saved 0038 | 40/800 blocks 5.00% | 48,000,000 markets | 7,283,966/s | elapsed 6.6s | ETA 125s | RSS 396 MiB | disk 6.3 MiB
+saved 0046 | 45/800 blocks 5.62% | 54,000,000 markets | 5,798,475/s | elapsed 9.3s | ETA 156s | RSS 453 MiB | disk 7.1 MiB
+saved 0049 | 50/800 blocks 6.25% | 60,000,000 markets | 5,305,551/s | elapsed 11.3s | ETA 170s | RSS 453 MiB | disk 7.9 MiB
+saved 0056 | 55/800 blocks 6.88% | 66,000,000 markets | 5,238,363/s | elapsed 12.6s | ETA 171s | RSS 450 MiB | disk 8.7 MiB
+saved 0060 | 60/800 blocks 7.50% | 72,000,000 markets | 5,274,131/s | elapsed 13.7s | ETA 168s | RSS 450 MiB | disk 9.4 MiB
+saved 0063 | 65/800 blocks 8.12% | 78,000,000 markets | 5,287,327/s | elapsed 14.8s | ETA 167s | RSS 452 MiB | disk 10.2 MiB
+saved 0069 | 70/800 blocks 8.75% | 84,000,000 markets | 5,384,587/s | elapsed 15.6s | ETA 163s | RSS 452 MiB | disk 11.0 MiB
+saved 0074 | 75/800 blocks 9.38% | 90,000,000 markets | 5,443,113/s | elapsed 16.5s | ETA 160s | RSS 456 MiB | disk 11.8 MiB
+saved 0078 | 80/800 blocks 10.00% | 96,000,000 markets | 5,636,208/s | elapsed 17.0s | ETA 153s | RSS 458 MiB | disk 12.6 MiB
+saved 0085 | 85/800 blocks 10.62% | 102,000,000 markets | 5,823,563/s | elapsed 17.5s | ETA 147s | RSS 458 MiB | disk 13.4 MiB
+saved 0089 | 90/800 blocks 11.25% | 108,000,000 markets | 5,988,604/s | elapsed 18.0s | ETA 142s | RSS 459 MiB | disk 14.2 MiB
+saved 0094 | 95/800 blocks 11.88% | 114,000,000 markets | 5,937,050/s | elapsed 19.2s | ETA 142s | RSS 469 MiB | disk 14.9 MiB
+saved 0099 | 100/800 blocks 12.50% | 120,000,000 markets | 6,027,918/s | elapsed 19.9s | ETA 139s | RSS 519 MiB | disk 15.7 MiB
+saved 0105 | 105/800 blocks 13.12% | 126,000,000 markets | 6,006,976/s | elapsed 21.0s | ETA 139s | RSS 544 MiB | disk 16.5 MiB
+saved 0109 | 110/800 blocks 13.75% | 132,000,000 markets | 5,877,040/s | elapsed 22.5s | ETA 141s | RSS 576 MiB | disk 17.3 MiB
+saved 0114 | 115/800 blocks 14.37% | 138,000,000 markets | 5,849,884/s | elapsed 23.6s | ETA 141s | RSS 576 MiB | disk 18.1 MiB
+saved 0119 | 120/800 blocks 15.00% | 144,000,000 markets | 5,945,672/s | elapsed 24.2s | ETA 137s | RSS 577 MiB | disk 18.9 MiB
+saved 0124 | 125/800 blocks 15.62% | 150,000,000 markets | 6,060,496/s | elapsed 24.8s | ETA 134s | RSS 577 MiB | disk 19.7 MiB
+saved 0129 | 130/800 blocks 16.25% | 156,000,000 markets | 6,154,138/s | elapsed 25.3s | ETA 131s | RSS 577 MiB | disk 20.5 MiB
+saved 0134 | 135/800 blocks 16.88% | 162,000,000 markets | 6,205,077/s | elapsed 26.1s | ETA 129s | RSS 579 MiB | disk 21.2 MiB
+saved 0139 | 140/800 blocks 17.50% | 168,000,000 markets | 6,319,253/s | elapsed 26.6s | ETA 125s | RSS 579 MiB | disk 22.0 MiB
+saved 0144 | 145/800 blocks 18.12% | 174,000,000 markets | 6,419,318/s | elapsed 27.1s | ETA 122s | RSS 578 MiB | disk 22.8 MiB
+saved 0149 | 150/800 blocks 18.75% | 180,000,000 markets | 6,508,690/s | elapsed 27.7s | ETA 120s | RSS 578 MiB | disk 23.6 MiB
+saved 0154 | 155/800 blocks 19.38% | 186,000,000 markets | 6,497,996/s | elapsed 28.6s | ETA 119s | RSS 580 MiB | disk 24.4 MiB
+saved 0160 | 160/800 blocks 20.00% | 192,000,000 markets | 6,568,887/s | elapsed 29.2s | ETA 117s | RSS 579 MiB | disk 25.2 MiB
+saved 0164 | 165/800 blocks 20.62% | 198,000,000 markets | 6,649,220/s | elapsed 29.8s | ETA 115s | RSS 580 MiB | disk 26.0 MiB
+saved 0169 | 170/800 blocks 21.25% | 204,000,000 markets | 6,702,060/s | elapsed 30.4s | ETA 113s | RSS 580 MiB | disk 26.8 MiB
+saved 0175 | 175/800 blocks 21.88% | 210,000,000 markets | 6,648,827/s | elapsed 31.6s | ETA 113s | RSS 583 MiB | disk 27.5 MiB
+saved 0180 | 180/800 blocks 22.50% | 216,000,000 markets | 6,695,463/s | elapsed 32.3s | ETA 111s | RSS 581 MiB | disk 28.3 MiB
+saved 0185 | 185/800 blocks 23.12% | 222,000,000 markets | 6,776,541/s | elapsed 32.8s | ETA 109s | RSS 582 MiB | disk 29.1 MiB
+saved 0189 | 190/800 blocks 23.75% | 228,000,000 markets | 6,858,500/s | elapsed 33.2s | ETA 107s | RSS 581 MiB | disk 29.9 MiB
+saved 0194 | 195/800 blocks 24.38% | 234,000,000 markets | 6,832,581/s | elapsed 34.2s | ETA 106s | RSS 583 MiB | disk 30.7 MiB
+saved 0199 | 200/800 blocks 25.00% | 240,000,000 markets | 6,905,369/s | elapsed 34.8s | ETA 104s | RSS 582 MiB | disk 31.5 MiB
+saved 0204 | 205/800 blocks 25.62% | 246,000,000 markets | 6,975,546/s | elapsed 35.3s | ETA 102s | RSS 582 MiB | disk 32.3 MiB
+saved 0209 | 210/800 blocks 26.25% | 252,000,000 markets | 7,046,401/s | elapsed 35.8s | ETA 100s | RSS 581 MiB | disk 33.1 MiB
+saved 0214 | 215/800 blocks 26.88% | 258,000,000 markets | 7,042,693/s | elapsed 36.6s | ETA 100s | RSS 583 MiB | disk 33.8 MiB
+saved 0219 | 220/800 blocks 27.50% | 264,000,000 markets | 7,099,151/s | elapsed 37.2s | ETA 98s | RSS 584 MiB | disk 34.6 MiB
+saved 0224 | 225/800 blocks 28.12% | 270,000,000 markets | 7,035,427/s | elapsed 38.4s | ETA 98s | RSS 583 MiB | disk 35.4 MiB
+saved 0228 | 230/800 blocks 28.75% | 276,000,000 markets | 7,069,610/s | elapsed 39.0s | ETA 97s | RSS 584 MiB | disk 36.2 MiB
+saved 0234 | 235/800 blocks 29.38% | 282,000,000 markets | 6,992,741/s | elapsed 40.3s | ETA 97s | RSS 587 MiB | disk 37.0 MiB
+saved 0241 | 240/800 blocks 30.00% | 288,000,000 markets | 7,027,821/s | elapsed 41.0s | ETA 96s | RSS 587 MiB | disk 37.8 MiB
+saved 0245 | 245/800 blocks 30.63% | 294,000,000 markets | 7,030,996/s | elapsed 41.8s | ETA 95s | RSS 610 MiB | disk 38.6 MiB
+saved 0249 | 250/800 blocks 31.25% | 300,000,000 markets | 7,080,534/s | elapsed 42.4s | ETA 93s | RSS 639 MiB | disk 39.4 MiB
+saved 0254 | 255/800 blocks 31.87% | 306,000,000 markets | 7,087,757/s | elapsed 43.2s | ETA 92s | RSS 642 MiB | disk 40.1 MiB
+saved 0260 | 260/800 blocks 32.50% | 312,000,000 markets | 7,127,339/s | elapsed 43.8s | ETA 91s | RSS 677 MiB | disk 40.9 MiB
+saved 0265 | 265/800 blocks 33.12% | 318,000,000 markets | 7,160,242/s | elapsed 44.4s | ETA 90s | RSS 707 MiB | disk 41.7 MiB
+saved 0269 | 270/800 blocks 33.75% | 324,000,000 markets | 7,177,245/s | elapsed 45.1s | ETA 89s | RSS 707 MiB | disk 42.5 MiB
+saved 0274 | 275/800 blocks 34.38% | 330,000,000 markets | 7,036,380/s | elapsed 46.9s | ETA 90s | RSS 709 MiB | disk 43.3 MiB
+saved 0280 | 280/800 blocks 35.00% | 336,000,000 markets | 7,060,316/s | elapsed 47.6s | ETA 88s | RSS 708 MiB | disk 44.1 MiB
+saved 0284 | 285/800 blocks 35.62% | 342,000,000 markets | 7,076,859/s | elapsed 48.3s | ETA 87s | RSS 708 MiB | disk 44.9 MiB
+saved 0289 | 290/800 blocks 36.25% | 348,000,000 markets | 7,113,696/s | elapsed 48.9s | ETA 86s | RSS 707 MiB | disk 45.6 MiB
+saved 0294 | 295/800 blocks 36.88% | 354,000,000 markets | 7,036,292/s | elapsed 50.3s | ETA 86s | RSS 709 MiB | disk 46.4 MiB
+saved 0299 | 300/800 blocks 37.50% | 360,000,000 markets | 7,089,666/s | elapsed 50.8s | ETA 85s | RSS 707 MiB | disk 47.2 MiB
+saved 0304 | 305/800 blocks 38.12% | 366,000,000 markets | 7,122,871/s | elapsed 51.4s | ETA 83s | RSS 708 MiB | disk 48.0 MiB
+saved 0309 | 310/800 blocks 38.75% | 372,000,000 markets | 7,166,782/s | elapsed 51.9s | ETA 82s | RSS 707 MiB | disk 48.8 MiB
+saved 0314 | 315/800 blocks 39.38% | 378,000,000 markets | 7,149,978/s | elapsed 52.9s | ETA 81s | RSS 709 MiB | disk 49.6 MiB
+saved 0318 | 320/800 blocks 40.00% | 384,000,000 markets | 7,200,989/s | elapsed 53.3s | ETA 80s | RSS 709 MiB | disk 50.4 MiB
+saved 0324 | 325/800 blocks 40.62% | 390,000,000 markets | 7,244,570/s | elapsed 53.8s | ETA 79s | RSS 708 MiB | disk 51.2 MiB
+saved 0328 | 330/800 blocks 41.25% | 396,000,000 markets | 7,279,723/s | elapsed 54.4s | ETA 77s | RSS 708 MiB | disk 51.9 MiB
+saved 0335 | 335/800 blocks 41.88% | 402,000,000 markets | 7,171,465/s | elapsed 56.1s | ETA 78s | RSS 723 MiB | disk 52.7 MiB
+saved 0340 | 340/800 blocks 42.50% | 408,000,000 markets | 7,159,530/s | elapsed 57.0s | ETA 77s | RSS 735 MiB | disk 53.5 MiB
+saved 0342 | 345/800 blocks 43.12% | 414,000,000 markets | 7,182,869/s | elapsed 57.6s | ETA 76s | RSS 761 MiB | disk 54.3 MiB
+saved 0349 | 350/800 blocks 43.75% | 420,000,000 markets | 7,125,034/s | elapsed 58.9s | ETA 76s | RSS 767 MiB | disk 55.1 MiB
+saved 0355 | 355/800 blocks 44.38% | 426,000,000 markets | 7,166,060/s | elapsed 59.4s | ETA 75s | RSS 766 MiB | disk 55.9 MiB
+saved 0358 | 360/800 blocks 45.00% | 432,000,000 markets | 7,210,224/s | elapsed 59.9s | ETA 73s | RSS 766 MiB | disk 56.6 MiB
+saved 0361 | 365/800 blocks 45.62% | 438,000,000 markets | 7,246,503/s | elapsed 60.4s | ETA 72s | RSS 765 MiB | disk 57.4 MiB
+saved 0369 | 370/800 blocks 46.25% | 444,000,000 markets | 7,233,585/s | elapsed 61.4s | ETA 71s | RSS 735 MiB | disk 58.2 MiB
+saved 0374 | 375/800 blocks 46.88% | 450,000,000 markets | 7,263,135/s | elapsed 62.0s | ETA 70s | RSS 734 MiB | disk 59.0 MiB
+saved 0379 | 380/800 blocks 47.50% | 456,000,000 markets | 7,282,164/s | elapsed 62.6s | ETA 69s | RSS 733 MiB | disk 59.8 MiB
+saved 0382 | 385/800 blocks 48.12% | 462,000,000 markets | 7,263,499/s | elapsed 63.6s | ETA 69s | RSS 732 MiB | disk 60.6 MiB
+saved 0389 | 390/800 blocks 48.75% | 468,000,000 markets | 7,225,471/s | elapsed 64.8s | ETA 68s | RSS 732 MiB | disk 61.4 MiB
+saved 0394 | 395/800 blocks 49.38% | 474,000,000 markets | 7,099,553/s | elapsed 66.8s | ETA 68s | RSS 733 MiB | disk 62.2 MiB
+saved 0398 | 400/800 blocks 50.00% | 480,000,000 markets | 7,066,426/s | elapsed 67.9s | ETA 68s | RSS 732 MiB | disk 62.9 MiB
+saved 0404 | 405/800 blocks 50.62% | 486,000,000 markets | 7,034,447/s | elapsed 69.1s | ETA 67s | RSS 725 MiB | disk 63.7 MiB
+saved 0409 | 410/800 blocks 51.25% | 492,000,000 markets | 6,961,807/s | elapsed 70.7s | ETA 67s | RSS 720 MiB | disk 64.5 MiB
+saved 0414 | 415/800 blocks 51.88% | 498,000,000 markets | 6,916,725/s | elapsed 72.0s | ETA 67s | RSS 717 MiB | disk 65.3 MiB
+saved 0418 | 420/800 blocks 52.50% | 504,000,000 markets | 6,888,896/s | elapsed 73.2s | ETA 66s | RSS 718 MiB | disk 66.1 MiB
+saved 0424 | 425/800 blocks 53.12% | 510,000,000 markets | 6,900,269/s | elapsed 73.9s | ETA 65s | RSS 717 MiB | disk 66.9 MiB
+saved 0429 | 430/800 blocks 53.75% | 516,000,000 markets | 6,856,828/s | elapsed 75.3s | ETA 65s | RSS 717 MiB | disk 67.7 MiB
+saved 0434 | 435/800 blocks 54.37% | 522,000,000 markets | 6,846,158/s | elapsed 76.2s | ETA 64s | RSS 719 MiB | disk 68.5 MiB
+saved 0439 | 440/800 blocks 55.00% | 528,000,000 markets | 6,884,693/s | elapsed 76.7s | ETA 63s | RSS 718 MiB | disk 69.2 MiB
+saved 0444 | 445/800 blocks 55.62% | 534,000,000 markets | 6,917,704/s | elapsed 77.2s | ETA 62s | RSS 718 MiB | disk 70.0 MiB
+saved 0449 | 450/800 blocks 56.25% | 540,000,000 markets | 6,886,916/s | elapsed 78.4s | ETA 61s | RSS 718 MiB | disk 70.8 MiB
+saved 0454 | 455/800 blocks 56.88% | 546,000,000 markets | 6,845,548/s | elapsed 79.8s | ETA 60s | RSS 718 MiB | disk 71.6 MiB
+saved 0459 | 460/800 blocks 57.50% | 552,000,000 markets | 6,793,603/s | elapsed 81.3s | ETA 60s | RSS 719 MiB | disk 72.4 MiB
+saved 0464 | 465/800 blocks 58.13% | 558,000,000 markets | 6,779,948/s | elapsed 82.3s | ETA 59s | RSS 718 MiB | disk 73.2 MiB
+saved 0467 | 470/800 blocks 58.75% | 564,000,000 markets | 6,755,591/s | elapsed 83.5s | ETA 59s | RSS 718 MiB | disk 74.0 MiB
+saved 0474 | 475/800 blocks 59.38% | 570,000,000 markets | 6,752,980/s | elapsed 84.4s | ETA 58s | RSS 718 MiB | disk 74.7 MiB
+saved 0479 | 480/800 blocks 60.00% | 576,000,000 markets | 6,685,687/s | elapsed 86.2s | ETA 57s | RSS 720 MiB | disk 75.5 MiB
+saved 0483 | 485/800 blocks 60.62% | 582,000,000 markets | 6,674,665/s | elapsed 87.2s | ETA 57s | RSS 718 MiB | disk 76.3 MiB
+saved 0489 | 490/800 blocks 61.25% | 588,000,000 markets | 6,668,995/s | elapsed 88.2s | ETA 56s | RSS 718 MiB | disk 77.1 MiB
+saved 0492 | 495/800 blocks 61.88% | 594,000,000 markets | 6,633,386/s | elapsed 89.5s | ETA 55s | RSS 718 MiB | disk 77.9 MiB
+saved 0498 | 500/800 blocks 62.50% | 600,000,000 markets | 6,568,640/s | elapsed 91.3s | ETA 55s | RSS 719 MiB | disk 78.7 MiB
+saved 0507 | 505/800 blocks 63.12% | 606,000,000 markets | 6,541,487/s | elapsed 92.6s | ETA 54s | RSS 720 MiB | disk 79.5 MiB
+saved 0511 | 510/800 blocks 63.75% | 612,000,000 markets | 6,562,696/s | elapsed 93.3s | ETA 53s | RSS 719 MiB | disk 80.3 MiB
+saved 0514 | 515/800 blocks 64.38% | 618,000,000 markets | 6,591,160/s | elapsed 93.8s | ETA 52s | RSS 719 MiB | disk 81.0 MiB
+saved 0518 | 520/800 blocks 65.00% | 624,000,000 markets | 6,620,445/s | elapsed 94.3s | ETA 51s | RSS 718 MiB | disk 81.8 MiB
+saved 0524 | 525/800 blocks 65.62% | 630,000,000 markets | 6,619,788/s | elapsed 95.2s | ETA 50s | RSS 722 MiB | disk 82.6 MiB
+saved 0530 | 530/800 blocks 66.25% | 636,000,000 markets | 6,636,531/s | elapsed 95.8s | ETA 49s | RSS 752 MiB | disk 83.4 MiB
+saved 0534 | 535/800 blocks 66.88% | 642,000,000 markets | 6,650,593/s | elapsed 96.5s | ETA 48s | RSS 777 MiB | disk 84.2 MiB
+saved 0539 | 540/800 blocks 67.50% | 648,000,000 markets | 6,668,607/s | elapsed 97.2s | ETA 47s | RSS 785 MiB | disk 85.0 MiB
+saved 0544 | 545/800 blocks 68.12% | 654,000,000 markets | 6,688,613/s | elapsed 97.8s | ETA 46s | RSS 786 MiB | disk 85.8 MiB
+saved 0549 | 550/800 blocks 68.75% | 660,000,000 markets | 6,719,886/s | elapsed 98.2s | ETA 45s | RSS 785 MiB | disk 86.6 MiB
+saved 0554 | 555/800 blocks 69.38% | 666,000,000 markets | 6,745,398/s | elapsed 98.7s | ETA 44s | RSS 785 MiB | disk 87.3 MiB
+saved 0559 | 560/800 blocks 70.00% | 672,000,000 markets | 6,765,687/s | elapsed 99.3s | ETA 43s | RSS 784 MiB | disk 88.1 MiB
+saved 0564 | 565/800 blocks 70.62% | 678,000,000 markets | 6,775,090/s | elapsed 100.1s | ETA 42s | RSS 785 MiB | disk 88.9 MiB
+saved 0569 | 570/800 blocks 71.25% | 684,000,000 markets | 6,800,723/s | elapsed 100.6s | ETA 41s | RSS 784 MiB | disk 89.7 MiB
+saved 0574 | 575/800 blocks 71.88% | 690,000,000 markets | 6,807,351/s | elapsed 101.4s | ETA 40s | RSS 785 MiB | disk 90.5 MiB
+saved 0579 | 580/800 blocks 72.50% | 696,000,000 markets | 6,822,654/s | elapsed 102.0s | ETA 39s | RSS 784 MiB | disk 91.3 MiB
+saved 0585 | 585/800 blocks 73.12% | 702,000,000 markets | 6,807,733/s | elapsed 103.1s | ETA 38s | RSS 785 MiB | disk 92.1 MiB
+saved 0589 | 590/800 blocks 73.75% | 708,000,000 markets | 6,825,277/s | elapsed 103.7s | ETA 37s | RSS 784 MiB | disk 92.9 MiB
+saved 0594 | 595/800 blocks 74.38% | 714,000,000 markets | 6,829,305/s | elapsed 104.5s | ETA 36s | RSS 785 MiB | disk 93.6 MiB
+saved 0599 | 600/800 blocks 75.00% | 720,000,000 markets | 6,831,559/s | elapsed 105.4s | ETA 35s | RSS 784 MiB | disk 94.4 MiB
+saved 0604 | 605/800 blocks 75.62% | 726,000,000 markets | 6,819,309/s | elapsed 106.5s | ETA 34s | RSS 784 MiB | disk 95.2 MiB
+saved 0610 | 610/800 blocks 76.25% | 732,000,000 markets | 6,810,713/s | elapsed 107.5s | ETA 33s | RSS 787 MiB | disk 96.0 MiB
+saved 0614 | 615/800 blocks 76.88% | 738,000,000 markets | 6,802,147/s | elapsed 108.5s | ETA 33s | RSS 786 MiB | disk 96.8 MiB
+saved 0619 | 620/800 blocks 77.50% | 744,000,000 markets | 6,796,859/s | elapsed 109.5s | ETA 32s | RSS 787 MiB | disk 97.6 MiB
+saved 0623 | 625/800 blocks 78.12% | 750,000,000 markets | 6,797,483/s | elapsed 110.3s | ETA 31s | RSS 786 MiB | disk 98.4 MiB
+saved 0632 | 630/800 blocks 78.75% | 756,000,000 markets | 6,794,358/s | elapsed 111.3s | ETA 30s | RSS 789 MiB | disk 99.1 MiB
+saved 0633 | 635/800 blocks 79.38% | 762,000,000 markets | 6,808,628/s | elapsed 111.9s | ETA 29s | RSS 788 MiB | disk 99.9 MiB
+saved 0640 | 640/800 blocks 80.00% | 768,000,000 markets | 6,820,188/s | elapsed 112.6s | ETA 28s | RSS 788 MiB | disk 100.7 MiB
+saved 0643 | 645/800 blocks 80.62% | 774,000,000 markets | 6,809,219/s | elapsed 113.7s | ETA 27s | RSS 787 MiB | disk 101.5 MiB
+saved 0650 | 650/800 blocks 81.25% | 780,000,000 markets | 6,748,428/s | elapsed 115.6s | ETA 27s | RSS 788 MiB | disk 102.3 MiB
+saved 0655 | 655/800 blocks 81.88% | 786,000,000 markets | 6,750,052/s | elapsed 116.4s | ETA 26s | RSS 787 MiB | disk 103.1 MiB
+saved 0659 | 660/800 blocks 82.50% | 792,000,000 markets | 6,714,743/s | elapsed 117.9s | ETA 25s | RSS 787 MiB | disk 103.9 MiB
+saved 0664 | 665/800 blocks 83.12% | 798,000,000 markets | 6,690,714/s | elapsed 119.3s | ETA 24s | RSS 787 MiB | disk 104.7 MiB
+saved 0669 | 670/800 blocks 83.75% | 804,000,000 markets | 6,679,935/s | elapsed 120.4s | ETA 23s | RSS 787 MiB | disk 105.5 MiB
+saved 0674 | 675/800 blocks 84.38% | 810,000,000 markets | 6,660,129/s | elapsed 121.6s | ETA 23s | RSS 787 MiB | disk 106.2 MiB
+saved 0680 | 680/800 blocks 85.00% | 816,000,000 markets | 6,634,563/s | elapsed 123.0s | ETA 22s | RSS 788 MiB | disk 107.0 MiB
+saved 0684 | 685/800 blocks 85.62% | 822,000,000 markets | 6,625,864/s | elapsed 124.1s | ETA 21s | RSS 788 MiB | disk 107.8 MiB
+saved 0688 | 690/800 blocks 86.25% | 828,000,000 markets | 6,612,221/s | elapsed 125.2s | ETA 20s | RSS 787 MiB | disk 108.6 MiB
+saved 0694 | 695/800 blocks 86.88% | 834,000,000 markets | 6,591,493/s | elapsed 126.5s | ETA 19s | RSS 787 MiB | disk 109.4 MiB
+saved 0700 | 700/800 blocks 87.50% | 840,000,000 markets | 6,556,431/s | elapsed 128.1s | ETA 18s | RSS 664 MiB | disk 110.2 MiB
+saved 0705 | 705/800 blocks 88.12% | 846,000,000 markets | 6,566,337/s | elapsed 128.8s | ETA 17s | RSS 668 MiB | disk 111.0 MiB
+saved 0708 | 710/800 blocks 88.75% | 852,000,000 markets | 6,544,958/s | elapsed 130.2s | ETA 17s | RSS 667 MiB | disk 111.7 MiB
+saved 0713 | 715/800 blocks 89.38% | 858,000,000 markets | 6,564,894/s | elapsed 130.7s | ETA 16s | RSS 675 MiB | disk 112.5 MiB
+saved 0720 | 720/800 blocks 90.00% | 864,000,000 markets | 6,574,745/s | elapsed 131.4s | ETA 15s | RSS 679 MiB | disk 113.3 MiB
+saved 0725 | 725/800 blocks 90.62% | 870,000,000 markets | 6,597,205/s | elapsed 131.9s | ETA 14s | RSS 679 MiB | disk 114.1 MiB
+saved 0729 | 730/800 blocks 91.25% | 876,000,000 markets | 6,621,806/s | elapsed 132.3s | ETA 13s | RSS 678 MiB | disk 114.9 MiB
+saved 0734 | 735/800 blocks 91.88% | 882,000,000 markets | 6,639,324/s | elapsed 132.8s | ETA 12s | RSS 678 MiB | disk 115.7 MiB
+saved 0739 | 740/800 blocks 92.50% | 888,000,000 markets | 6,636,795/s | elapsed 133.8s | ETA 11s | RSS 695 MiB | disk 116.5 MiB
+saved 0744 | 745/800 blocks 93.12% | 894,000,000 markets | 6,647,842/s | elapsed 134.5s | ETA 10s | RSS 694 MiB | disk 117.3 MiB
+saved 0748 | 750/800 blocks 93.75% | 900,000,000 markets | 6,654,500/s | elapsed 135.2s | ETA 9s | RSS 694 MiB | disk 118.0 MiB
+saved 0753 | 755/800 blocks 94.38% | 906,000,000 markets | 6,628,288/s | elapsed 136.7s | ETA 8s | RSS 693 MiB | disk 118.8 MiB
+saved 0759 | 760/800 blocks 95.00% | 912,000,000 markets | 6,632,554/s | elapsed 137.5s | ETA 7s | RSS 692 MiB | disk 119.6 MiB
+saved 0765 | 765/800 blocks 95.62% | 918,000,000 markets | 6,607,721/s | elapsed 138.9s | ETA 6s | RSS 695 MiB | disk 120.4 MiB
+saved 0770 | 770/800 blocks 96.25% | 924,000,000 markets | 6,626,615/s | elapsed 139.4s | ETA 5s | RSS 694 MiB | disk 121.2 MiB
+saved 0773 | 775/800 blocks 96.88% | 930,000,000 markets | 6,636,476/s | elapsed 140.1s | ETA 5s | RSS 693 MiB | disk 122.0 MiB
+saved 0778 | 780/800 blocks 97.50% | 936,000,000 markets | 6,658,849/s | elapsed 140.6s | ETA 4s | RSS 694 MiB | disk 122.8 MiB
+saved 0784 | 785/800 blocks 98.12% | 942,000,000 markets | 6,664,602/s | elapsed 141.3s | ETA 3s | RSS 698 MiB | disk 123.6 MiB
+saved 0789 | 790/800 blocks 98.75% | 948,000,000 markets | 6,687,973/s | elapsed 141.7s | ETA 2s | RSS 698 MiB | disk 124.3 MiB
+saved 0794 | 795/800 blocks 99.38% | 954,000,000 markets | 6,710,893/s | elapsed 142.2s | ETA 1s | RSS 696 MiB | disk 125.1 MiB
+saved 0799 | 800/800 blocks 100.00% | 960,000,000 markets | 6,734,211/s | elapsed 142.6s | ETA 0s | RSS 714 MiB | disk 125.9 MiB
+Verified and archived 50/800 blocks
+Verified and archived 100/800 blocks
+Verified and archived 150/800 blocks
+Verified and archived 200/800 blocks
+Verified and archived 250/800 blocks
+Verified and archived 300/800 blocks
+Verified and archived 350/800 blocks
+Verified and archived 400/800 blocks
+Verified and archived 450/800 blocks
+Verified and archived 500/800 blocks
+Verified and archived 550/800 blocks
+Verified and archived 600/800 blocks
+Verified and archived 650/800 blocks
+Verified and archived 700/800 blocks
+Verified and archived 750/800 blocks
+Verified and archived 800/800 blocks
+Sealed 800 blocks | 960,000,000 markets
+Wed Dec 23 10:14:45 UTC 2026
