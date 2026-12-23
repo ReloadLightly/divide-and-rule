@@ -1,0 +1,18 @@
+{
+  "defaults": {
+    "groups": 300, "rounds": 8000, "gain": 0.08, "start": 0.6, "floor": 0.02,
+    "first_seed": 100001, "rng": "python", "method": "mc",
+    "regimes": ["required", "optional"], "percent": [50,45,40,35,30,25,20,15,10,5,0]
+  },
+  "studies": {
+    "parity": {"first_seed": 1, "rng": "mulberry"},
+    "replication": {},
+    "short": {"rounds": 2000, "regimes": ["required"], "percent": [50]},
+    "long": {"rounds": 32000, "regimes": ["required"], "percent": [50]},
+    "slow": {"gain": 0.02, "regimes": ["required"], "percent": [50]},
+    "fast": {"gain": 0.2, "regimes": ["required"], "percent": [50]},
+    "low_explore": {"start": 0.15, "floor": 0.005, "regimes": ["required"], "percent": [50]},
+    "high_explore": {"start": 0.9, "floor": 0.10, "regimes": ["required"], "percent": [50]},
+    "q": {"method": "q", "regimes": ["optional"], "percent": [50]}
+  }
+}
