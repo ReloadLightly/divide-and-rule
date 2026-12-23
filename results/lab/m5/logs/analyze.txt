@@ -1,0 +1,8 @@
+Wed Dec 23 12:12:40 UTC 2026
+4f63ac1146448ec30c62f0b79e642c48e4ade816
+{'endpoint': 'gap/mid-outer/panel', 'numerator': 44.75, 'denominator': 32000.0, 'mean': 0.0013984375, 'lo': -7.8125e-06, 'hi': 0.00276953125, 'coverage': 0.9833333333333333, 'sd': 0.02599754879224571, 'mcse': 0.0005813228634782896, 'nonempty': 2000, 'empty_draws': 0, 'decision': 'inconclusive'}
+
+real	2m53.569s
+user	2m50.569s
+sys	0m1.590s
+Wed Dec 23 12:15:34 UTC 2026
