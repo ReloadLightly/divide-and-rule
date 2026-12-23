@@ -1,0 +1,17 @@
+{
+  "blocks": 800,
+  "pairs_per_block": 8,
+  "episodes_per_agent": 8000,
+  "sharing": 0.5,
+  "gain": 0.08,
+  "start": 0.60,
+  "floor": 0.02,
+  "first_seed": 20000000,
+  "development_base": 30000000,
+  "streams_per_block": 128,
+  "bootstrap_seed": 31000000,
+  "bootstrap_draws": 20000,
+  "history_shard_blocks": 100,
+  "focal_offers": [[650, 650], [650, 800], [800, 650]],
+  "persistence_visits": 20
+}
