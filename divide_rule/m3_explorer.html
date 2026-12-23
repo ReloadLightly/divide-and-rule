@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Same offers, different learners · Divide and Rule</title>
+<style>
+:root{color-scheme:dark;--sky:#5fe5fa;--amber:#ffb17a;--blue:#8aabff;--ink:#f1f6ff;--muted:#aec3de;--line:#2a415d;--panel:#14253e;--bg:#0b1527}
+*{box-sizing:border-box}
+body{margin:0 auto;padding:34px 4vw 58px;max-width:1270px;background:var(--bg);color:var(--ink);font:16px/1.48 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+h1,h2,h3,p{margin:0 0 8px}h1{font-size:clamp(30px,4vw,46px);letter-spacing:-.04em;line-height:1.1}h2{font-size:21px;letter-spacing:-.02em}
+.kicker{color:var(--sky);text-transform:uppercase;font-size:12px;font-weight:720;letter-spacing:.18em;margin-bottom:12px}
+h3{font-size:16px}p,small,label,.muted{color:var(--muted)}label,small{font-size:13px}
+p{max-width:78ch}section,header{padding:19px 0;border-bottom:1px solid var(--line)}
+header{padding-top:0}button,select,input{background:var(--panel);border:1px solid #3a5472;color:var(--ink);border-radius:6px;padding:7px 10px;min-height:38px;font:inherit;max-width:100%}
+button,select{cursor:pointer}button:hover,button[aria-pressed=true]{border-color:var(--sky)}button:disabled{opacity:.4;cursor:default}
+:focus-visible{outline:2px solid var(--sky);outline-offset:2px}
+label input,label select{display:block;margin-top:4px;font-size:16px}input[type=number]{width:88px}
+.row,.heading,.controls{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.heading{justify-content:space-between}.heading h2{margin:0}.controls{align-items:end;gap:16px}.spacer{flex:1}
+.controls label:last-child{max-width:100%}
+.sky,.rr{color:var(--sky)}.warm,.aa{color:var(--amber)}.blue{color:var(--blue)}
+#slider{width:100%;accent-color:var(--sky);margin:0;padding:0;display:block;cursor:pointer}
+#strip{display:grid;grid-template-columns:repeat(9,1fr);gap:5px;margin:8px 0 16px}
+#strip button{padding:6px 2px;font-size:13px;font-weight:600;background:transparent;border:1px solid var(--line)}
+#strip button[aria-pressed=true]{background:var(--panel);border-color:var(--sky)}
+#strip span{display:block;color:var(--muted);font-size:12px;font-weight:400}
+#strip em{font-style:normal;font-size:12px;display:inline-block;margin:0 3px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+article{border-radius:9px;background:var(--panel);padding:16px 18px;min-width:0}
+.vals{display:grid;grid-template-columns:1.3fr repeat(3,1fr);text-align:right;align-items:baseline;gap:6px;font-size:15px}
+.vals span:nth-child(4n+1){text-align:left}
+.banner{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.banner strong{font-size:26px;letter-spacing:-.04em}
+hr{border:0;border-top:1px solid var(--line);margin:12px 0}
+#chart{margin:10px 0 0;width:100%;display:block}
+#spot{margin-top:13px}.small{font-size:13px;color:var(--muted)}
+#tournament{display:grid;grid-template-columns:repeat(8,1fr);gap:6px;margin:12px 0}
+#tournament button{padding:8px 0;font-size:13px}#tournament span{display:block}
+#policy{display:grid;grid-template-columns:repeat(5,1fr);gap:7px;margin:12px 0}
+#policy button{font-size:14px;font-weight:650;text-align:left;padding:10px 12px;background:var(--panel)}
+#policy div{display:flex;justify-content:space-between;gap:6px;margin-bottom:5px}
+#policy span{font-size:12px;margin-right:6px}#policy small{font-weight:400;font-size:12px}
+.error{color:var(--amber);font-weight:700}footer{padding-top:16px;font-size:13px;color:var(--muted)}
+@media(max-width:810px){body{padding:20px 4vw}#strip{grid-template-columns:repeat(5,1fr)}#strip button{font-size:11px}#strip button:nth-child(n+6){display:none}
+.two{grid-template-columns:1fr}#policy{grid-template-columns:repeat(3,1fr)}#policy button{padding:8px 6px;font-size:13px}
+#policy div{flex-wrap:wrap}#tournament{grid-template-columns:repeat(4,1fr)}
+.controls{gap:10px}select{max-width:90vw}#chart{height:160px}article{padding:12px}.vals{font-size:14px}}
+@media(max-width:490px){#policy{grid-template-columns:1fr 1fr}#strip{gap:3px}.controls label:last-child{width:100%}#example{width:100%}.spacer{display:none}.heading{gap:7px}}
+</style>
+<header>
+<div class="kicker">Divide and Rule &nbsp; / &nbsp; M3 &nbsp; · &nbsp; Learning histories</div>
+<h1>Same offers, different learners</h1>
+<p>Watch two buyer pairs respond to an identical sequence. Live buyers can influence future offers. The replay pair receives its offers from a recording.</p>
+</header>
+<main>
+<section class="controls">
+<label>Block<input id="block" type="number" min="0" max="799" value="0"></label>
+<label>Pair<select id="pair"></select></label>
+<label>Donor assignment<select id="regime"><option value="A">Fixed · A / C</option><option value="B" selected>Rotating · B / D</option></select></label>
+<label>Selected histories<select id="example"></select></label>
+</section>
+<div id="status" role="status"></div>
+<section>
+<div class="heading"><h2 id="headline"></h2><div class="row">
+<button id="back" aria-label="Previous round">−1</button>
+<label for="round">Round</label><input type="number" id="round" value="1" min="1" max="8000">
+<button id="next" aria-label="Next round">+1</button></div></div>
+<input id="slider" type="range" min="1" max="8000" value="1" aria-label="Training round">
+<div class="small">Round · offer · observed actions in live / replay order. R means refuse and A means sign.</div>
+<div id="strip"></div>
+<div id="cards" class="two"></div>
+<div class="small" style="margin-top:9px">Values after the current update. A dot (•) marks a random exploration draw. Each buyer receives half of total accepted payments, or 1,000 on joint refusal.</div>
+</section>
+<section>
+<div class="heading"><h2>Learning at one offer</h2><div class="row"><label for="focusOffer">Track</label><select id="focusOffer"></select></div></div>
+<div id="spot"></div>
+<svg id="chart" viewBox="0 0 1000 195" role="img" aria-label="Mean across the two buyer value differences at visits to the selected offer"></svg>
+<div class="heading"><div class="small"><b class="sky">Live</b> &nbsp; <b class="warm">Replay</b> &nbsp; • &nbsp; Mean Q(sign) − Q(refuse) for two buyers. Steps mark visits.</div>
+<div class="row"><button id="prevVisit">Previous visit</button><button id="nextVisit">Next visit</button></div></div>
+</section>
+<section>
+<div class="heading"><h2>Frozen policies across all 15 deals</h2><small>Choose a deal to inspect its history</small></div>
+<div id="policy"></div>
+<div id="payoffs"></div>
+</section>
+<section>
+<div class="heading"><h2>Independent suppliers</h2><div id="score"></div></div>
+<div id="tournament"></div>
+<p class="small">Each supplier keeps one vote, including identical offers. These decisions are frozen after 8,000 markets.</p>
+</section>
+</main>
+<footer class="heading"><span>Offline reconstruction · M3 protocol v1 · No network needed</span><button id="download">Save 8,000 rounds as CSV</button></footer>
+<script>
+/*ENGINE*/
+const examples=/*EXAMPLES*/;
+const published=atob("/*ARCHIVE*/");
+const el=id=>document.getElementById(id);
+const num=x=>x.toLocaleString("en-US"), price=k=>menu[k].join(" / ");
+const decisions=["RR","RA","AR","AA"], letter=a=>a?"A":"R";
+const code=c=>'<b class="'+(c===0?'rr':'aa')+'">'+decisions[c]+'</b>';
+const options=items=>items.map((x,i)=>'<option value="'+i+'">'+x+'</option>').join("");
+const integer=id=>Math.min(+el(id).max,Math.max(+el(id).min,Math.round(+el(id).value)||0));
+
+let current, panel, times, t, block, id, pair, focus;
+const compact=()=>window.innerWidth<=810;
+el("pair").innerHTML=options(Array.from({length:8},(_,i)=>"P"+i));
+el("focusOffer").innerHTML=options(menu.map((_,k)=>price(k)));
+el("example").innerHTML='<option value="-1">Custom history</option>'+options(examples.map(([b,i,g,k,type])=>
+    g+" · "+price(k)+" · "+(type==="anchor"?"first pair":type.replace("_"," → "))+" · "+b+"/"+i));
+function load() {
+  block=integer("block"); el("block").value=block;
+  pair=+el("pair").value; id=el("regime").value;
+  current=reconstruct(block,id,pair);
+  panel=Array.from({length:8},(_,i)=>published.charCodeAt(block*136+i));
+  for (const [label,masks] of [[id,current.donor],[id==="A"?"C":"D",current.recipient]]) {
+    let off=block*136+8+32*"ABCD".indexOf(label);
+    for (const row of masks) {
+      const bits=row.reduce((n,c,k)=>n|(c<<(2*k)),0);
+      for (let j=0;j<4;j++) if (published.charCodeAt(off++)!==((bits>>>(j*8))&255)) {
+        el("status").innerHTML='<p class="error">Policy mismatch. Use a current desktop browser.</p>';
+        throw Error("policy mismatch");
+      }
+    }
+  }
+  el("status").innerHTML="";
+  setOffer(+el("focusOffer").value);
+}
+function setOffer(k) {
+  focus=k; el("focusOffer").value=k;
+  times=[]; current.rows.forEach((r,j)=>{if(r.k===focus)times.push(j)});
+  const left=current.donor[pair],right=current.recipient[pair];
+  el("policy").innerHTML=menu.map((_,j)=>{
+    const visits=current.rows.reduce((n,r)=>n+(r.k===j),0);
+    return '<button data-offer="'+j+'" aria-pressed="'+(j===focus)+'"><div>'+price(j)+
+      '<small>'+num(visits)+' visits</small></div><span>Live '+code(left[j])+'</span><span>Replay '+code(right[j])+'</span></button>';
+  }).join("");
+  const pay=c=>{
+    const paid=(c>>1)*menu[k][0]+(c&1)*menu[k][1];
+    return code(c)+" · "+(paid?paid/2:1000)+" each · supplier "+(paid?1950-paid:0);
+  };
+  el("payoffs").innerHTML='<div class="two"><div>Live at '+price(k)+'<br>'+pay(left[k])+
+    '</div><div>Replay at '+price(k)+'<br>'+pay(right[k])+'</div></div>';
+  el("tournament").innerHTML=panel.map((j,s)=>'<button data-offer="'+j+'" aria-pressed="'+(j===focus)+
+    '"><small>H'+s+'</small><span>'+price(j)+'</span>'+code(left[j])+' / '+code(right[j])+'</button>').join("");
+  const score=arr=>panel.filter(o=>arr[o]===0).length;
+  el("score").innerText="Joint refusal · live "+score(left)+"/8 · replay "+score(right)+"/8";
+  document.querySelectorAll("[data-offer]").forEach(b=>b.onclick=()=>setOffer(+b.dataset.offer));
+  seek(integer("round")-1);
+}
+
+function card(row,kind) {
+  const live=kind==="live", r=row[kind], v=r.values, name=live?"Live":"Replay";
+  const act=(a,j)=>letter(a)+(r.explore[j]?"•":"");
+  let text='<article><div class="banner"><h3 class="'+(live?"sky":"warm")+'">'+name+'</h3><strong>'+
+    act(r.action>>1,0)+' / '+act(r.action&1,1)+'</strong><span>'+num(r.buyer)+' each</span></div>';
+  text+='<div class="small">'+(live?"Supplier "+row.j+(row.explore?"•":"")+" · profit "+r.profit+" · updated Q "+row.qs.toFixed(2):
+    "Recorded offer · implied profit "+r.profit+" · no supplier update")+'</div><hr>';
+  text+='<div class="vals"><span></span><span class="small">Refuse</span><span class="small">Sign</span><span class="small">Gap</span>';
+  for (const j of [0,2]) {
+    const gap=v[j+1]-v[j];
+    text+='<span>Buyer '+(j/2+1)+'</span><span>'+v[j].toFixed(2)+'</span><span>'+v[j+1].toFixed(2)+'</span><span class="'+
+      (gap>0?"aa":"rr")+'">'+gap.toFixed(2)+'</span>';
+  }
+  return text+"</div></article>";
+}
+function chart() {
+  const w=compact()?420:1000, x=i=>48+(w-62)*i/7999;
+  const gap=({values:v})=>(v[1]-v[0]+v[3]-v[2])/2;
+  const values=times.flatMap(i=>[gap(current.rows[i].live),gap(current.rows[i].replay)]);
+  const peak=Math.max(100,Math.ceil(Math.max(...values.map(Math.abs))/100)*100);
+  const y=d=>86-d/peak*70;
+  const svg=el("chart");
+  svg.setAttribute("viewBox","0 0 "+w+" 195");
+  let html="";
+  for(const tick of [-peak,0,peak]) {
+    html+='<path stroke="'+(tick===0?"#67809e":"#304663")+'" d="M48 '+y(tick)+'H'+(w-14)+'"/>'+
+      '<text x="40" y="'+(y(tick)+4)+'" text-anchor="end" font-size="12" fill="#aec3de">'+tick+'</text>';
+  }
+  for(const index of [0,1999,3999,5999,7999]) {
+    html+='<text x="'+x(index)+'" y="182" text-anchor="'+(index===7999?'end':'middle')+'" font-size="12" fill="#aec3de">'+num(index+1)+'</text>';
+  }
+  for(const arm of ["live","replay"]) {
+    let path="M48 86";
+    for(const i of times) path+="H"+x(i).toFixed(2)+"V"+y(gap(current.rows[i][arm])).toFixed(2);
+    html+='<path stroke="'+(arm==="live"?"#5fe5fa":"#ffb17a")+'" fill="none" stroke-width="2" opacity=".9" d="'+path+"H"+x(7999)+'"/>';
+  }
+  svg.innerHTML=html+'<line id="cursor" stroke="white" stroke-dasharray="4 3" y1="6" y2="163"/>';
+  svg.onclick=e=>{const rect=svg.getBoundingClientRect();seek(Math.round(((e.clientX-rect.left)/rect.width*w-48)*7999/(w-62)))};
+}
+function seek(target) {
+  t=Math.max(0,Math.min(target,7999)); el("round").value=el("slider").value=t+1;
+  el("back").disabled=t===0; el("next").disabled=t===7999;
+  const r=current.rows[t];
+  el("headline").textContent="Offer "+price(r.k)+"  ·  ε "+r.epsilon.toFixed(4);
+  const count=compact()?5:9, start=Math.max(0,Math.min(t-Math.floor(count/2),8000-count));
+  el("strip").innerHTML=current.rows.slice(start,start+count).map((d,j)=>
+    '<button data-t="'+(j+start)+'" aria-pressed="'+(start+j===t)+'"><span>'+num(j+start+1)+
+    '</span>'+menu[d.k].join("/")+'<br><em>'+code(d.live.action)+'</em><em>'+code(d.replay.action)+'</em></button>').join("");
+  document.querySelectorAll("[data-t]").forEach(b=>b.onclick=()=>seek(+b.dataset.t));
+  el("cards").innerHTML=card(r,"live")+card(r,"replay");
+  const previous=times.filter(j=>j<t).pop(), next=times.find(j=>j>t);
+  el("prevVisit").disabled=previous===undefined; el("nextVisit").disabled=next===undefined;
+  el("prevVisit").onclick=()=>seek(previous); el("nextVisit").onclick=()=>seek(next);
+  el("spot").textContent=price(focus)+" · "+times.filter(j=>j<=t).length+" of "+num(times.length)+
+    " visits by round "+num(t+1)+(r.k===focus?" · observed now":"");
+  if (!el("cursor") || el("chart").dataset.key!==[block,id,pair,focus,compact()].join(",")) {
+    chart(); el("chart").dataset.key=[block,id,pair,focus,compact()].join(",");
+  }
+  const line=el("cursor"), x=48+((compact()?420:1000)-62)*t/7999;
+  line.setAttribute("x1",x); line.setAttribute("x2",x);
+}
+function example() {
+  const e=examples[+el("example").value]; if(!e)return;
+  [el("block").value,el("pair").value,el("regime").value,el("focusOffer").value]=e;
+  el("round").value=e[5]; load();
+}
+for(const field of ["block","pair","regime"]) el(field).onchange=()=>{el("example").value=-1; load()};
+el("example").onchange=example;
+el("round").onchange=()=>seek(integer("round")-1);
+el("slider").oninput=()=>seek(+el("slider").value-1);
+el("focusOffer").onchange=()=>setOffer(+el("focusOffer").value);
+el("next").onclick=()=>seek(t+1); el("back").onclick=()=>seek(t-1);
+window.addEventListener("resize",()=>seek(t));
+el("download").onclick=()=>{
+  const fields=["left","right","reward_each","profit","left_explored","right_explored","left_qR","left_qA","right_qR","right_qA"];
+  const header=["round","offer_index","x","y","supplier","epsilon","supplier_explored","supplier_q",
+    ...["live","replay"].flatMap(a=>fields.map(f=>a+"_"+f))];
+  const data=current.rows.map((r,i)=>[i+1,r.k,...menu[r.k],r.j,r.epsilon,+r.explore,r.qs,
+    ...[r.live,r.replay].flatMap(v=>[v.action>>1,v.action&1,v.buyer,v.profit,...v.explore.map(Number),...v.values])].join(","));
+  const link=document.createElement("a");
+  link.href=URL.createObjectURL(new Blob([[header.join(","),...data].join("\n")+"\n"],{type:"text/csv"}));
+  link.download="m3-"+block+"-"+id+"-"+pair+".csv"; link.click(); setTimeout(()=>URL.revokeObjectURL(link.href),2000);
+};
+el("example").value=Math.max(0,examples.findIndex(e=>e[2]==="B" && e[3]===6 && e[4]==="AA_RR"));
+example();
+</script>
+</html>
