@@ -1,0 +1,15 @@
+{
+  "configs/h3-allocations.csv": "6be5b6895f7cb25e8cf07ec29415f62c01726d3d6e56258124f1f5381c3c9f8d",
+  "configs/h3.json": "675d3a287801176506563104f08fe0cb7b1384602d85ccfb4a9982f57b153b2a",
+  "divide_rule/allocation.py": "6cb19219c70298873a65d61a2b25513934c1e3ecaa50c2e346bb372f1c5f5edc",
+  "divide_rule/evaluate.py": "6b6cbe34dcc56e6d08ccb623d5499b502f028b4e1771317dc2694f89d62cfdf4",
+  "divide_rule/game.py": "e1e792458ed08333d7b14912908c3ec925a288503ec088fa1007275239dee6e6",
+  "divide_rule/h3_analysis.py": "90519ec59420238352a28d7b5db2e5308e3aed613c8c3731f979647ec758e69c",
+  "divide_rule/h3_eval.py": "56980287c68b37378c32cde310b8e941257e60f3b2edfb9aa05c166b5747e71f",
+  "divide_rule/h3_run.py": "5ab394914b847ba8f50cc31328be67c1ff6ddba620fb84947349282d21857f8a",
+  "divide_rule/h3_train.py": "48760a99494c47fa94c44f1626667e93b7071d178ff402796fcd0c30dafd69b5",
+  "divide_rule/learning.py": "3d93797d51ca3bb993e01cbd0fea0ede430d70439ac4fd0c45995fb008ca223d",
+  "docs/h3.md": "cf90b21277264d4dcc581278a52f6630d84c9690abf23506b492900aca461b0a",
+  "docs/h3_protocol.md": "af6b3621bc1d75005565848027d577a00ed2880b77b78c80fcc03270eeaaa6a8",
+  "requirements.txt": "2d2f33e661e14393a0a855969ca7b1d3ecb3765c7906c86a40285253fe53d9a1"
+}
