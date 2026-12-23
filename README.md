@@ -1,18 +1,18 @@
 # Divide and Rule: Adversarial Adaptation and the Generalization of Cooperation in Multi-Agent Reinforcement Learning
 
-**Can two buyers learn to resist a supplier that learns which deal they will sign?**
+**Does facing more adversaries during training help two buyers resist a new one?**
 
-With mandatory equal sharing, all 300 newly trained buyer pairs refused the obvious 1,100/100 split in both directions. Only **12 pairs** refused every offer. The original supplier found a profitable deal with **all 288** remaining pairs.
+With standard exploration, rotating eight learning suppliers made the buyers **45.77 percentage points more likely to refuse their last training supplier**. Against the same panel of unfamiliar suppliers, the buyers became **4.90 points less likely to refuse**. The difference matters when deciding whether cooperation has become more resilient.
 
-![Joint rejection against six supplier policies at required 50% sharing, with whole-group intervals](figures/opponents.svg)
+![Joint rejection against the common held-out panel across four training arms](figures/h3/heldout.svg)
 
-[Download the offline explorer](https://raw.githubusercontent.com/ReloadLightly/divide-and-rule/main/results/explorer.html) · [Full results](results/summary.csv) · [Game theory](docs/game_theory.md) · [Sources](docs/source_audit.md) · [Reproduce the study](docs/reproduction.md) · [H3 protocol](docs/h3.md)
+[H3 report](docs/h3_report.md) · [Download the offline H3 explorer](https://raw.githubusercontent.com/ReloadLightly/divide-and-rule/main/results/h3/explorer.html) · [H3 results](results/h3/summary.csv) · [Reproduce H3](docs/h3_reproduction.md) · [Foundational study](#foundational-study) · [Game theory](docs/game_theory.md) · [Sources](docs/source_audit.md)
 
 ## Abstract
 
-We study a three-agent exclusion game. A supplier can eliminate a valuable outside option by persuading either of two buyers to sign. We ask how much protection the buyers gain by sharing payments and how well that protection survives a change of opponent. We reproduced the exploratory JavaScript experiment in Python across 22 conditions and repeated it with fresh seeds and a different random number generator. Each study trained 300 independent trios per condition, with seed indices paired across settings.
+A supplier can eliminate a valuable outside option by persuading either of two buyers to sign. We study when the buyers learn to refuse together. We first reproduced a 22-condition JavaScript experiment in Python and replicated it with fresh seeds and a different random number generator. Mandatory equal sharing raised joint refusal under uniformly sampled offers from 30.0% to 83.5%. Yet buyers refused only 4.0% of the time against their own supplier, compared with 65.1% against suppliers trained elsewhere.
 
-Under mandatory 50% sharing, fresh pairs jointly refused 83.5% of uniformly weighted offers, up from 30.0% without transfers. Refusal fell to 65.1% against suppliers trained elsewhere and **4.0% against the supplier from training**. Every frozen trio in this condition satisfied the pure subgame-perfect equilibrium checks. The buyers sometimes coordinated on signing even when both would earn more by refusing. A new supplier trained against each already frozen pair matched the original supplier's profit. These findings support protection under fixed exposure and a large advantage from training with the same buyers. Whether exposure to diverse adversaries during training improves generalization remains open.
+We then varied supplier assignment and exploration across 800 matched blocks and 256 million training markets. Under standard exploration, rotating suppliers reduced joint refusal against an independent test panel from 66.19% to 61.29% (paired difference −4.90 points, 95% interval −5.78 to −4.02). Fewer buyer pairs resisted every offer. Under high exploration, both arms refused about 92.6% of the panel and the rotation effect was inconclusive. Rotation broadened the mix of offers buyers faced during learning. At standard exploration the suppliers themselves ended up choosing fewer distinct deals within a population. Evaluating only against the last training opponent would have reversed the primary conclusion.
 
 ## Research question and motivation
 
@@ -24,7 +24,7 @@ The game also suggests a question for international relations. Could middle powe
 
 ### Related literature
 
-[Haupt et al.](https://arxiv.org/abs/2208.10469) study voluntary, binding, contingent transfers. Our one-parameter rule cannot punish every profitable deviation. [Zhu et al.](https://proceedings.mlr.press/v258/zhu25b.html) let agents commit to future actions. Our buyers retain their choice of whether to sign. [Claus and Boutilier](https://cdn.aaai.org/AAAI/1998/AAAI98-106.pdf) motivate studying independent learning in games with multiple equilibria. [Lanctot et al.](https://proceedings.neurips.cc/paper_files/paper/2017/file/3323fe11e9595c09af38fe67567a9394-Paper.pdf) compare policies across training runs. We keep the cooperating pair intact and swap its adversary. [Vinitsky et al.](https://arxiv.org/abs/2008.01825) motivate the next intervention with populations of adversaries.
+[Haupt et al.](https://arxiv.org/abs/2208.10469) study voluntary, binding, contingent transfers. Our one-parameter rule cannot punish every profitable deviation. [Zhu et al.](https://proceedings.mlr.press/v258/zhu25b.html) let agents commit to future actions. Our buyers retain their choice of whether to sign. [Claus and Boutilier](https://cdn.aaai.org/AAAI/1998/AAAI98-106.pdf) motivate studying independent learning in games with multiple equilibria. [Lanctot et al.](https://proceedings.neurips.cc/paper_files/paper/2017/file/3323fe11e9595c09af38fe67567a9394-Paper.pdf) compare policies across training runs. We keep the cooperating pair intact and swap its adversary. [Vinitsky et al.](https://arxiv.org/abs/2008.01825) motivate the H3 test of training against a population of adversaries.
 
 The [source audit](docs/source_audit.md) traces the economic treatments, both contracting codebases, opponent-aware learning, cooperative AI and population training. It separates inherited choices from extensions in this study.
 
@@ -57,7 +57,13 @@ At equal sharing, joint refusal is risk dominant at all 15 offers. It maximizes 
 |---|---|---|
 | **H1 · Institutional protection** | Joint refusal under uniform offers, required 50% minus required 0% | Supported under fixed exposure. Protection against the training supplier was much smaller. |
 | **H2 · Opponent-specific adaptation** | Joint refusal against other suppliers minus the original supplier, required 50% | Supported as a matching advantage. The direction of co-adaptation remains unresolved. |
-| **H3 · Adversarial diversity** | Train with rotating versus fixed suppliers and evaluate against the same unseen panel | Reserved for the [next experiment](docs/h3.md). |
+| **H3 · Adversarial diversity** | Train with rotating versus fixed suppliers and evaluate against the same unseen panel | Evidence of harm under standard exploration. The high-exploration comparison was inconclusive. See the [H3 report](docs/h3_report.md). |
+
+## Foundational study
+
+![Joint rejection against six supplier policies at required 50% sharing, with whole-group intervals](figures/opponents.svg)
+
+[Foundational results](results/summary.csv) · [Download the original offline explorer](https://raw.githubusercontent.com/ReloadLightly/divide-and-rule/main/results/explorer.html) · [Reproduction guide](docs/reproduction.md)
 
 We recorded the [analysis protocol](docs/protocol.md) in [commit 096732b](https://github.com/ReloadLightly/divide-and-rule/commit/096732b) after replaying the historical baseline and before fresh training. This prospective specification was informed by the baseline. It was not externally preregistered.
 
@@ -81,8 +87,6 @@ Both full studies cross the two agreement regimes with 0% through 50% in five-po
 We freeze one greedy action per state, resolving ties once. Each buyer pair keeps its original partnership and votes. We evaluate every offer, both split orientations, the original supplier and all 299 visitors from the same condition. Each visitor sees the **host's** agreement flag. An analytical supplier selects the offer maximizing profit against that pair's frozen actions. Every signature is profitable on this menu, so refusing that best response is equivalent to resisting every offer.
 
 A statistical unit is one independently trained trio. **89,700 visiting matches reuse just 300 trios.** We bootstrap 4,000 samples of whole trios, rebuilding the cross-play comparison on both axes and pairing seed indices across conditions. The two primary effects use 97.5% percentile intervals for a family error target of 5%. Other intervals are descriptive 95% intervals. [Estimation details and caveats](docs/reproduction.md#estimation) include Wilson intervals for boundary proportions.
-
-## Results
 
 ### Did the original finding survive?
 
@@ -150,34 +154,89 @@ The visitor gap stayed positive in all six one-factor checks. Its magnitude and 
 
 Under voluntary 50% sharing, Q-learning reduced pact activation from 33.33% to 16.00% and uniform refusal from 49.58% to 38.18%. The change against the original supplier was inconclusive at −0.33 points (95% interval −1.33 to 0.67). The [contrasts](results/contrasts.csv) and [group outcomes](results/groups.csv.gz) include these negative and uncertain results.
 
+## M2 · Adversarial diversity and the generalization of cooperation
+
+The foundational result left two ways to look stronger against a training opponent. Buyers could learn to reject more deals, or the supplier could have more trouble finding the deals they would sign. We changed who trained with whom and tested the resulting policies on common opponents.
+
+### Prospective experiment
+
+On 23 December 2026 we published the [numerical implementation and protocol](https://github.com/ReloadLightly/divide-and-rule/commit/a24486dac72cb1faeaa81d4723a7ab9538cdcf82) and annotated tag [h3-protocol-v1](https://github.com/ReloadLightly/divide-and-rule/tree/h3-protocol-v1) before production training. We then published the [frozen policies and training hashes](https://github.com/ReloadLightly/divide-and-rule/commit/4ed09b81b93734d07908746477da11ccad8fb8cb) before evaluation. This was a public prospective GitHub record without third-party preregistration. The [original proposal](docs/h3.md) retains its historical wording. The [implementation record](docs/h3_protocol.md) fixes the operational definitions.
+
+![Four treatments and the independent test panel](figures/h3/design.svg)
+
+Each of **800 independent blocks** contains four matched training populations and eight separate test trios. Each treatment has eight permanent buyer pairs and eight suppliers. The game uses mandatory 50% sharing throughout. In fixed arms, each supplier always faces the same pair. Under rotation, each pair meets each supplier once per eight-round cycle. A supplier keeps its table, exploration clock and random stream wherever it goes. Every agent plays 8,000 markets.
+
+All agents use the same independent Monte Carlo update with gain 0.08. Standard exploration declines linearly from 0.60 toward 0.02. High exploration declines from 0.90 toward 0.10 for buyers and suppliers together. H3 gives every agent a persistent random stream. The foundational experiment used a shared stream per trio. Corresponding roles start with matched seeds in A–D, both rotating arms use identical schedules and the test trios use separate seeds. No policy sees an opponent identity.
+
+Within a block, eight additional suppliers learn with their own fixed buyers under standard exploration. After freezing, each treatment faces all eight of these independent suppliers, including those making the same offer. This gives 64 held-out matches per arm per block. We checked every result by enumeration and by weighting the buyers' 15 responses by the panel's offer frequencies.
+
+### Generalization to unfamiliar suppliers
+
+The sole primary effect is the average of the 800 within-block differences in held-out refusal, **B minus A**. We used 20,000 paired resamples of complete blocks with a common draw for every contrast. The 95% interval uses linear percentile interpolation. The matches within a block share opponents and are dependent.
+
+| Training treatment | Held-out refusal | Last assigned supplier refused | Refused all 15 offers | Maximum profit against a pair, mean |
+|---|---:|---:|---:|---:|
+| A · Fixed, standard | 66.19% | 4.75% | 4.64% | 290.94 |
+| B · Rotating, standard | 61.29% | 50.52% | 2.48% | 419.45 |
+| C · Fixed, high | 92.65% | 69.39% | 39.64% | 61.12 |
+| D · Rotating, high | 92.63% | 92.08% | 39.59% | 66.11 |
+
+**H3 was contradicted under standard exploration.** The entire primary interval lies below zero. The −4.8965 point estimate qualifies as small under the planned five-point rule, though the interval includes larger losses. Rotation did better in 252 blocks, tied in 36 and did worse in 512.
+
+![Paired differences across the 800 standard-exploration blocks](figures/h3/differences.svg)
+
+At high exploration, the rotation effect was −0.023 points [−0.443, +0.393]. The difference between high and standard rotation effects was +4.873 points [+3.898, +5.857]. These secondary intervals are descriptive. The primary harm did not persist clearly under high exploration.
+
+### Specialization, vulnerability and welfare
+
+In A the last supplier found the maximum available profit in 99.89% of pairs. In B it did so in 33.20%. That decline helps explain the apparent gain against the last training opponent. Yet the same independent panel earned **more** from B than A, 110.53 versus 86.92 units, and combined buyer income fell from 1,896.18 to 1,870.11. The average number of exploitable deals rose from 2.43 to 2.96. Even at high exploration, where about 93% of panel matches ended in refusal, about 60% of pairs still had a weakness somewhere in the menu.
+
+All 25,600 pairs refused both orientations of the 1,100/100 split. Across 384,000 frozen offer probes, the buyers always agreed. Every failure was joint signing, a strict equilibrium that paid both buyers less than joint refusal.
+
+![Effective offer diversity in training and across the final supplier population](figures/h3/diversity.svg)
+
+Rotation under standard exploration made the training distribution more even. Per pair, the effective number of offers rose from 8.73 to 11.48 over training. But the eight suppliers within a block finished with an average of just **1.91 distinct greedy offers**, down from 4.78 in the fixed arm. In 301 rotating blocks all eight chose the same offer. Counting supplier identities alone would miss this concentration.
+
+The [detailed report](docs/h3_report.md) covers all panels, best responses, individual payoffs, descriptive associations, the prespecified example and uncertainty. [Explore each block offline](https://raw.githubusercontent.com/ReloadLightly/divide-and-rule/main/results/h3/explorer.html) or inspect the [pair data](results/h3/pairs.csv.gz), [block means](results/h3/blocks.csv), [contrasts](results/h3/contrasts.csv) and [SVG and PDF figures](figures/h3/).
+
 ## Interpretation and limitations
 
-Cooperation emerged across many offers. Very few pairs were protected against a supplier free to choose their weakest offer. Under equal sharing the failure usually took the form of coordination on a worse equilibrium for both buyers. The supplier's training advantage is consistent with specialization, including joint adaptation by all three agents. These experiments do not establish intentional manipulation, convergence, or robustness to new action spaces.
+The strongest result across both studies is the separation between a supplier's ability to exploit one familiar pair and the buyers' ability to resist other suppliers. Population training changed both sides. It weakened last-opponent specialization even as more deals broke cooperation under standard exploration. A common external panel and a full-menu check revealed the difference. The experiment estimates the total effect of rematching. It cannot isolate whether changes in the offer mix caused different buyer behavior or arose because buyers changed.
 
-The environment is small, transfers are enforceable, policies are memoryless at evaluation and all buyers know both amounts. A fixed learning rate and continuing exploration can sustain transient behavior. The intervals describe variation across training seeds conditional on these choices. They exclude model uncertainty and cannot establish a geopolitical effect.
+The game is small, sharing is enforceable and greedy policies are memoryless. Every test offer was available during training. The panel samples one distribution of frozen suppliers. The findings need not extend to unseen actions, opponents that keep adapting, other institutions or longer horizons. Estimates describe variation across independently trained groups or blocks under the specified algorithms. They exclude model uncertainty.
 
-## Next milestone
+For international relations, the experiment suggests a distinction between blunting one actor's ability to target a coalition and making its members consistently unwilling to accept separate deals. It supplies no empirical evidence that rotating negotiating partners would protect middle powers against coercion.
 
-[H3 proposes a matched population experiment](docs/h3.md). Keep each buyer pair together. Give it either one supplier throughout training or a balanced rotation through eight learning suppliers. Match every agent's episode budget, repeat under two exploration schedules and test both arms against the same held-out panel. The critical comparison is whether exposure to diverse suppliers improves performance against unseen suppliers **and** reduces the number of deals that can break cooperation. Only the first is the primary endpoint.
+**Next experiment.** Separate the variety of offers from ongoing supplier adaptation by comparing controlled exposure to frozen supplier policies with exposure to learning suppliers at matched offer frequencies and buyer budgets. Retain the common panel and full menu so changes in specialization cannot be mistaken for generalization.
 
 ## Reproduce and explore
 
-Use Python 3.10 and Node.js 20 or later from the repository root. These commands check the archived studies, replay the original JavaScript in a temporary directory and rebuild the analyses. The analysis step trains the 300 fresh suppliers used in the frozen-buyer probe.
+Use Python 3.10, Node.js 20 or later and Make on Linux. From the repository root run
 
 ```bash
-python3 -m venv .venv
+python3.10 -m venv .venv
 source .venv/bin/activate
 python -m pip install -r requirements.txt
-python -m divide_rule.verify --node
-python -m unittest discover -s tests -v
-python -m divide_rule.analysis
-python -m divide_rule.diagnostics
-python -m divide_rule.theory
-python -m divide_rule.figures
-python -m divide_rule.explorer
+make test
+make verify
+make h3-verify
 ```
 
-For a complete **new training run**, use an empty checkpoint directory. Repeat the same command after an interruption.
+The checks replay the original JavaScript in a temporary directory, verify the historical release, check H3 hashes and independently reconstruct H3 outcomes. To **rebuild H3** from the sealed policies run `make h3-rebuild`. To **retrain all 256 million H3 markets** in a separate directory run
+
+```bash
+run=$(mktemp -d)
+echo "$run"
+python -u -m divide_rule.h3_run --work "$run/checkpoints" --root "$run/release" --workers 5
+python -m divide_rule.h3_analysis --root "$run/release"
+python scripts/check_h3.py --root "$run/release"
+```
+
+Keep the same directory to resume. The [H3 reproduction guide](docs/h3_reproduction.md) explains the release manifest, file formats and byte comparisons. Open [results/h3/explorer.html](results/h3/explorer.html) locally to inspect individual learned strategies and assignments without a server.
+
+For the **foundational study**, `make rebuild` reuses valid cells, regenerates analyses and figures, then runs tests. The analysis step trains 300 fresh suppliers against frozen buyers.
+
+To retrain the foundational study use an empty checkpoint directory. Repeat the same command after an interruption.
 
 ```bash
 python -m divide_rule.study --root /tmp/divide-rule-run --workers 3
