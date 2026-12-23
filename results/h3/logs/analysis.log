@@ -1,0 +1,27 @@
+Wed Dec 23 08:25:02 UTC 2026
+training seal 4ed09b81b93734d07908746477da11ccad8fb8cb 2026-12-23T09:24:47+01:00
+{
+  "budget": {
+    "blocks": 800,
+    "main_markets": 204800000,
+    "holdout_markets": 51200000,
+    "total_markets": 256000000,
+    "heldout_matches": 204800,
+    "in_block_matches": 204800,
+    "full_menu": 384000
+  },
+  "primary": {
+    "comparison": "standard",
+    "metric": "heldout",
+    "mean": -0.04896484375,
+    "lo": -0.0578125,
+    "hi": -0.04017578125,
+    "sd": 0.12767577745261427,
+    "mcse": 0.004514020401500403,
+    "normal_lo": -0.05781216116241982,
+    "normal_hi": -0.04011752633758018,
+    "verdict": "harm",
+    "small": true
+  }
+}
+Wed Dec 23 08:25:18 UTC 2026
