@@ -47,3 +47,31 @@ h3-rebuild: h3-analyze
 h3-verify:
 	$(PYTHON) -m divide_rule.h3_manifest
 	$(PYTHON) scripts/check_h3.py
+
+.PHONY: m3-train m3-analyze m3-figures m3-report m3-verify m3-rebuild m3-check-viewer
+
+m3-train:
+	$(PYTHON) -m divide_rule.m3_run --workers $(WORKERS)
+
+m3-analyze: m3-train
+	$(PYTHON) -m divide_rule.m3_analysis
+	$(PYTHON) -m divide_rule.m3_dynamics
+
+m3-figures:
+	$(PYTHON) -m divide_rule.m3_figures
+	$(PYTHON) -m divide_rule.m3_explorer
+
+m3-report:
+	$(PYTHON) -m divide_rule.m3_report
+
+m3-verify:
+	$(PYTHON) -m divide_rule.m3_manifest
+	$(PYTHON) scripts/check_m3.py
+
+m3-check-viewer:
+	node scripts/check_m3_viewer.cjs
+
+m3-rebuild: m3-analyze
+	$(MAKE) m3-figures
+	$(MAKE) m3-report
+	$(MAKE) m3-verify
