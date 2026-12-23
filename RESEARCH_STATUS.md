@@ -1,6 +1,6 @@
 # Research status
 
-2026-12-23 11:07 UTC · **M4 · registered analysis, pending independent verification**
+2026-12-23 11:10 UTC · **M4 · statistical reconstruction complete, scalar replay running**
 
 ## Question and hypotheses
 
@@ -8,16 +8,16 @@ Does a supplier that learns from early profits entrench or reverse the first sal
 
 ## Verified evidence
 
-Remote [seal 76702eb](https://github.com/ReloadLightly/divide-and-rule/commit/76702eb19e5a35348c5838f9201a77d716561ece) verified before scoring. Registered analysis produced a net −3,268 AA endpoints over 16,000 paired trials. Treat this as pending audit.
+The [analysis](results/lab/m4/analysis.json) at `2dab5b7` followed public protocol `d68dce3` and training seal `76702eb`. Independent code reconstructed all 1,320 estimates and uncertainty intervals, including the −20.425 point primary difference. [Literature](docs/lab/literature.md) and [operating guide](docs/lab/operations.md) added.
 
 ## Execution
 
-1,000/1,000 blocks sealed and scored, no new cycles started. Full independent replay 0/1,000. Estimated time 20–35 minutes, dependent on CPU load.
+1,000/1,000 blocks scored. At least 60/1,000 independently simulated again. Estimated 40 minutes of replay remaining at the observed rate. No M5 or M6 production.
 
 ## Obstacles
 
-No defects detected. A comparison of cumulative counts confounds the supplier's reasons to return with the buyers' changing responses.
+Full scalar replay is slower than the development timing under sustained load. Four workers fit local memory. A post-analysis decomposition suggests costs on other offers, pending additional verification.
 
 ## Next steps and recovery
 
-Run `.venv/bin/python -m lab validate m4 --deep --workers 3` to check every estimate and replay all blocks from seeds. Repeat for resumable validation. Review the identification, numerical controls and limitations before manuscript integration and selection of the next question.
+If interrupted run `.venv/bin/python -m lab validate m4 --deep --workers 4`. It checks all ledgers before resuming matched replay receipts. Review the statistical and behavioral evidence separately, finish the report, then select M5.
