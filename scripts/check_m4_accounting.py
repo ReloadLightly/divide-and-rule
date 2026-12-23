@@ -16,6 +16,13 @@ for file in sorted((root/"raw").glob("*.gz")):
         for record in map(json.loads, f):
             b = record["block"]
             for pair in record["data"]:
+                for branch in pair["a"].values():
+                    x, y, z, w = branch["v"][:4]
+                    joint_refusals = branch["n"][pair["k"]]-branch["sales"]
+                    if y < x and w < z:
+                        assert joint_refusals > 0
+                    if y > x and w > z:
+                        assert branch["joint"] > 0
                 if pair["k"] == 5:
                     continue
                 for i, contrast in enumerate(comparisons):
@@ -48,6 +55,7 @@ for row in saved:
     expected = [float(row[x]) for x in ("mean", "lo", "hi")]
     np.testing.assert_allclose(expected, [mean[i,j], lo[i,j], hi[i,j]], atol=1e-12)
 print("M4 post hoc panel decomposition, transition counts and all 25 intervals agree.")
+print("Both joint experience implications hold on all 240,000 terminal focal states.")
 
 # Bound from the two buyers' first post-sale decision at the maximum threshold.
 # Node simulates the response on a fresh clone and knows nothing of final outcomes.

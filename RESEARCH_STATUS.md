@@ -1,6 +1,6 @@
 # Research status
 
-2026-12-23 11:28 UTC · **M4 · halfway through independent scalar replication**
+2026-12-23 11:40 UTC · **M4 · testing the limits of the proposed mechanism**
 
 ## Question and hypotheses
 
@@ -8,16 +8,16 @@ Does a supplier that learns from early profits entrench or reverse the first sal
 
 ## Verified evidence
 
-Registered `d68dce3`, sealed `76702eb` and scored `2dab5b7`. Independent checks reproduce all 1,320 estimates and intervals. New [exploratory accounting](results/lab/m4/accounting.csv) identifies effects at alternative offers. A separate [first-return calculation](results/lab/m4/first_return.json) locates 3,209 of 3,268 net lost joint signing preferences outside the set that could have switched on the very next visit. Both calculations passed a second implementation.
+A new [proof](docs/lab/experience.md) shows that strict joint refusal requires a joint refusal experience. Under equal sharing the signing analogue holds too. [Independent checks](scripts/check_m4_accounting.py) cover all 240,000 M4 terminal focal states. The [tests](tests/test_lab_integrity.py) enumerate short histories, verify a boundary with unequal sharing and match all updates in an untouched M3 development panel.
 
 ## Execution
 
-1,000/1,000 M4 blocks scored. 500/1,000 independently simulated again. About 19 minutes remaining at the recent rate. No M5 or M6 production.
+1,000/1,000 M4 blocks scored, at least 790/1,000 independently replayed. About eight minutes of replay remaining. M5 and M6 await review.
 
 ## Obstacles
 
-A terminated verification process left 168 completed receipts. Resumption checked the receipts and continued. The log ETA includes reused blocks and understates time remaining.
+Two process terminations left 168 and then 600 valid receipts. Rechecked sources, ledgers and receipt keys on resumption. The ETA in the log counts reused blocks. Estimates here use only recent throughput.
 
 ## Next steps and recovery
 
-If interrupted run `.venv/bin/python -m lab validate m4 --deep --workers 4`. Recheck exploratory results with `.venv/bin/python scripts/check_m4_accounting.py`. Finish the review and paper section after replay, then weigh successor questions.
+Resume with `.venv/bin/python -m lab validate m4 --deep --workers 4` if interrupted. Finish the release checks and paper section, then assess successor hypotheses. Protocol `d68dce3`, seal `76702eb`, scoring `2dab5b7` and exploratory accounting `9c9d20c` remain unchanged.
