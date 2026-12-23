@@ -1,18 +1,20 @@
 # Divide and Rule: Adversarial Adaptation and the Generalization of Cooperation in Multi-Agent Reinforcement Learning
 
-**Does facing more adversaries during training help two buyers resist a new one?**
+**Does an adaptive supplier discover a weakness in cooperation, or help create it?**
 
-With standard exploration, rotating eight learning suppliers made the buyers **45.77 percentage points more likely to refuse their last training supplier**. Against the same panel of unfamiliar suppliers, the buyers became **4.90 points less likely to refuse**. The difference matters when deciding whether cooperation has become more resilient.
+Training against rotating suppliers made two buyers less likely to refuse deals from unfamiliar suppliers. We recorded every offer, then replayed those exact sequences to independent buyers. The rotation penalty was **4.96 percentage points in live training** and **0.52 points in replay**. The difference came mainly from a benefit of learning with one fixed supplier.
 
-![Joint rejection against the common held-out panel across four training arms](figures/h3/heldout.svg)
+![The estimated feedback interaction and its paired confidence interval](figures/m3/primary.svg)
 
-[H3 report](docs/h3_report.md) · [Download the offline H3 explorer](https://raw.githubusercontent.com/ReloadLightly/divide-and-rule/main/results/h3/explorer.html) · [H3 results](results/h3/summary.csv) · [Reproduce H3](docs/h3_reproduction.md) · [Foundational study](#foundational-study) · [Game theory](docs/game_theory.md) · [Sources](docs/source_audit.md)
+[M3 report](docs/m3_report.md) · [Versioned data release](https://github.com/ReloadLightly/divide-and-rule/releases/tag/m3-v1.0) · [Download the offline trajectory explorer](https://github.com/ReloadLightly/divide-and-rule/releases/download/m3-v1.0/M3-explorer.html) · [Reproduce M3](docs/m3_reproduction.md) · [M2 report](docs/h3_report.md) · [Foundational study](#foundational-study) · [Game theory](docs/game_theory.md) · [Sources](docs/source_audit.md)
 
 ## Abstract
 
 A supplier can eliminate a valuable outside option by persuading either of two buyers to sign. We study when the buyers learn to refuse together. We first reproduced a 22-condition JavaScript experiment in Python and replicated it with fresh seeds and a different random number generator. Mandatory equal sharing raised joint refusal under uniformly sampled offers from 30.0% to 83.5%. Yet buyers refused only 4.0% of the time against their own supplier, compared with 65.1% against suppliers trained elsewhere.
 
 We then varied supplier assignment and exploration across 800 matched blocks and 256 million training markets. Under standard exploration, rotating suppliers reduced joint refusal against an independent test panel from 66.19% to 61.29% (paired difference −4.90 points, 95% interval −5.78 to −4.02). Fewer buyer pairs resisted every offer. Under high exploration, both arms refused about 92.6% of the panel and the rotation effect was inconclusive. Rotation broadened the mix of offers buyers faced during learning. At standard exploration the suppliers themselves ended up choosing fewer distinct deals within a population. Evaluating only against the last training opponent would have reversed the primary conclusion.
+
+In 800 further independent blocks we compared live training with replay of the same chronological offers to fresh buyers. The live rotation penalty replicated. It was 4.44 points larger than the penalty under replay (95% interval for live minus replay −5.62 to −3.30). Live fixed pairs outperformed fixed replay pairs, while live rotating pairs scored close to rotating replay pairs. This identifies a difference in the role of feedback across assignments. It leaves open whether a supplier first discovered a vulnerability or helped reinforce it.
 
 ## Research question and motivation
 
@@ -25,6 +27,8 @@ The game also suggests a question for international relations. Could middle powe
 ### Related literature
 
 [Haupt et al.](https://arxiv.org/abs/2208.10469) study voluntary, binding, contingent transfers. Our one-parameter rule cannot punish every profitable deviation. [Zhu et al.](https://proceedings.mlr.press/v258/zhu25b.html) let agents commit to future actions. Our buyers retain their choice of whether to sign. [Claus and Boutilier](https://cdn.aaai.org/AAAI/1998/AAAI98-106.pdf) motivate studying independent learning in games with multiple equilibria. [Lanctot et al.](https://proceedings.neurips.cc/paper_files/paper/2017/file/3323fe11e9595c09af38fe67567a9394-Paper.pdf) compare policies across training runs. We keep the cooperating pair intact and swap its adversary. [Vinitsky et al.](https://arxiv.org/abs/2008.01825) motivate the H3 test of training against a population of adversaries.
+
+[Foerster et al.](https://arxiv.org/abs/1709.04326) model how a learner can anticipate another agent's update. Our suppliers have no such machinery. M3 borrows the idea of a yoked experimental control to measure what ordinary reward feedback can do. The [M3 literature note](docs/m3_literature.md) relates this comparison to opponent shaping, replay and learning dynamics.
 
 The [source audit](docs/source_audit.md) traces the economic treatments, both contracting codebases, opponent-aware learning, cooperative AI and population training. It separates inherited choices from extensions in this study.
 
@@ -58,6 +62,7 @@ At equal sharing, joint refusal is risk dominant at all 15 offers. It maximizes 
 | **H1 · Institutional protection** | Joint refusal under uniform offers, required 50% minus required 0% | Supported under fixed exposure. Protection against the training supplier was much smaller. |
 | **H2 · Opponent-specific adaptation** | Joint refusal against other suppliers minus the original supplier, required 50% | Supported as a matching advantage. The direction of co-adaptation remains unresolved. |
 | **H3 · Adversarial diversity** | Train with rotating versus fixed suppliers and evaluate against the same unseen panel | Evidence of harm under standard exploration. The high-exploration comparison was inconclusive. See the [H3 report](docs/h3_report.md). |
+| **H4 · Feedback-dependent vulnerability** | Live rotation effect minus replay rotation effect in held-out refusal | Supported. The largest live–replay difference was in fixed training. See the [M3 report](docs/m3_report.md). |
 
 ## Foundational study
 
@@ -199,15 +204,62 @@ Rotation under standard exploration made the training distribution more even. Pe
 
 The [detailed report](docs/h3_report.md) covers all panels, best responses, individual payoffs, descriptive associations, the prespecified example and uncertainty. [Explore each block offline](https://raw.githubusercontent.com/ReloadLightly/divide-and-rule/main/results/h3/explorer.html) or inspect the [pair data](results/h3/pairs.csv.gz), [block means](results/h3/blocks.csv), [contrasts](results/h3/contrasts.csv) and [SVG and PDF figures](figures/h3/).
 
+## M3 · Do adaptive adversaries discover or create strategic vulnerabilities?
+
+A supplier may learn which offer will break an existing coalition. It may also change the coalition by returning with the same offer. How can we distinguish those explanations when buyers and suppliers learn together?
+
+A [retrospective audit of H3](docs/h3_retrospective.md) showed that just two offers, 650/800 and 800/650, accounted for 2,116 of the 2,507 net refusals lost under standard rotation. At 650/650 the number of pairs signing together rose from 22 to 1,114, although that offer was rare on the test panel. We specified these three offers as secondary comparisons in a fresh experiment.
+
+### Give independent buyers the same history
+
+![A live decision can influence the next offer. Replay preserves the offer sequence for a second pair.](figures/m3/feedback.svg)
+
+The original [Landeo and Spier working manuscript, footnote 40](https://www.law.upenn.edu/live/files/1149-spierpdf#page=13) describes matching computer-generated offers to an earlier session's sequence. Our adaptation uses a **yoked control**. For every pair trained with learning suppliers, a fresh pair receives exactly the same 8,000 offers in the same order. The replay buyers choose independently, earn rewards from their own decisions and update their own estimates. Their responses cannot change the next offer. Both buyer partners continue learning.
+
+In each of 800 new blocks we trained eight pairs with fixed suppliers (A) and eight with the balanced rotation (B). We replayed their histories to independent pairs in C and D respectively. Buyer seeds match within A/B and within C/D, with complete separation between donors, replay recipients and the held-out population. We kept equal sharing, the 15 offers, independent tabular Monte Carlo updates and standard exploration unchanged. We froze all policies before testing each arm against all eight suppliers trained in separate fixed trios in the block.
+
+The [prospective GitHub record](https://github.com/ReloadLightly/divide-and-rule/commit/6301bd04cddc51483b6aef0dbc54b9e74b113aa9) and [annotated tag](https://github.com/ReloadLightly/divide-and-rule/tree/m3-protocol-v1) preceded training. The [training seal](https://github.com/ReloadLightly/divide-and-rule/commit/4406ad4e7894235cbc47600a50bc01d612cec572) preceded evaluation. This was a public prospective protocol without third-party preregistration. The budget was 102.4 million live markets, 102.4 million replay markets and 51.2 million held-out training markets. Validation and reconstruction runs are separate.
+
+### H4 · Does reciprocal feedback change the rotation effect?
+
+| How the buyers trained | Fixed history | Rotating history | Rotation effect, points [95% interval] |
+|---|---:|---:|---:|
+| Live | A · 66.11% | B · 61.15% | −4.96 [−5.79, −4.13] |
+| Independent replay | C · 61.62% | D · 61.10% | −0.52 [−1.35, +0.30] |
+
+The sole primary outcome was the difference between these two rotation effects on held-out joint refusal. We computed $(B-A)-(D-C)$ in each block and resampled 800 complete blocks with replacement 20,000 times. Every donor history, replay recipient and held-out supplier stayed with its block.
+
+**H4 received support.** The interaction was **−4.44 percentage points** [−5.62, −3.30]. The live penalty replicated M2. The replay contrast was inconclusive. Its interval allows modest harm, and the estimate does not establish equivalence.
+
+![Live rotation, replay rotation and the two constituent comparisons](figures/m3/effects.svg)
+
+**The largest difference came from the fixed arm.** Live fixed pairs refused 4.49 points more often than independent recipients of their offer histories. The live–replay difference under rotation was only +0.06 points [−0.85, +0.95]. In other words, rotation largely erased a benefit associated with fixed reciprocal learning. We found no clear evidence that live rotating suppliers made their buyers worse against the panel than the rotating histories alone.
+
+### What the buyers accepted
+
+A free choice of any offer reveals more than the common panel. Live rotation increased the supplier's mean maximum attainable profit from 291.02 to 422.90. Under replay, those means were 430.95 and 431.40. Fewer than 5% of pairs in every arm refused the whole menu. Among 384,000 frozen probes, 21 produced unilateral signing. All other failures were joint signing. The buyers usually agreed on which action to take, even when it cost both of them money.
+
+The 650/800 and 800/650 offers accounted for 83.4% of the live loss and 74.4% of the net feedback interaction. At 650/650, joint signing was rare in live fixed training (26 of 6,400 pairs) and common in fixed replay (1,439). The many rarely tested vulnerabilities help explain why a supplier with full knowledge could earn much more than a typical unfamiliar supplier.
+
+![Offer-level contributions to changes in generalization](figures/m3/contributions.svg)
+
+At 650/800, block 0 pair 1 in B and its D counterpart both faced the offer 531 times. On the first visit just one buyer in each pair signed. Each buyer received 400. By the end, both live buyers preferred signing, worth 725 each together. Both replay buyers preferred refusal, worth 1,000 each together. Another matched history, pair 7, went the other way. The [selection rules](docs/m3_protocol.md#descriptive-dynamics) deliberately include both directions. These examples illustrate how trajectories diverge, without measuring how common each path is.
+
+![Buyer action estimates on the prespecified matched histories](figures/m3/buyers.svg)
+
+[Detailed report](docs/m3_report.md) · [Interactive trajectories](https://raw.githubusercontent.com/ReloadLightly/divide-and-rule/main/results/m3/explorer.html) · [Literature and identification](docs/m3_literature.md) · [Statistical specification](docs/m3_statistics.md) · [All estimates](results/m3/summary.csv) · [SVGs and PDFs](figures/m3/)
+
 ## Interpretation and limitations
 
-The strongest result across both studies is the separation between a supplier's ability to exploit one familiar pair and the buyers' ability to resist other suppliers. Population training changed both sides. It weakened last-opponent specialization even as more deals broke cooperation under standard exploration. A common external panel and a full-menu check revealed the difference. The experiment estimates the total effect of rematching. It cannot isolate whether changes in the offer mix caused different buyer behavior or arose because buyers changed.
+Across the three studies, the ability to exploit a familiar pair and the ability of those buyers to cooperate against new adversaries can move in opposite directions. M1 showed that a supplier can discover a weakness after the buyers stop learning. M2 showed that rotation can reduce specialization while leaving the buyers vulnerable to more offers. M3 showed that the relationship between a buyer pair's own responses and its future offers matters for the size of the rotation penalty.
 
-The game is small, sharing is enforceable and greedy policies are memoryless. Every test offer was available during training. The panel samples one distribution of frozen suppliers. The findings need not extend to unseen actions, opponents that keep adapting, other institutions or longer horizons. Estimates describe variation across independently trained groups or blocks under the specified algorithms. They exclude model uncertainty.
+Replay leaves all consequences of the donor population's learning embedded in the sequence. It changes whose learning generated that sequence. If we also restore the original buyer streams, exact self-replay reproduces every update. A fixed supplier may repeatedly exploit a particular vulnerability while other offers remain unattractive. Rotation exposes each pair to offers shaped by seven other pairs as well. The data cannot isolate which repetition created a weakness, whether timing or frequency mattered more, or whether a particular vulnerability already existed. Suppliers simply learn from profit. They neither anticipate opponent gradients nor observe identities.
 
-For international relations, the experiment suggests a distinction between blunting one actor's ability to target a coalition and making its members consistently unwilling to accept separate deals. It supplies no empirical evidence that rotating negotiating partners would protect middle powers against coercion.
+The game is small, sharing is enforceable and greedy policies are memoryless. Every test offer was available during training. The panel samples one distribution of frozen suppliers. The results need not extend to unseen actions, opponents that keep adapting, other institutions or longer horizons. Intervals measure simulation uncertainty conditional on the design.
 
-**Next experiment.** Separate the variety of offers from ongoing supplier adaptation by comparing controlled exposure to frozen supplier policies with exposure to learning suppliers at matched offer frequencies and buyer budgets. Retain the common panel and full menu so changes in specialization cannot be mistaken for generalization.
+For international relations, this suggests a distinction between blunting one actor's ability to target a coalition and making members consistently unwilling to accept separate deals. Repeated inducements could reflect an existing vulnerability or influence which deals appear attractive. The model supplies no empirical evidence that a particular negotiation strategy protects middle powers against economic coercion.
+
+**Next research question.** Would changing the timing of a repeated offer immediately after an early signature change the persistence of joint signing? A randomized intervention at a prespecified learning checkpoint could help distinguish discovery from reinforcement. The present experiment leaves that question open.
 
 ## Reproduce and explore
 
@@ -220,9 +272,25 @@ python -m pip install -r requirements.txt
 make test
 make verify
 make h3-verify
+make m3-verify
 ```
 
-The checks replay the original JavaScript in a temporary directory, verify the historical release, check H3 hashes and independently reconstruct H3 outcomes. To **rebuild H3** from the sealed policies run `make h3-rebuild`. To **retrain all 256 million H3 markets** in a separate directory run
+The checks replay the original JavaScript in a temporary directory, verify the historical release and independently reconstruct the two population studies.
+
+**M3.** Run `make m3-rebuild` to regenerate analysis tables, selected trajectories, report, figures and the [offline explorer](results/m3/explorer.html) from the sealed training release. Run `make m3-check-viewer` to recompute the full study independently in JavaScript and compare all chronological offers, final values and decisions. To retrain from zero use
+
+```bash
+run=$(mktemp -d)
+echo "$run"
+python -u -m divide_rule.m3_run --work "$run/checkpoints" --root "$run/release" --workers 5
+python -m divide_rule.m3_analysis --root "$run/release"
+python -m divide_rule.m3_dynamics --root "$run/release"
+python scripts/check_m3.py --root "$run/release"
+```
+
+The [M3 reproduction guide](docs/m3_reproduction.md) covers resuming, the archive schema and the independent checks. The [training commitments](configs/m3-allocations.csv) and [release manifest](results/m3/manifest.json) are tracked with the code.
+
+**M2.** To **rebuild H3** from the sealed policies run `make h3-rebuild`. To **retrain all 256 million H3 markets** in a separate directory run
 
 ```bash
 run=$(mktemp -d)
@@ -250,4 +318,6 @@ Open [results/explorer.html](results/explorer.html) locally without a server. It
 * Landeo, C. M. and K. E. Spier (2009). [Naked Exclusion: An Experimental Study of Contracts with Externalities](https://doi.org/10.1257/aer.99.5.1850). *American Economic Review* 99(5), 1850–1877. [Working manuscript](https://www.law.upenn.edu/live/files/1149-spierpdf#page=1).
 * Haupt, A., P. J. K. Christoffersen, M. Damani and D. Hadfield-Menell. [Formal Contracts Mitigate Social Dilemmas in Multi-Agent RL](https://arxiv.org/abs/2208.10469), version 4.
 * Zhu, S., B. Wang, G. A. Subramanian and P. Poupart (2025). [Learning to Negotiate via Voluntary Commitment](https://proceedings.mlr.press/v258/zhu25b.html). *AISTATS*, 1459–1467.
+* Foerster, J. N. et al. (2018). [Learning with Opponent-Learning Awareness](https://arxiv.org/abs/1709.04326). *AAMAS*.
+* [M3 literature and identification note](docs/m3_literature.md), including yoked controls, replay and the opponent-shaping implementation audit.
 * [Annotated bibliography and source audit](docs/source_audit.md), including the implementation revisions and international-relations references.
