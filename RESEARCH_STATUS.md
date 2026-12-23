@@ -1,6 +1,6 @@
 # Research status
 
-2026-12-23 12:07 UTC · **M5 · production in progress**
+2026-12-23 12:11 UTC · **M5 · training sealed**
 
 ## Question and hypotheses
 
@@ -8,16 +8,16 @@ Which part of training makes feedback more valuable under fixed assignment than 
 
 ## Verified evidence
 
-Protocol commit `200dd4f` and annotated `m5-protocol-v1` were checked remotely before execution. M4 is complete. The M5 development reader matched all 256 frozen policies and replayed 48 full trajectories, including both sources of profit.
+Protocol `200dd4f` verified remotely before production. The [training seal](results/lab/m5/seal.json) passed structural verification including 2,000 distinct record hashes, 80 ordered shards, identical offers across lane counterparts and unchanged prefixes. Development browser checks passed.
 
 ## Execution
 
-1,020/2,000 training blocks completed. About 3.5 minutes of generation left, then compression and seal checks. No outcome inspection. No M6 data.
+2,000/2,000 trained and sealed, 4.224 billion logical markets including panels. Generation took 417 seconds. Total wall time with archiving and readback was 468 seconds. No outcomes inspected or scored. Scoring time still to be measured.
 
 ## Obstacles
 
-Memory is sufficient for three bounded workers. Browser testing waits until training finishes. The feedback schedules balance duration and a reference joint exploration probability while allowing prior states and individual exploration rates to vary.
+No current blocker. The 135 MiB compressed numerical archive uses 80 small Git files. All M4 release references continue to match.
 
 ## Next steps and recovery
 
-If interrupted run `.venv/bin/python -u -m lab resume m5 --workers 3`. Verify the seal and publish all ordered training shards before scoring with `.venv/bin/python -m lab analyze m5`. See [methods](docs/lab/m5_protocol.md).
+Verify the published seal commit. Check with `.venv/bin/python -m lab inspect m5`, then run `.venv/bin/python -m lab analyze m5`. Publish the analysis before `.venv/bin/python -m lab validate m5 --deep --workers 3`. Do not interpret the study until the independent checks and six-perspective review are complete.
