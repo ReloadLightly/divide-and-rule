@@ -1,0 +1,19 @@
+{
+  "status": "proposed",
+  "blocks": 800,
+  "pairs_per_block": 8,
+  "suppliers_per_arm": 8,
+  "held_out_trios_per_block": 8,
+  "episodes_per_agent": 8000,
+  "regime": "required",
+  "percent": 50,
+  "algorithm": "mc",
+  "gain": 0.08,
+  "rng": "python",
+  "first_seed": 1000000,
+  "streams_per_block": 64,
+  "schedules": {"standard": [0.60, 0.02], "high": [0.90, 0.10]},
+  "assignments": ["fixed", "rotating"],
+  "bootstrap_seed": 8000000,
+  "bootstrap_draws": 20000
+}
