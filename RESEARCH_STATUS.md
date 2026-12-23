@@ -1,23 +1,23 @@
 # Research status
 
-2026-12-23 11:01 UTC · **M4 · prospective protocol**
+2026-12-23 11:05 UTC · **M4 · training sealed**
 
 ## Question and hypotheses
 
-Does supplier credit for repeated sales amplify an initial preference for signing? H6 predicts the opposite. A first sale can attract high-exploration encounters and help buyers escape. The sole primary comparison uses active minus masked credit through round 1,000 on final AA.
+Does a supplier that learns from early profits entrench or reverse the first sale? H6 predicts fewer terminal joint signing preferences under immediate credit than under a temporary block on focal updates. The registered timing and first-action contrasts test other explanations.
 
 ## Verified evidence
 
-The [baseline audit](docs/lab/baseline.md) and seven new development tests passed, including separate scalar learning, timing invariance, restart and worker equivalence. See the [protocol](docs/lab/m4_protocol.md) and [research memory](docs/lab/memory.json).
+Remote main and peeled `m4-protocol-v1` matched `d68dce3` before production. All 1,000 allocated blocks passed structural verification, including the flat-clock checks. See the [protocol](docs/lab/m4_protocol.md).
 
 ## Execution
 
-Production 0/1,000 blocks. 64 development blocks ran twice with identical hashes. Estimated generation 3–9 minutes, plus roughly 20–35 minutes for scalar validation at three workers. No M5 or M6 data.
+1,000/1,000 blocks sealed in 40 shards. The 1.984 billion logical markets took about four minutes. No production scoring yet. Estimated scalar replay 20–35 minutes.
 
 ## Obstacles
 
-No open technical blocker. The forced first event limits generalization to later encounters. The study separates timing from the total effect of the credit intervention.
+No open technical obstacle. Identifying a total feedback effect does not identify the contribution of each later offer.
 
 ## Next steps and recovery
 
-After verifying the public tag `m4-protocol-v1`, run `.venv/bin/python -m lab resume m4 --workers 3`. Publish `results/lab/m4/seal.json` and its shards before `.venv/bin/python -m lab analyze m4`, then run `.venv/bin/python -m lab validate m4 --deep`. Review the evidence before choosing M5.
+Verify the published seal commit. Check with `.venv/bin/python -m lab inspect m4`, then run `.venv/bin/python -m lab analyze m4`. Publish the analysis before `.venv/bin/python -m lab validate m4 --deep --workers 3`. Do not interpret the study until the independent checks and six-perspective review are complete.
