@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Divide and Rule · Matched learning histories</title>
+<style>
+*{box-sizing:border-box}body{background:#060e1e;color:#eff6ff;margin:auto;max-width:1210px;padding:28px;font:16px/1.5 system-ui,sans-serif;font-variant-numeric:tabular-nums}h1{font-size:clamp(26px,5vw,42px);letter-spacing:-.04em;line-height:1.1;margin:.4em 0}h2{font-size:1.18rem;margin:0 0 7px}p{margin:6px 0 14px;color:#b4c6db}small,.eyebrow,label,.muted{color:#a6bfdc;font-size:.87rem}.eyebrow{font-weight:bold;letter-spacing:.17em;color:#60e3e7}section,article{padding:18px;background:#0c1930;border:1px solid #243957;border-radius:12px;margin:15px 0}input,button,select{font:inherit;color:#f2f7ff;background:#132842;border:1px solid #3e5d7d;padding:8px;border-radius:6px;max-width:100%;min-width:0;accent-color:#55dfde}button,select{cursor:pointer}button:hover{border-color:cyan}button:disabled{opacity:.4;cursor:default}label>*{display:block;width:100%;margin-top:4px;font-size:.98rem}header,.controls,.scrub,.cards,.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}header,.row{justify-content:space-between}.controls label{flex:1 1 108px}.controls label:last-child{flex:2.1 1 220px}.controls label:nth-child(4){flex:1.3 1 130px}#slider{width:100%;padding:0;margin:0}#round{width:92px}.cards{align-items:stretch}.cards article{flex:1 1 250px;margin:0;border-top:3px solid var(--c)}strong{color:var(--c)}svg{display:block;width:100%;touch-action:pan-y;cursor:crosshair}table{border-collapse:collapse;width:100%;font-size:.91rem}td,th{text-align:right;padding:6px 4px;border-bottom:1px solid #233b55}td:first-child,th:first-child{text-align:left}th{font-size:.82rem;color:#b0cbe7;font-weight:500}.selected{background:#153954}summary{cursor:pointer;color:#81e8ed}.scroll{overflow:auto}.badge{background:#102f46;border-radius:25px;padding:6px 14px;display:inline-block;color:#a6ebff}.scrub{gap:7px}.legend{display:flex;gap:16px;flex-wrap:wrap;margin-top:8px}code{font-size:.9em}button{min-height:38px}
+@media(max-width:650px){body{padding:12px}section,article{padding:11px}.scrub button{font-size:.84rem}.legend{font-size:.86rem}header button{font-size:.85rem}td,th{font-size:.8rem}.cards{gap:8px}}
+</style></head>
+<body>
+<header><div class="eyebrow">DIVIDE AND RULE &nbsp; / &nbsp; M3b</div><button id="export">Download history · CSV</button></header>
+<h1>One checkpoint, three futures</h1>
+<p>Follow the same two buyers through 8,000 markets. Early and late each add 140 focal offers to control. Their final offer counts match. All paths share the first 1,000 decisions.</p>
+<section>
+<div class="controls">
+<label>Block · 0–799<input id="block" type="number" min="0" max="799" value="0"></label>
+<label>Pair · 0–7<input id="pair" type="number" min="0" max="7" value="0"></label>
+<label>Focal offer<select id="offer"><option value="6">650 / 800</option><option value="9">800 / 650</option></select></label>
+<label>Exploration<select id="mode"><option value="">Standard</option><option value="K">Constant</option><option value="H">High</option></select></label>
+<label>Illustrative histories<select id="cases"><option value="">Custom selection</option></select></label>
+</div>
+<div id="headline" style="margin-top:14px"></div>
+</section>
+<section>
+<div class="row"><h2>Preference at the focal offer</h2><select aria-label="Show buyer" id="buyer"><option value="0">Buyer 1</option><option value="1">Buyer 2</option></select></div>
+<small>Q(sign) − Q(refuse). Positive values favor signing. Shading marks the two intervention windows. Select a round on the graph.</small>
+<div class="legend"><strong style="--c:#82a8ff">● Control · 40 / 40</strong><strong style="--c:#44ecdd">● Early · 180 / 40</strong><strong style="--c:#ffae68">● Late · 40 / 180</strong></div>
+<div id="plot"></div>
+<input aria-label="Round slider" type="range" min="1" max="8000" id="slider" value="2000">
+<div class="scrub">Round <input aria-label="Round" id="round" type="number" min="1" max="8000" value="2000"><button id="prev">−1</button><button id="next">+1</button><button id="back">‹ Focal</button><button id="forward">Focal ›</button><button id="cut">Checkpoint</button><button id="end">Final</button></div>
+</section>
+<div id="context"></div><div class="cards" id="cards"></div>
+<section><h2>Offer history around this round</h2><small>Each cell shows the ordered payments and actual actions. A means sign and R means refuse. Select a round to see its values and payoffs.</small><div class="scroll" id="history"></div></section>
+<section><details><summary>Frozen decisions for all 15 offers</summary><div id="menu" class="scroll"></div></details></section>
+<p>Each buyer learns from the realized reward for its own action. At half sharing they earn the same amount. An exploratory action may differ from the current preference. After the checkpoint the schedules ignore buyer actions. Matched draws follow the visit number for each offer. For constant exploration, early and late end with identical values.</p>
+<small>Offline reconstruction from the published M3b seeds and numerical code. Examples include the first eligible pair per orientation and selected discordant outcomes. Use the full study for population estimates.</small>
+<script id="engine">
+/*ENGINE*/
+</script>
+<script>
+(()=> {
+const $=id=>document.getElementById(id), cases=/*CASES*/[], colors=["#82a8ff","#44ecdd","#ffae68"], labels=["Control","Early","Late"];
+const pairText=(a,b)=>"RA"[a]+"RA"[b], money=k=>menu[k].join("/"), fmt=x=>x.toFixed(2);
+let arms, k, current=2000, width;
+function bounded(id) {
+  const el=$(id), x=Math.max(+el.min,Math.min(+el.max,Math.round(+el.value)));
+  el.value=x; return x;
+}
+function loadPair(){
+  k=+$("offer").value;
+  const prefix=[], run=api3b.setup(bounded("block"),bounded("pair"),false,r=>{if(r.round<=1000)prefix.push(r)});
+  const point=run.live.checkpoint, s=api3b.state(point.qa,point.qb,k);
+  $("headline").innerHTML='<span class="badge">Round 1,000 · '+s+'</span> &nbsp; '+(s==="AA"?"Eligible for H5":"Outside the primary AA group")+' · '+money(k);
+  arms=["C","E","L"].map(tag=>{
+    const rows=[...prefix], out=api3b.branch(point,run.paths[k][tag],k,run.bank,$("mode").value,r=>rows.push(r));
+    let q=[[0,0],[0,0]], n=0;
+    const series=rows.map(r=>{
+      if(r.k===k){n++;q=[r.qa,r.qb]}
+      return {q,n,state:api3b.state(q[0],q[1],0)};
+    });
+    return {rows,out,series};
+  });
+  $("menu").innerHTML=table(menu.map((o,j)=>[money(j),...arms.map(({out})=>pairText(out.a[j],out.b[j]))]),"Offer",k);
+  plot(); show(current);
+}
+function table(rows,left,idx) {
+  return '<table><thead><tr><th>'+left+'</th>'+labels.map(x=>'<th>'+x+'</th>').join("")+'</tr></thead><tbody>'+rows.map((row,i)=>'<tr class="'+(i===idx?"selected":"")+'">'+row.map(v=>'<td>'+v+'</td>').join("")+'</tr>').join("")+'</tbody></table>';
+}
+
+function plot(){
+  const u=+$("buyer").value, w=width=Math.max(305,$("plot").clientWidth), h=250;
+  const x=r=>45+(w-65)*r/8000, y=v=>114-.096*v;
+  let svg='<svg role="img" aria-label="Three trajectories of sign minus refuse estimates" viewBox="0 0 '+w+' '+h+'">';
+  for(const r of [1000,3000])svg+='<rect fill="#192d4b" x="'+x(r)+'" y="14" width="'+(x(1000)-45)+'" height="200"/>';
+  for(const v of [1000,500,0,-500,-1000])svg+='<path stroke="'+(v?"#263c59":"#98adcc")+'" d="M45 '+y(v)+'H'+(w-20)+'"/><text fill="#a6bfdc" x="40" y="'+(y(v)+4)+'" font-size="12" text-anchor="end">'+v+'</text>';
+  for(let r=0;r<=8000;r+=w<570?2000:1000)svg+='<text fill="#a6bfdc" x="'+x(r)+'" y="238" font-size="12" text-anchor="middle">'+(r?r/1000+"k":0)+'</text>';
+  arms.forEach(({series},j)=>{
+    let d="M45 114", last=0;
+    series.forEach(({q},t)=>{
+      const v=q[u][1]-q[u][0];
+      if(v!==last){d+="H"+x(t+1).toFixed(2)+"V"+y(v).toFixed(2);last=v}
+    });
+    svg+='<path fill="none" stroke="'+colors[j]+'" stroke-width="'+[3.8,2.6,1.7][j]+'" d="'+d+'H'+x(8000)+'" '+(j===2?'stroke-dasharray="6 3"':'')+'/>';
+  });
+  $("plot").innerHTML=svg+'<path id="marker" stroke="white" d="M0 12V218"/></svg>';
+}
+function show(time){
+  $("round").value=time; current=bounded("round"); $("slider").value=current;
+  $("marker").setAttribute("transform","translate("+(45+(width-65)*current/8000)+",0)");
+  const t=current-1;
+  $("context").innerHTML="<p>Round "+current+" · "+(current<=1000?"Shared live learning":"Exogenous offers")+" · exploration "+(100*arms[0].rows[t].epsilon).toFixed(3)+"% · A signs, R refuses. Values shown after the update.</p>";
+  $("cards").innerHTML=arms.map(({rows,series},j)=>{
+    const r=rows[t],p=series[t];
+    const values=(a,b)=>'<tr><td>Buyer 1</td><td>'+fmt(a[0])+'</td><td>'+fmt(a[1])+'</td></tr><tr><td>Buyer 2</td><td>'+fmt(b[0])+'</td><td>'+fmt(b[1])+'</td></tr>';
+    const head=title=>'<tr><th>'+title+'</th><th>Q(refuse)</th><th>Q(sign)</th></tr>';
+    return '<article style="--c:'+colors[j]+'"><h2><strong>'+labels[j]+'</strong> · '+money(r.k)+' → '+pairText(r.a,r.b)+'</h2><small>Each buyer '+r.r+' &nbsp; · &nbsp; Supplier '+r.profit+'</small><table>'+head("Presented")+values(r.qa,r.qb)+head("Focal")+values(...p.q)+'</table><p>Focal visits '+p.n+' · '+p.state+' now<br>Terminal preference <strong>'+series[7999].state+'</strong></p></article>';
+  }).join("");
+  const a=Math.max(0,Math.min(t-3,7993));
+  $("history").innerHTML=table(Array.from({length:7},(_,i)=>['<button data-round="'+(a+i+1)+'">'+(a+i+1)+'</button>',...arms.map(({rows})=>{
+    const r=rows[a+i], txt=money(r.k)+" "+pairText(r.a,r.b);
+    return r.k===k?'<b style="color:#69f5e3">'+txt+'</b>':txt;
+  })]),"Round",t-a);
+  $("prev").disabled=current===1;$("next").disabled=current===8000;
+  for(const [id,d] of [["forward",1],["back",-1]]){
+    let n=t+d;
+    while(n>=0 && n<8000 && !arms.some(z=>z.rows[n].k===k))n+=d;
+    $(id).disabled=n<0||n>=8000;$(id).onclick=()=>show(n+1);
+  }
+}
+$("cases").onchange=()=>{
+  if(!$("cases").value)return;
+  const item=cases[+$("cases").value];
+  for(const id of ["block","pair","offer"])$(id).value=item[id];
+  $("mode").value="";loadPair();
+};
+cases.forEach((r,j)=>$("cases").add(new Option(money(+r.offer)+" · "+r.selection.replace("_"," "),j)));
+for(const id of ["block","pair","offer","mode"])$(id).onchange=()=>{$("cases").value="";loadPair()};
+$("buyer").onchange=()=>{plot();show(current)};
+$("slider").oninput=()=>show(+$("slider").value);
+$("round").onchange=()=>show(+$("round").value);
+$("plot").onclick=e=>show(Math.round((e.clientX-$("plot").getBoundingClientRect().left-45)*8000/(width-65)));
+$("prev").onclick=()=>show(current-1);$("next").onclick=()=>show(current+1);
+$("history").onclick=e=>{if(e.target.dataset.round)show(+e.target.dataset.round)};
+$("cut").onclick=()=>show(1000);$("end").onclick=()=>show(8000);
+$("export").onclick=()=>{
+  const csv=["block,pair,focal,mode,schedule,round,offer,a,b,reward_each,profit,epsilon,q1r,q1a,q2r,q2a,focal_state,f1r,f1a,f2r,f2a"];
+  arms.forEach(({rows,series},j)=>rows.forEach((r,t)=>csv.push([$("block").value,$("pair").value,k,$("mode").value||"standard",labels[j],t+1,r.k,r.a,r.b,r.r,r.profit,r.epsilon,...r.qa,...r.qb,series[t].state,...series[t].q.flat()].join(","))));
+  const a=document.createElement("a");a.download="m3b-histories.csv";
+  a.href=URL.createObjectURL(new Blob([csv.join("\n")],{type:"text/csv"}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000);
+};
+window.onresize=()=>{plot();show(current)};
+if(cases.length){$("cases").value=String(Math.max(0,cases.findIndex(r=>r.selection==="escape")));$("cases").onchange()}else loadPair();
+})();
+</script></body></html>

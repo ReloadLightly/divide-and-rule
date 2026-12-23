@@ -1,0 +1,18 @@
+node scripts/check_m3b_viewer.cjs --workers 3
+Viewer verified 50/800 blocks in 58s
+Viewer verified 100/800 blocks in 58s
+Viewer verified 150/800 blocks in 61s
+Viewer verified 200/800 blocks in 98s
+Viewer verified 250/800 blocks in 99s
+Viewer verified 300/800 blocks in 101s
+Viewer verified 350/800 blocks in 146s
+Viewer verified 400/800 blocks in 146s
+Viewer verified 450/800 blocks in 149s
+Viewer verified 500/800 blocks in 184s
+Viewer verified 550/800 blocks in 186s
+Viewer verified 600/800 blocks in 187s
+Viewer verified 650/800 blocks in 226s
+Viewer verified 700/800 blocks in 230s
+Viewer verified 750/800 blocks in 232s
+Viewer verified 800/800 blocks in 246s
+All 6,400 pairs matched byte for byte, including 38,400 schedule digests, 115,200 branches, live and donor histories, checkpoints, trajectories and panels.

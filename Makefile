@@ -75,3 +75,38 @@ m3-rebuild: m3-analyze
 	$(MAKE) m3-figures
 	$(MAKE) m3-report
 	$(MAKE) m3-verify
+
+.PHONY: m3b-retrospective m3b-train m3b-analyze m3b-figures m3b-viewer m3b-check-viewer m3b-rebuild m3b-verify m3b-audit
+
+m3b-retrospective:
+	$(PYTHON) -m divide_rule.m3_retrospective --workers $(WORKERS)
+	$(PYTHON) -m divide_rule.m3_retrospective_tables
+	node scripts/m3_retrospective_check.cjs
+
+m3b-train:
+	$(PYTHON) -u -m divide_rule.m3b_run --workers $(WORKERS)
+
+m3b-analyze:
+	$(PYTHON) -m divide_rule.m3b_analysis
+	$(PYTHON) -m divide_rule.m3b_cases
+	$(PYTHON) -m divide_rule.m3b_background
+
+m3b-figures:
+	$(PYTHON) -m divide_rule.m3b_figures
+
+m3b-viewer:
+	$(PYTHON) -m divide_rule.m3b_explorer
+
+m3b-check-viewer:
+	node scripts/check_m3b_viewer.cjs --workers $(WORKERS)
+
+m3b-verify:
+	$(PYTHON) -m divide_rule.m3b_manifest
+	$(PYTHON) scripts/check_m3b.py --workers $(WORKERS)
+
+m3b-audit:
+	$(PYTHON) scripts/check_m3b.py --deep --workers $(WORKERS)
+	$(PYTHON) scripts/check_m3b_tables.py
+
+m3b-rebuild: m3b-analyze
+	$(MAKE) m3b-figures m3b-viewer

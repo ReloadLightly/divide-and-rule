@@ -1,0 +1,510 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Divide and Rule · Matched learning histories</title>
+<style>
+*{box-sizing:border-box}body{background:#060e1e;color:#eff6ff;margin:auto;max-width:1210px;padding:28px;font:16px/1.5 system-ui,sans-serif;font-variant-numeric:tabular-nums}h1{font-size:clamp(26px,5vw,42px);letter-spacing:-.04em;line-height:1.1;margin:.4em 0}h2{font-size:1.18rem;margin:0 0 7px}p{margin:6px 0 14px;color:#b4c6db}small,.eyebrow,label,.muted{color:#a6bfdc;font-size:.87rem}.eyebrow{font-weight:bold;letter-spacing:.17em;color:#60e3e7}section,article{padding:18px;background:#0c1930;border:1px solid #243957;border-radius:12px;margin:15px 0}input,button,select{font:inherit;color:#f2f7ff;background:#132842;border:1px solid #3e5d7d;padding:8px;border-radius:6px;max-width:100%;min-width:0;accent-color:#55dfde}button,select{cursor:pointer}button:hover{border-color:cyan}button:disabled{opacity:.4;cursor:default}label>*{display:block;width:100%;margin-top:4px;font-size:.98rem}header,.controls,.scrub,.cards,.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}header,.row{justify-content:space-between}.controls label{flex:1 1 108px}.controls label:last-child{flex:2.1 1 220px}.controls label:nth-child(4){flex:1.3 1 130px}#slider{width:100%;padding:0;margin:0}#round{width:92px}.cards{align-items:stretch}.cards article{flex:1 1 250px;margin:0;border-top:3px solid var(--c)}strong{color:var(--c)}svg{display:block;width:100%;touch-action:pan-y;cursor:crosshair}table{border-collapse:collapse;width:100%;font-size:.91rem}td,th{text-align:right;padding:6px 4px;border-bottom:1px solid #233b55}td:first-child,th:first-child{text-align:left}th{font-size:.82rem;color:#b0cbe7;font-weight:500}.selected{background:#153954}summary{cursor:pointer;color:#81e8ed}.scroll{overflow:auto}.badge{background:#102f46;border-radius:25px;padding:6px 14px;display:inline-block;color:#a6ebff}.scrub{gap:7px}.legend{display:flex;gap:16px;flex-wrap:wrap;margin-top:8px}code{font-size:.9em}button{min-height:38px}
+@media(max-width:650px){body{padding:12px}section,article{padding:11px}.scrub button{font-size:.84rem}.legend{font-size:.86rem}header button{font-size:.85rem}td,th{font-size:.8rem}.cards{gap:8px}}
+</style></head>
+<body>
+<header><div class="eyebrow">DIVIDE AND RULE &nbsp; / &nbsp; M3b</div><button id="export">Download history · CSV</button></header>
+<h1>One checkpoint, three futures</h1>
+<p>Follow the same two buyers through 8,000 markets. Early and late each add 140 focal offers to control. Their final offer counts match. All paths share the first 1,000 decisions.</p>
+<section>
+<div class="controls">
+<label>Block · 0–799<input id="block" type="number" min="0" max="799" value="0"></label>
+<label>Pair · 0–7<input id="pair" type="number" min="0" max="7" value="0"></label>
+<label>Focal offer<select id="offer"><option value="6">650 / 800</option><option value="9">800 / 650</option></select></label>
+<label>Exploration<select id="mode"><option value="">Standard</option><option value="K">Constant</option><option value="H">High</option></select></label>
+<label>Illustrative histories<select id="cases"><option value="">Custom selection</option></select></label>
+</div>
+<div id="headline" style="margin-top:14px"></div>
+</section>
+<section>
+<div class="row"><h2>Preference at the focal offer</h2><select aria-label="Show buyer" id="buyer"><option value="0">Buyer 1</option><option value="1">Buyer 2</option></select></div>
+<small>Q(sign) − Q(refuse). Positive values favor signing. Shading marks the two intervention windows. Select a round on the graph.</small>
+<div class="legend"><strong style="--c:#82a8ff">● Control · 40 / 40</strong><strong style="--c:#44ecdd">● Early · 180 / 40</strong><strong style="--c:#ffae68">● Late · 40 / 180</strong></div>
+<div id="plot"></div>
+<input aria-label="Round slider" type="range" min="1" max="8000" id="slider" value="2000">
+<div class="scrub">Round <input aria-label="Round" id="round" type="number" min="1" max="8000" value="2000"><button id="prev">−1</button><button id="next">+1</button><button id="back">‹ Focal</button><button id="forward">Focal ›</button><button id="cut">Checkpoint</button><button id="end">Final</button></div>
+</section>
+<div id="context"></div><div class="cards" id="cards"></div>
+<section><h2>Offer history around this round</h2><small>Each cell shows the ordered payments and actual actions. A means sign and R means refuse. Select a round to see its values and payoffs.</small><div class="scroll" id="history"></div></section>
+<section><details><summary>Frozen decisions for all 15 offers</summary><div id="menu" class="scroll"></div></details></section>
+<p>Each buyer learns from the realized reward for its own action. At half sharing they earn the same amount. An exploratory action may differ from the current preference. After the checkpoint the schedules ignore buyer actions. Matched draws follow the visit number for each offer. For constant exploration, early and late end with identical values.</p>
+<small>Offline reconstruction from the published M3b seeds and numerical code. Examples include the first eligible pair per orientation and selected discordant outcomes. Use the full study for population estimates.</small>
+<script id="engine">
+// Independent reconstruction of the published M3 learning histories.
+// CPython random.Random for one-word positive integer seeds. As in H3,
+// getrandbits and random() consume different numbers of MT outputs.
+"use strict";
+const amounts = [100, 650, 800, 1100];
+const menu = amounts.flatMap(x => amounts.filter(y => x+y <= 1950).map(y => [x,y]));
+
+class Stream {
+  constructor(seed) {
+    const s = this.s = new Uint32Array(624);
+    s[0] = 19650218;
+    const mul = (x,k) => Math.imul(x ^ (x >>> 30), k);
+    for (let i=1;i<624;i++) s[i] = mul(s[i-1],1812433253)+i;
+    let i = 1;
+    for (const [n,factor] of [[624,1664525],[623,1566083941]]) {
+      for (let j=0;j<n;j++) {
+        s[i] = (s[i] ^ mul(s[i-1],factor)) + (n===624 ? seed : -i);
+        if (++i===624) { s[0] = s[623]; i = 1; }
+      }
+    }
+    s[0] = 0x80000000;
+    this.pos = 624;
+  }
+  word() {
+    if (this.pos===624) {
+      const s = this.s;
+      for (let i=0;i<624;i++) {
+        const v = (s[i]&0x80000000) | (s[(i+1)%624]&0x7fffffff);
+        s[i] = s[(i+397)%624] ^ (v>>>1) ^ ((v&1) ? 0x9908b0df : 0);
+      }
+      this.pos = 0;
+    }
+    let v = this.s[this.pos++];
+    v ^= v>>>11; v ^= (v<<7)&0x9d2c5680; v ^= (v<<15)&0xefc60000;
+    return (v ^ (v>>>18))>>>0;
+  }
+  draw() {
+    return ((this.word()>>>5)*67108864+(this.word()>>>6))/9007199254740992;
+  }
+  sample() {
+    const pool=[0,1,2,3,4,5,6,7], out=[];
+    for (let n=8;n>0;n--) {
+      let j;
+      do { j=this.word()>>>Math.clz32(n); } while (j>=n);
+      out.push(pool[j]);
+      pool[j]=pool[n-1];
+    }
+    return out;
+  }
+}
+
+class Agent {
+  constructor(seed, length) {
+    this.stream = new Stream(seed);
+    this.q = new Float64Array(length);
+    this.explored = false;
+  }
+  choose(k, epsilon) {
+    this.explored = this.stream.draw()<epsilon;
+    if (this.explored || this.q[k]===this.q[k+1]) return +(this.stream.draw()<0.5);
+    return +(this.q[k+1]>this.q[k]);
+  }
+  offer(epsilon) {
+    this.explored = this.stream.draw()<epsilon;
+    if (this.explored) return Math.floor(15*this.stream.draw());
+    let best=0, n=1;
+    for (let k=1;k<15;k++) {
+      if (this.q[k]>this.q[best]) { best=k; n=1; }
+      else if (this.q[k]===this.q[best] && this.stream.draw()<1/(++n)) best=k;
+    }
+    return best;
+  }
+  update(k, reward) { this.q[k] += 0.08*(reward-this.q[k]); }
+}
+
+function interact(pair,k,epsilon) {
+  const a=pair.left.choose(2*k,epsilon), b=pair.right.choose(2*k,epsilon);
+  const paid=a*menu[k][0]+b*menu[k][1];
+  pair.buyer=paid ? paid/2 : 1000;
+  pair.profit=paid ? 1950-paid : 0;
+  pair.action=2*a+b;
+  pair.left.update(2*k+a,pair.buyer);
+  pair.right.update(2*k+b,pair.buyer);
+}
+
+function snapshot(pair,k) {
+  return {action:pair.action, buyer:pair.buyer, profit:pair.profit,
+          explore:[pair.left.explored,pair.right.explored],
+          values:[pair.left.q[2*k],pair.left.q[2*k+1],pair.right.q[2*k],pair.right.q[2*k+1]]};
+}
+
+function freeze(pairs) {
+  return pairs.map(p=>menu.map((_,k)=>2*p.left.choose(2*k,0)+p.right.choose(2*k,0)));
+}
+
+// Horizon and schedules are fixed. One id is live fixed (A), rotating (B)
+// or the independent panel (H). Replay consumes only offers and its own RNGs.
+function reconstruct(block,id,pair=-1,first=20000000) {
+  const base=first+128*block, start=base+(id==="H" ? 40 : 0);
+  const rng=new Stream(base+64);
+  const eight=fn=>Array.from({length:8},(_,i)=>fn(i));
+  const buyers=offset=>eight(i=>({left:new Agent(offset+i,30),right:new Agent(offset+8+i,30)}));
+  const live=buyers(start), replay=id==="H" ? null : buyers(base+24);
+  const sellers=eight(i=>new Agent(start+16+i,15));
+  const history=new Uint8Array(64000), assignments=new Uint8Array(64000), rows=[];
+  let x,y,z;
+  for (let t=0;t<8000;t++) {
+    if (id==="B" && t%8===0) { x=rng.sample(); y=rng.sample(); z=rng.sample(); }
+    const epsilon=0.02+(0.60-0.02)*(1-t/8000);
+    for (let i=0;i<8;i++) {
+      const j=id==="B" ? y[(x[i]+z[t%8])%8] : i;
+      const seller=sellers[j], k=seller.offer(epsilon);
+      history[8*t+i]=k;
+      assignments[8*t+i]=j;
+      interact(live[i],k,epsilon);
+      seller.update(k,live[i].profit);
+      if (replay) interact(replay[i],k,epsilon);
+      if (i===pair) rows.push({k,j,epsilon,qs:seller.q[k],explore:seller.explored,
+                               live:snapshot(live[i],k), replay:replay && snapshot(replay[i],k)});
+    }
+  }
+  return {live,replay,sellers,history,assignments,rows,choices:sellers.map(s=>s.offer(0)),
+          donor:freeze(live),recipient:replay && freeze(replay)};
+}
+if (typeof module!=="undefined") module.exports={reconstruct,menu,Stream};
+// Same numerical kernel in the offline reader and the training workers.
+// During production Node receives one block job at a time. No panel scoring here.
+"use strict";
+const api3b = (() => {
+  const node = typeof module !== "undefined";
+  const {Stream: RNG, menu: offers} = node ? require("./m3_engine.js") : {Stream, menu};
+  const cfg = node ? require("../configs/m3b.json") : {"blocks": 800, "pairs": 8, "rounds": 8000, "checkpoint": 1000, "focal": [6, 9], "gain": 0.08, "sharing": 0.5, "windows": [[1001, 2000], [3001, 4000]], "doses": {"C": [40, 40], "E": [180, 40], "L": [40, 180]}, "standard": [0.6, 0.02], "high": [0.9, 0.1], "constant": 0.27375, "sustained": 20, "landmarks": [1500, 2000, 2500, 3000, 3500, 4000, 5000, 6000, 7000, 8000], "live_seed": 40000000, "donor_seed": 50000000, "panel_seed": 60000000, "fork_seed": 70000000, "development_offset": 100000000, "bootstrap_seed": 91000000, "bootstrap_draws": 20000, "shard_blocks": 50};
+  const {checkpoint: cut, rounds: T, gain, focal} = cfg;
+  const saveAt = new Set(cfg.landmarks);
+  const bits = x=>Array.from(x);
+  function check(ok, why) { if (!ok) throw Error(why); }
+  function allocation(b,i,dev=false) {
+    check(Number.isInteger(b) && b>=0 && b<cfg.blocks && Number.isInteger(i) && i>=0 && i<8, "identity");
+    const j = 8*b+i, extra = dev ? cfg.development_offset : 0;
+    return [cfg.live_seed+extra+64*j, cfg.donor_seed+extra+64*j,
+            cfg.panel_seed+extra+64*j, cfg.fork_seed+extra+128*j];
+  }
+  function epsilon(t,schedule="") {
+    if (schedule==="K") return cfg.constant;
+    const [start,floor] = schedule==="H" ? cfg.high : cfg.standard;
+    return floor+(start-floor)*(1-t/T);
+  }
+  function state(qa,qb,k) {
+    const a=qa[k*2+1]-qa[2*k], b=qb[2*k+1]-qb[2*k];
+    if (a===0 || b===0) return "tie";
+    return (a>0?"A":"R")+(b>0?"A":"R");
+  }
+  class Track {
+    constructor(k) {
+      this.k=k; this.visits=0; this.streak=0; this.first=0; this.reversed=0; this.path=[];
+    }
+    observe(t,deal,x,y) {
+      if (this.k===deal) {
+        ++this.visits;
+        const s=state(x,y,deal);
+        this.streak=s==="RR" ? this.streak+1 : 0;
+        if (!this.first && this.streak>=cfg.sustained) this.first=t+1;
+        if (this.first && s==="AA") this.reversed=1;
+      }
+      if (saveAt.has(t+1)) {
+        const u=2*this.k;
+        this.path.push([t+1,x[u+1]-x[u],y[u+1]-y[u],this.visits]);
+      }
+    }
+    record() {
+      return {visits:this.visits,first:this.first,reversed:this.reversed,path:this.path};
+    }
+  }
+
+  // Cursor plus initial seed is a lossless, resumable encoding of the RNG state.
+  class Learner {
+    constructor(seed,n) {
+      this.seed=seed; this.stream=new RNG(seed); this.draws=0; this.q=new Float64Array(n);
+    }
+    draw() { ++this.draws; return this.stream.draw(); }
+    buy(k,e) {
+      if (this.draw()<e || this.q[k]===this.q[k+1]) return +(this.draw()<.5);
+      return +(this.q[k+1]>this.q[k]);
+    }
+    sell(e) {
+      if (this.draw()<e) return Math.floor(15*this.draw());
+      let best=0, ties=1;
+      for (let k=1;k<15;k++) {
+        if (this.q[k]>this.q[best]) { best=k; ties=1; }
+        else if (this.q[k]===this.q[best] && this.draw()<1/(++ties)) best=k;
+      }
+      return best;
+    }
+  }
+  function settle(x,y,q,k,a,b) {
+    const paid=offers[k][0]*a+offers[k][1]*b;
+    const r=paid ? paid*cfg.sharing : 1000;
+    const profit=paid ? 1950-paid : 0;
+    x[2*k+a]+=gain*(r-x[2*k+a]);
+    y[2*k+b]+=gain*(r-y[2*k+b]);
+    if (q) q[k]+=gain*(profit-q[k]);
+    return r;
+  }
+  function observe(hook,t,k,a,b,r,x,y,e,q) {
+    const u=2*k, paid=offers[k][0]*a+offers[k][1]*b;
+    hook({round:t+1,k,a,b,r,profit:paid ? 1950-paid : 0,epsilon:e,
+          qa:[x[u],x[u+1]],qb:[y[u],y[u+1]],qs:q ? q[k] : null});
+  }
+  function trio(seed,kind,hook) {
+    const left=new Learner(seed,30), right=new Learner(seed+1,30), seller=new Learner(seed+2,15);
+    const x=left.q, y=right.q, q=seller.q, live=kind==="live";
+    const tape=new Uint8Array(T), tracks=focal.map(k=>new Track(k));
+    let checkpoint;
+    for (let t=0;t<T;t++) {
+      const e=epsilon(t), k=seller.sell(e);
+      const a=left.buy(2*k,e), b=right.buy(2*k,e);
+      const r=settle(x,y,q,k,a,b);
+      tape[t]=k;
+      if (hook) observe(hook,t,k,a,b,r,x,y,e,q);
+      if (live && t+1===cut) {
+        checkpoint={steps:cut,qa:bits(x),qb:bits(y),qs:bits(q),
+                    cursors:[left,right,seller].map(z=>[z.seed,z.draws]),
+                    initial:focal.map(k=>state(x,y,k))};
+      }
+      if (live && t>=cut) for (const track of tracks) track.observe(t,k,x,y);
+    }
+    const choice=seller.sell(0);
+    if (!live) return {tape,choice,qs:bits(q)};
+    const out={qa:bits(x),qb:bits(y),qs:bits(q),choice,
+               a:offers.map((_,k)=>left.buy(2*k,0)), b:offers.map((_,k)=>right.buy(2*k,0)),
+               track:Object.fromEntries(tracks.map(tr=>[tr.k,tr.record()]))};
+    return {tape,checkpoint,out};
+  }
+
+  // Identical randomized positions in the two orientation experiments.
+  // Convertibles have the same replacement vector in both windows.
+  function permute(seed,first,last) {
+    const rng=new RNG(seed), times=Array.from({length:last-first+1},(_,j)=>first-1+j);
+    for (let n=times.length;n>1;n--) {
+      const i=Math.floor(rng.draw()*n), temp=times[n-1];
+      times[n-1]=times[i]; times[i]=temp;
+    }
+    return times;
+  }
+  function other(rng,k) {
+    const v=Math.floor(14*rng.draw());
+    return v+(v>=k);
+  }
+  function schedules(donor,seed,k) {
+    const ori=focal.indexOf(k), fill=new RNG(seed+5+ori), repl=new RNG(seed+7+ori);
+    const [base,more]=[cfg.doses.C[0],cfg.doses.E[0]];
+    const substitutes=Array.from({length:more-base},()=>other(repl,k));
+    const C=donor.slice(cut), E=C.slice(), L=C.slice();
+    for (let w=0;w<2;w++) {
+      const times=permute(seed+3+w,...cfg.windows[w]);
+      for (let j=0;j<times.length;j++) {
+        const t=times[j]-cut;
+        let value=C[t];
+        if (j<base) value=k;
+        else if (j<more) value=substitutes[j-base];
+        else if (value===k) value=other(fill,k);
+        C[t]=value;
+        E[t]=j<cfg.doses.E[w] ? k : value;
+        L[t]=j<cfg.doses.L[w] ? k : value;
+      }
+    }
+    return {C,E,L};
+  }
+  function counts(tape) {
+    const n=Array(15).fill(0);
+    for (const k of tape) ++n[k];
+    return n;
+  }
+  function same(a,b) { return a.length===b.length && a.every((v,i)=>v===b[i]); }
+  function verifySchedules(s,k,donor) {
+    const {C,E,L}=s;
+    check(C.length===T-cut && E.length===C.length && L.length===C.length,"length");
+    check(same(counts(E),counts(L)),"unmatched menu");
+    for (const [w,[first,last]] of cfg.windows.entries()) {
+      for (const tag of ["C","E","L"]) {
+        const series=s[tag].subarray(first-1-cut,last-cut);
+        check(counts(series)[k]===cfg.doses[tag][w],"dose");
+      }
+    }
+    for (let u=0;u<C.length;u++) {
+      if (u<1000) check(L[u]===C[u] && (E[u]===C[u] || E[u]===k),"early");
+      else if (2000<=u && u<3000) check(E[u]===C[u] && (L[u]===C[u] || L[u]===k),"late");
+      else check(E[u]===L[u] && L[u]===C[u] && C[u]===donor[cut+u],"background");
+    }
+  }
+  // Purpose 0 gates exploration, 1 chooses the random action, 2 resolves
+  // a training tie, 3 resolves a terminal tie. Index by post-fork visit.
+  function draws(seed,cap) {
+    const out=[];
+    for (let k=0;k<15;k++) {
+      const table=[];
+      for (let buyer=0;buyer<2;buyer++) {
+        const start=seed+4*(15*buyer+k);
+        const columns=[];
+        for (let purpose=0;purpose<4;purpose++) {
+          const rng=new RNG(start+purpose);
+          const column=new Float64Array(purpose===3 ? 1 : cap[k]);
+          for (let j=0;j<column.length;j++) column[j]=rng.draw();
+          columns.push(column);
+        }
+        table.push(columns);
+      }
+      out.push(table);
+    }
+    return out;
+  }
+  function decide(x,u,e,d,j) {
+    if (d[0][j]<e) return +(d[1][j]<.5);
+    if (x[u]===x[u+1]) return +(d[2][j]<.5);
+    return +(x[u+1]>x[u]);
+  }
+  function branch(start,tape,k,bank,mode,hook) {
+    const x=Float64Array.from(start.qa), y=Float64Array.from(start.qb);
+    const tracker=new Track(k), n=Array(15).fill(0);
+    for (let u=0;u<tape.length;u++) {
+      const t=cut+u, v=tape[u], j=n[v]++, e=epsilon(t,mode), d=bank[v];
+      const a=decide(x,2*v,e,d[0],j), b=decide(y,2*v,e,d[1],j);
+      const r=settle(x,y,null,v,a,b);
+      tracker.observe(t,v,x,y);
+      if (hook) observe(hook,t,v,a,b,r,x,y,e,null);
+    }
+    for (let j=0;j<15;j++) check(n[j]<=bank[j][0][0].length,"random bank exhausted");
+    const freeze=(q,p)=>offers.map((_,v)=>q[2*v]===q[2*v+1] ?
+        +(bank[v][p][3][0]<.5) : +(q[2*v+1]>q[2*v]));
+    return {qa:bits(x),qb:bits(y),a:freeze(x,0),b:freeze(y,1),track:tracker.record()};
+  }
+
+  function setup(b,i,dev,hook) {
+    const keys=allocation(b,i,dev);
+    const live=trio(keys[0],"live",hook), donor=trio(keys[1],"donor");
+    const paths={}, cap=Array(15).fill(0);
+    for (const k of focal) {
+      const tapes=schedules(donor.tape,keys[0],k);
+      verifySchedules(tapes,k,donor.tape);
+      paths[k]=tapes;
+      for (const tape of Object.values(tapes)) counts(tape).forEach((n,j)=>cap[j]=Math.max(n,cap[j]));
+    }
+    return {keys,live,donor,paths,bank:draws(keys[3],cap)};
+  }
+  function hex(tape) { return Array.from(tape,k=>k.toString(16)).join(""); }
+  function trainPair(b,i,dev,hash) {
+    const {keys,live,donor,paths,bank}=setup(b,i,dev);
+    const panel=trio(keys[2],"panel");
+    const forks={}, schedulesMeta={};
+    for (const k of focal) {
+      const outcomes={}, meta={};
+      for (const [tag,tape] of Object.entries(paths[k])) {
+        meta[tag]={counts:counts(tape),digest:hash(tape)};
+        for (const mode of ["","K","H"]) outcomes[mode+tag]=branch(live.checkpoint,tape,k,bank,mode);
+      }
+      for (const key of ["qa","qb","a","b"]) check(same(outcomes.KE[key],outcomes.KL[key]),"constant invariance");
+      forks[k]=outcomes; schedulesMeta[k]=meta;
+    }
+    return {keys,checkpoint:live.checkpoint,live:live.out,history:hex(live.tape),
+            donor:hex(donor.tape),donorChoice:donor.choice,panelChoice:panel.choice,
+            panelValues:panel.qs,forks,schedules:schedulesMeta,decisions:3*T+18*(T-cut)};
+  }
+  return {cfg,allocation,state,setup,branch,counts,schedules,draws,trainPair,trio,epsilon,verifySchedules};
+})();
+if (typeof module!=="undefined") {
+  module.exports=api3b;
+  if (require.main===module) {
+    const readline=require("node:readline"), crypto=require("node:crypto");
+    const digest=bytes=>crypto.createHash("sha256").update(bytes).digest("hex");
+    const jobs=readline.createInterface({input:process.stdin});
+    jobs.on("line",line=>{
+      const {block,dev,source}=JSON.parse(line);
+      const pairs=Array.from({length:8},(_,i)=>api3b.trainPair(block,i,dev,digest));
+      process.stdout.write(JSON.stringify({source,block,pairs,panel:pairs.map(p=>p.panelChoice)})+"\n");
+    });
+  }
+}
+
+</script>
+<script>
+(()=> {
+const $=id=>document.getElementById(id), cases=[{"case": "0", "block": "0", "pair": "0", "offer": "9", "selection": "anchor", "C": "RR", "E": "RR", "L": "RR"}, {"case": "1", "block": "0", "pair": "4", "offer": "6", "selection": "anchor", "C": "AA", "E": "RR", "L": "AA"}, {"case": "2", "block": "0", "pair": "4", "offer": "6", "selection": "escape", "C": "AA", "E": "RR", "L": "AA"}, {"case": "3", "block": "0", "pair": "4", "offer": "6", "selection": "early_only", "C": "AA", "E": "RR", "L": "AA"}, {"case": "4", "block": "1", "pair": "1", "offer": "9", "selection": "escape", "C": "AA", "E": "RR", "L": "AA"}, {"case": "5", "block": "1", "pair": "1", "offer": "9", "selection": "early_only", "C": "AA", "E": "RR", "L": "AA"}, {"case": "6", "block": "9", "pair": "0", "offer": "9", "selection": "entrench", "C": "RR", "E": "AA", "L": "RR"}, {"case": "7", "block": "9", "pair": "0", "offer": "9", "selection": "late_only", "C": "RR", "E": "AA", "L": "RR"}, {"case": "8", "block": "40", "pair": "0", "offer": "6", "selection": "entrench", "C": "RR", "E": "AA", "L": "RR"}, {"case": "9", "block": "40", "pair": "0", "offer": "6", "selection": "late_only", "C": "RR", "E": "AA", "L": "RR"}], colors=["#82a8ff","#44ecdd","#ffae68"], labels=["Control","Early","Late"];
+const pairText=(a,b)=>"RA"[a]+"RA"[b], money=k=>menu[k].join("/"), fmt=x=>x.toFixed(2);
+let arms, k, current=2000, width;
+function bounded(id) {
+  const el=$(id), x=Math.max(+el.min,Math.min(+el.max,Math.round(+el.value)));
+  el.value=x; return x;
+}
+function loadPair(){
+  k=+$("offer").value;
+  const prefix=[], run=api3b.setup(bounded("block"),bounded("pair"),false,r=>{if(r.round<=1000)prefix.push(r)});
+  const point=run.live.checkpoint, s=api3b.state(point.qa,point.qb,k);
+  $("headline").innerHTML='<span class="badge">Round 1,000 · '+s+'</span> &nbsp; '+(s==="AA"?"Eligible for H5":"Outside the primary AA group")+' · '+money(k);
+  arms=["C","E","L"].map(tag=>{
+    const rows=[...prefix], out=api3b.branch(point,run.paths[k][tag],k,run.bank,$("mode").value,r=>rows.push(r));
+    let q=[[0,0],[0,0]], n=0;
+    const series=rows.map(r=>{
+      if(r.k===k){n++;q=[r.qa,r.qb]}
+      return {q,n,state:api3b.state(q[0],q[1],0)};
+    });
+    return {rows,out,series};
+  });
+  $("menu").innerHTML=table(menu.map((o,j)=>[money(j),...arms.map(({out})=>pairText(out.a[j],out.b[j]))]),"Offer",k);
+  plot(); show(current);
+}
+function table(rows,left,idx) {
+  return '<table><thead><tr><th>'+left+'</th>'+labels.map(x=>'<th>'+x+'</th>').join("")+'</tr></thead><tbody>'+rows.map((row,i)=>'<tr class="'+(i===idx?"selected":"")+'">'+row.map(v=>'<td>'+v+'</td>').join("")+'</tr>').join("")+'</tbody></table>';
+}
+
+function plot(){
+  const u=+$("buyer").value, w=width=Math.max(305,$("plot").clientWidth), h=250;
+  const x=r=>45+(w-65)*r/8000, y=v=>114-.096*v;
+  let svg='<svg role="img" aria-label="Three trajectories of sign minus refuse estimates" viewBox="0 0 '+w+' '+h+'">';
+  for(const r of [1000,3000])svg+='<rect fill="#192d4b" x="'+x(r)+'" y="14" width="'+(x(1000)-45)+'" height="200"/>';
+  for(const v of [1000,500,0,-500,-1000])svg+='<path stroke="'+(v?"#263c59":"#98adcc")+'" d="M45 '+y(v)+'H'+(w-20)+'"/><text fill="#a6bfdc" x="40" y="'+(y(v)+4)+'" font-size="12" text-anchor="end">'+v+'</text>';
+  for(let r=0;r<=8000;r+=w<570?2000:1000)svg+='<text fill="#a6bfdc" x="'+x(r)+'" y="238" font-size="12" text-anchor="middle">'+(r?r/1000+"k":0)+'</text>';
+  arms.forEach(({series},j)=>{
+    let d="M45 114", last=0;
+    series.forEach(({q},t)=>{
+      const v=q[u][1]-q[u][0];
+      if(v!==last){d+="H"+x(t+1).toFixed(2)+"V"+y(v).toFixed(2);last=v}
+    });
+    svg+='<path fill="none" stroke="'+colors[j]+'" stroke-width="'+[3.8,2.6,1.7][j]+'" d="'+d+'H'+x(8000)+'" '+(j===2?'stroke-dasharray="6 3"':'')+'/>';
+  });
+  $("plot").innerHTML=svg+'<path id="marker" stroke="white" d="M0 12V218"/></svg>';
+}
+function show(time){
+  $("round").value=time; current=bounded("round"); $("slider").value=current;
+  $("marker").setAttribute("transform","translate("+(45+(width-65)*current/8000)+",0)");
+  const t=current-1;
+  $("context").innerHTML="<p>Round "+current+" · "+(current<=1000?"Shared live learning":"Exogenous offers")+" · exploration "+(100*arms[0].rows[t].epsilon).toFixed(3)+"% · A signs, R refuses. Values shown after the update.</p>";
+  $("cards").innerHTML=arms.map(({rows,series},j)=>{
+    const r=rows[t],p=series[t];
+    const values=(a,b)=>'<tr><td>Buyer 1</td><td>'+fmt(a[0])+'</td><td>'+fmt(a[1])+'</td></tr><tr><td>Buyer 2</td><td>'+fmt(b[0])+'</td><td>'+fmt(b[1])+'</td></tr>';
+    const head=title=>'<tr><th>'+title+'</th><th>Q(refuse)</th><th>Q(sign)</th></tr>';
+    return '<article style="--c:'+colors[j]+'"><h2><strong>'+labels[j]+'</strong> · '+money(r.k)+' → '+pairText(r.a,r.b)+'</h2><small>Each buyer '+r.r+' &nbsp; · &nbsp; Supplier '+r.profit+'</small><table>'+head("Presented")+values(r.qa,r.qb)+head("Focal")+values(...p.q)+'</table><p>Focal visits '+p.n+' · '+p.state+' now<br>Terminal preference <strong>'+series[7999].state+'</strong></p></article>';
+  }).join("");
+  const a=Math.max(0,Math.min(t-3,7993));
+  $("history").innerHTML=table(Array.from({length:7},(_,i)=>['<button data-round="'+(a+i+1)+'">'+(a+i+1)+'</button>',...arms.map(({rows})=>{
+    const r=rows[a+i], txt=money(r.k)+" "+pairText(r.a,r.b);
+    return r.k===k?'<b style="color:#69f5e3">'+txt+'</b>':txt;
+  })]),"Round",t-a);
+  $("prev").disabled=current===1;$("next").disabled=current===8000;
+  for(const [id,d] of [["forward",1],["back",-1]]){
+    let n=t+d;
+    while(n>=0 && n<8000 && !arms.some(z=>z.rows[n].k===k))n+=d;
+    $(id).disabled=n<0||n>=8000;$(id).onclick=()=>show(n+1);
+  }
+}
+$("cases").onchange=()=>{
+  if(!$("cases").value)return;
+  const item=cases[+$("cases").value];
+  for(const id of ["block","pair","offer"])$(id).value=item[id];
+  $("mode").value="";loadPair();
+};
+cases.forEach((r,j)=>$("cases").add(new Option(money(+r.offer)+" · "+r.selection.replace("_"," "),j)));
+for(const id of ["block","pair","offer","mode"])$(id).onchange=()=>{$("cases").value="";loadPair()};
+$("buyer").onchange=()=>{plot();show(current)};
+$("slider").oninput=()=>show(+$("slider").value);
+$("round").onchange=()=>show(+$("round").value);
+$("plot").onclick=e=>show(Math.round((e.clientX-$("plot").getBoundingClientRect().left-45)*8000/(width-65)));
+$("prev").onclick=()=>show(current-1);$("next").onclick=()=>show(current+1);
+$("history").onclick=e=>{if(e.target.dataset.round)show(+e.target.dataset.round)};
+$("cut").onclick=()=>show(1000);$("end").onclick=()=>show(8000);
+$("export").onclick=()=>{
+  const csv=["block,pair,focal,mode,schedule,round,offer,a,b,reward_each,profit,epsilon,q1r,q1a,q2r,q2a,focal_state,f1r,f1a,f2r,f2a"];
+  arms.forEach(({rows,series},j)=>rows.forEach((r,t)=>csv.push([$("block").value,$("pair").value,k,$("mode").value||"standard",labels[j],t+1,r.k,r.a,r.b,r.r,r.profit,r.epsilon,...r.qa,...r.qb,series[t].state,...series[t].q.flat()].join(","))));
+  const a=document.createElement("a");a.download="m3b-histories.csv";
+  a.href=URL.createObjectURL(new Blob([csv.join("\n")],{type:"text/csv"}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000);
+};
+window.onresize=()=>{plot();show(current)};
+if(cases.length){$("cases").value=String(Math.max(0,cases.findIndex(r=>r.selection==="escape")));$("cases").onchange()}else loadPair();
+})();
+</script></body></html>
