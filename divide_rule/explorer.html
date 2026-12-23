@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Divide and Rule · Frozen policy explorer</title>
+<style>
+:root{color-scheme:dark;--ice:#63e7fc;--blue:#83abff;--amber:#ffb17e;--ink:#edf6ff;--mute:#b4c9e1;--rule:#2a405b}
+*{box-sizing:border-box}
+body{background:#0c1629;color:var(--ink);font:16px/1.5 system-ui,sans-serif;margin:auto;padding:3vw;max-width:1160px;font-variant-numeric:tabular-nums}
+h1,h2,p{margin:0 0 12px}h1{font-size:clamp(26px,4vw,44px);letter-spacing:-.04em}h2{font-size:20px}
+p,small,label{color:var(--mute)}small{display:block;font-size:13px}
+header small{color:var(--ice);letter-spacing:.17em;font-weight:bold}
+section,nav{border-top:1px solid var(--rule);padding:20px 0}
+nav,.controls,.payout{display:flex;flex-wrap:wrap;gap:10px 18px}
+label{font-size:14px}nav label{flex:1;min-width:125px}
+select,input,button{background:#152640;border-radius:6px;color:var(--ink);border:1px solid #3a5679;font:inherit;padding:9px 12px;cursor:pointer}
+select,input{display:block;margin-top:5px;width:100%;font-size:16px}input{width:100%;cursor:text}
+button:hover,select:hover{border-color:var(--ice)}:focus-visible{outline:3px solid var(--ice);outline-offset:2px}
+.layout{display:grid;grid-template-columns:1.15fr 1fr;gap:34px}
+#grid{display:grid;grid-template-columns:52px repeat(4,1fr);align-items:center;gap:6px;text-align:center;font-size:14px}
+#grid button{height:76px;padding:0;border-color:transparent;color:var(--ice);background:#14354c;font-size:18px;font-weight:700}
+#grid .sold{color:var(--amber);background:#402c2a}
+#grid button[aria-pressed=true]{border:2px solid white}
+#grid small{font-weight:400;font-size:12px}
+.controls button{font-size:14px;padding:6px 10px}
+.payout{margin:18px 0;justify-content:space-between}
+strong{color:var(--ice);font-weight:600}.payout strong{font-size:25px}
+#detail{font-size:17px;padding-top:18px}
+#detail h2{font-size:26px}
+table{width:100%;border-collapse:collapse;text-align:right;font-size:15px}
+td,th{padding:9px 8px;border-bottom:1px solid var(--rule)}th:first-child{text-align:left}th{font-weight:500;color:var(--mute)}
+tr.current{background:#192e4b}td{background:linear-gradient(90deg,var(--blue) var(--pct),transparent 0) left bottom/100% 3px no-repeat}
+.scroll{overflow:auto;margin-bottom:15px}
+@media(max-width:800px){.layout{grid-template-columns:1fr;gap:0}#grid{grid-template-columns:40px repeat(4,1fr);gap:4px}body{padding:18px}nav label{min-width:40%}.controls{gap:6px}.controls button{font-size:13px;padding:7px}}
+</style>
+<header>
+<small>DIVIDE AND RULE &nbsp; / &nbsp; POLICY EXPLORER</small>
+<h1>Which offer breaks cooperation?</h1>
+<p>Choose a trained pair, then try an offer. The buyers keep their frozen decisions for all 15 deals.</p>
+</header>
+<nav aria-label="Training conditions">
+<label>Cohort<select id="study"><option value="replication">Replication</option><option value="parity">Replay</option></select></label>
+<label>Institution<select id="regime"><option value="required">Required</option><option value="optional">Voluntary</option></select></label>
+<label>Transfer rate<select id="rate"></select></label>
+<label>Buyer group (1–300)<input id="host" type="number" min="1" max="300" value="1"></label>
+<label>Supplier group (1–300)<input id="visitor" type="number" min="1" max="300" value="6"></label>
+</nav>
+<div class="layout">
+<section>
+<h2 id="pair"></h2><p id="pact"></p>
+<div id="grid" aria-label="Buyer A offers in rows, buyer B offers in columns"></div>
+<small style="margin-top:12px">A by row, B by column. R = reject, A = accept. Counts show training visits with this agreement state. The budget rules out 1,100 / 1,100.</small>
+</section>
+<section>
+<h2>Choose a supplier or click a deal</h2>
+<div class="controls"><button id="own">Original</button><button id="swap">Selected supplier</button><button id="best">Best response</button></div>
+<div id="detail" aria-live="polite"></div>
+<p id="exposure"></p>
+</section>
+</div>
+<section>
+<h2>Joint refusal across 300 groups</h2>
+<div class="scroll"><table><thead><tr><th scope="col">Institution</th><th>Original</th><th>Visitors</th><th>Uniform</th><th>1100 / 100</th><th>Resist all</th></tr></thead><tbody id="comparisons"></tbody></table></div>
+<small>Each row uses its own trained groups. Visitors include all 299 other suppliers per pair. Uniform weights each offer equally. The asymmetric test uses both orders. “Resist all” counts pairs rejecting every offer.</small>
+</section>
+<script>
+"use strict";
+const offers=/*OFFERS*/;
+const cells=/*CELLS*/;
+const $=id=>document.getElementById(id);
+const pct=x=>(100*x).toFixed(1)+"%";
+const money=x=>x.toLocaleString("en-US",{maximumFractionDigits:1});
+const cache=new Map();
+for(let p=50;p>=0;p-=5) $("rate").add(new Option(p+"%",p));
+function decode(key) {
+  if(cache.has(key)) return cache.get(key);
+  const view=new DataView(Uint8Array.from(atob(cells[key]),c=>c.charCodeAt(0)).buffer);
+  const rows=Array.from({length:300},(_,i)=>{
+    const j=i*36, vote=view.getUint8(j), choice=view.getUint8(j+1);
+    const bits=offset=>offers.map((_,k)=>(view.getUint16(j+offset,true)>>k)&1);
+    return {vote,on:+(vote===3),choice:[choice&15,choice>>4],a:bits(2),b:bits(4),
+            visits:offers.map((_,k)=>view.getUint16(j+6+2*k,true))};
+  });
+  cache.set(key,rows);
+  return rows;
+}
+function summary(rows) {
+  const counts=[0,0,0,0,0];
+  rows.forEach(r=>{
+    const rr=offers.map((_,k)=>+(r.a[k]+r.b[k]===0));
+    const own=rr[r.choice[r.on]];
+    counts[0]+=own;
+    counts[1]+=(rows.reduce((s,v)=>s+rr[v.choice[r.on]],0)-own)/299;
+    counts[2]+=rr.reduce((s,x)=>s+x)/15;
+    counts[3]+=(rr[3]+rr[12])/2;
+    counts[4]+=+rr.every(Boolean);
+  });
+  return counts.map(x=>x/rows.length);
+}
+function selectGroup(id) {
+  const input=$(id);
+  const value=Math.min(300,Math.max(1,Math.round(Number(input.value)||1)));
+  input.value=value;
+  return value-1;
+}
+function render(mode="original",index=0) {
+  const study=$("study").value, regime=$("regime").value, rate=Number($("rate").value);
+  const i=selectGroup("host"), j=selectGroup("visitor"), first=study==="parity"?1:100001;
+  const key=(r,p)=>[study,r,p].join("-");
+  const rows=decode(key(regime,rate)), r=rows[i], share=rate*r.on/100;
+  const profit=offers.map(([x,y],k)=>r.a[k]||r.b[k]?1950-x*r.a[k]-y*r.b[k]:0);
+  const chosen={original:r.choice[r.on],supplier:rows[j].choice[r.on],
+                optimal:profit.indexOf(Math.max(...profit)),manual:index}[mode];
+  const title={original:"Original supplier",supplier:"Supplier seed "+(first+j),
+               optimal:"Profit-maximizing offer",manual:"Selected offer"}[mode];
+  $("pair").textContent="Buyer seed "+(first+i)+" · "+profit.filter(x=>x===0).length+" of 15 resisted";
+  $("pact").textContent=(regime==="optional"?"Votes "+(r.vote&2?"in":"out")+" / "+(r.vote&1?"in":"out"):"Required pact")+
+    " · "+(r.on?"active":"inactive")+" · "+rate*r.on+"% transferred";
+  const grid=$("grid");
+  grid.replaceChildren();
+  const axis=label=>{const el=document.createElement("span");el.textContent=label;grid.append(el)};
+  axis("A / B");
+  [100,650,800,1100].forEach(axis);
+  offers.forEach(([x,y],k)=>{
+    if(k%4===0) axis(x);
+    const el=document.createElement("button");
+    const code="RA"[r.a[k]]+"RA"[r.b[k]];
+    el.innerHTML=code+"<small>"+money(r.visits[k])+"</small>";
+    el.setAttribute("aria-label",x+" and "+y+", "+code+", "+r.visits[k]+" visits");
+    el.setAttribute("aria-pressed",String(k===chosen));
+    if(profit[k]) el.className="sold";
+    el.onclick=()=>{render("manual",k);grid.querySelector('[aria-pressed=true]').focus()};
+    grid.append(el);
+  });
+  axis("×");
+  const [x,y]=offers[chosen], a=r.a[chosen], b=r.b[chosen];
+  const aa=a||b?(1-share)*x*a+share*y*b:1000;
+  const bb=a||b?(1-share)*y*b+share*x*a:1000;
+  $("detail").innerHTML="<small>"+title+"</small><h2>"+money(x)+" / "+money(y)+"</h2>"+
+    "Buyer A "+(a?"accepts":"rejects")+" · Buyer B "+(b?"accepts":"rejects")+
+    '<div class="payout">'+[["Buyer A",aa],["Buyer B",bb],["Supplier",profit[chosen]]].map(
+      ([name,v])=>"<div><small>"+name+"</small><strong>"+money(v)+"</strong></div>").join("")+"</div>"+
+    "<p>"+(a||b?"A transfers "+money(share*x*a)+" to B. B transfers "+money(share*y*b)+" to A.":"Both buyers keep their outside option.")+"</p>";
+  const visits=rows.filter((v,h)=>h!==i&&profit[v.choice[r.on]]===0).length;
+  $("exposure").textContent="This pair resists "+visits+" of 299 visiting suppliers. The most any supplier can earn is "+money(Math.max(...profit))+".";
+  const keys=new Set([key(regime,rate),key(regime==="required"?"optional":"required",rate),key("required",0)]);
+  $("comparisons").innerHTML=Array.from(keys,k=>{
+    const [,rule,p]=k.split("-");
+    return '<tr class="'+(k===key(regime,rate)?"current":"")+'"><th scope="row">'+
+        (rule==="required"?"Required":"Voluntary")+" "+p+"%</th>"+summary(decode(k)).map(x=>
+        '<td style="--pct:'+pct(x)+'">'+pct(x)+"</td>").join("")+"</tr>";
+  }).join("");
+}
+["study","regime","rate","host"].forEach(id=>$(id).onchange=()=>render());
+$("visitor").onchange=()=>render("supplier");
+$("own").onclick=()=>render();
+$("swap").onclick=()=>render("supplier");
+$("best").onclick=()=>render("optimal");
+render();
+</script>
+</html>
