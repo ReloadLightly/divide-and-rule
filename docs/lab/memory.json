@@ -1,5 +1,5 @@
 {
-  "frontier": "How far can the first-sale feedback result extend beyond a tied initial supplier?",
+  "frontier": "Does a learning supplier find which buyers need early practice once the menu and initial history are unrestricted?",
   "studies": [
     {
       "id": "m1",
@@ -64,7 +64,7 @@
         "one update dominates",
         "continued feedback matters"
       ],
-      "status": "audited",
+      "status": "verified",
       "question": "What does early supplier credit do to a joint vulnerability after a first sale?",
       "tag": "m4-protocol-v1",
       "training": "results/lab/m4/seal.json",
@@ -77,7 +77,18 @@
       ],
       "limit": "The first state is tied and every positive profit initially dominates. Focal offers were selected in earlier studies. Credit affects later visits and adaptation.",
       "audit": "results/lab/m4/audit.json",
-      "decision": "support"
+      "decision": "support",
+      "evidence": "docs/lab/m4_report.md",
+      "claim": "A first joint sale favors later signing. Allowing the seller to learn from early focal profits reverses much of that effect. Equal-count timing is powerful under a falling exploration clock.",
+      "contrary": "The sign contradicts entrenchment. More early visits accompany fewer total visits. After a first refusal improved local responses can cost overall panel resistance. The flat-clock check is exactly invariant.",
+      "next": "Determine whether targeted early experience explains the whole-menu advantage in naturally evolving populations. Compare against other mechanisms before choosing a design.",
+      "reproduction": "results/lab/m4/logs/reproduce.txt",
+      "provenance": {
+        "protocol": "d68dce3",
+        "sealed": "76702eb",
+        "scored": "2dab5b7",
+        "replayed": "293767b"
+      }
     }
   ],
   "methods": "docs/lab/method.md",

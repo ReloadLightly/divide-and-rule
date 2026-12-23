@@ -1,0 +1,216 @@
+\section{What can a supplier teach a coalition?}
+
+Two buyers can preserve an outside option only if both refuse. If one signs,
+the other loses that option even if it refuses. This creates an opportunity for a
+supplier to divide a coalition. Suppose the buyers agree to divide the proceeds
+equally. They now receive the same reward in every realized market. Even so,
+each has a strict incentive to sign if it expects the other to sign. A common
+interest in collective refusal coexists with a strict equilibrium in which
+both give up the outside option.
+
+Repeated interaction raises a problem of inference. A supplier that returns to
+offers the buyers accept can find exactly the weakness it appears to have taught
+them. If buyers instead learn to refuse a profitable offer, they also remove the
+supplier's reason to return. Thus both frequent exploitation and its absence
+can be consequences of the same learning process. To separate these mechanisms
+we ask which trial the buyers experienced first, what the supplier learned from
+it, and when the buyers next had a chance to revise their response.
+
+\paragraph{Contribution.}
+We study the entire menu of a small exclusion game, including offers absent
+from most test draws. The simplicity of the learners makes it possible to
+derive when reordering experience must leave a policy unchanged, to intervene
+on one learner's feedback while holding its counterpart's payoff rule fixed,
+and to check the results in a second implementation. We separate the causal
+effects of interventions inside the simulator from the selection of profitable
+transactions by a learning adversary.
+
+\subsection{Related evidence and alternative explanations}
+
+The economic starting point is the coordination externality in exclusion
+contracts \cite{segal,landeo}. A principal's ability to discriminate and its
+ability to select an equilibrium are distinct \cite{discrim}. Landeo and Spier
+studied offer patterns from earlier human sellers as well as endogenous offers.
+We use their payoff primitives and extend a computational version with binding
+sharing. The opportunity to act sequentially can itself change exclusion
+\cite{boone}. Our buyers act simultaneously. A transfer agreement changes
+their incentives without binding either acceptance choice, unlike an institution
+that commits agents to a plan \cite{contracts,commitments}.
+
+Independent learners can settle on a suboptimal coordinated response even in
+common-interest games \cite{claus,panait}. Under $\epsilon$-greedy exploration,
+switching the preferred action changes which value will be updated most often
+\cite{wunder}. A co-learner changes the distribution of rewards even conditional
+on the action. The resulting nonstationarity matters for training on stored
+transitions \cite{replay}. Our replay instead fixes offers, letting both buyers
+act and earn their own returns. Analyses of algorithmic pricing distinguish
+conditioning on past defections from dependence that arises in action
+estimates \cite{calvano,banchio}. Simple rules can explain learning patterns
+without identifying cognition \cite{erev}. A supplier here has no history input to its
+frozen decision. During training its profit estimates can influence future
+buyers without anticipation of their learning. This differs from optimizing
+through another agent's update or learning an outer policy over episodes
+\cite{lola,mfos}.
+
+Cross-play and training against populations test different dimensions of
+robustness \cite{psro,rap,op}. We retain the same buyer partner. An unfamiliar
+supplier has an independently learned policy on a familiar menu. New suppliers,
+a uniform offer distribution and a supplier with perfect knowledge of a pair's
+frozen responses impose three different tests. None tests unseen prices or a
+new coalition member.
+
+\section{Game, algorithms and identification}
+
+\subsection{One market}
+
+Let $k=(x,y)$ range over the lexicographically ordered pairs in
+$\{100,650,800,1100\}^2$ satisfying $x+y\leq1950$. Only the pair of two
+1,100 offers is excluded. A supplier announces one pair. Buyers choose
+$a,b\in\{0,1\}$ simultaneously, with one denoting a signature.
+For refusal by both, the payoff vector to the two buyers and supplier is
+$(1000,1000,0)$. Otherwise at effective transfer share $s$ it is
+\[
+ ((1-s)ax+sby,\ (1-s)by+sax,\ 1950-ax-by).
+\]
+The supplier pays only signers. A buyer can receive a transfer while refusing.
+The founding experiment also allowed a pre-offer simultaneous opt-in vote.
+Both votes were required and only the activation flag was public. The main
+experiments set $s=1/2$ by rule.
+
+For a buyer offered $x$, the gain from signing if the other signs with
+probability $q$ is $(1-s)x-1000(1-q)$. Joint signing (AA) is always a strict
+equilibrium. Joint refusal (RR) is an equilibrium when the greater retained
+payment is at most 1,000. When both are strict, comparing the products of
+unilateral deviation losses favors RR if $(1-s)(x+y)<1000$. Under equal
+sharing this holds on the entire menu. At 650/800, AA pays each buyer 725
+while a unilateral signer generates just 325 or 400 for each. RR pays 1,000
+each. Risk dominance alone does not specify the outcome of finite learning.
+
+\subsection{A learning clock for each action}
+
+Each buyer begins with two zero entries per offer. The supplier begins with
+one per offer. On each decision the probability of drawing a uniform action
+is $\epsilon_t=0.02+(0.60-0.02)(1-t/8000)$ for $t=0,\ldots,7999$.
+Otherwise choose a maximizing action, breaking ties uniformly.
+Agents observe neither private estimates nor pending decisions. Each applies
+the update to its own selected entry, using its terminal reward $r$,
+\begin{equation}
+ Q\leftarrow Q+0.08(r-Q),\qquad
+ Q^{(m)}=0.92^mQ^{(0)}+0.08\sum_{j=1}^m 0.92^{m-j}r_j .
+ \label{eq:gain}
+\end{equation}
+The second expression counts updates of \emph{one entry}. The weight on its
+initial value halves in 8.31 such updates. A thousand visits to other offers
+leave that value intact. They still reduce exploration. The supplier's
+selection of the next offer therefore controls when the buyers learn about it.
+
+\paragraph{Proposition (invariance at matched visits).}
+Suppose buyer values are separate by offer, the gain is fixed, and two
+exogenous schedules start with identical tables. Match both buyers' random
+inputs by offer, visit index and purpose. If each offer occurs equally often
+and its exploration thresholds agree at corresponding visits, the final
+buyer tables coincide.
+
+\paragraph{Proof.}
+At visit zero the four entries for each offer agree by assumption. Other
+offers cannot change them. At the next common visit, equal rows, thresholds
+and random inputs imply the same two actions and rewards, hence the same
+updated entries. Induction within each row and equal terminal counts prove
+the claim. With matched tie draws the frozen policies also agree. $\square$
+
+A constant threshold suffices. A threshold indexed by the offer's own visits
+also suffices. Equal total counts alone do not. After one AA at 650/800,
+both sign values are 58. On the next visit let both gates equal 0.41 and both
+uniform actions favor refusal. At threshold 0.53 the refusal values rise to
+80, reversing the preference. At 0.31 the agents sign again, raising sign
+values to 111.36. Small neighborhoods of these draws have positive
+probability. For live learning there is no assurance of equal counts.
+A changed buyer action can change later supplier choices.
+
+\paragraph{Proposition (joint experience is necessary).}
+Under equal sharing, zero initialization, and the chosen-entry update
+with a common gain in $(0,1]$, a strict joint preference for RR at any
+offer requires at least one realized RR at that offer. Likewise for AA.
+
+\paragraph{Proof.}
+For each buyer $i$ compare its signing estimate to the \emph{other}
+buyer's refusal estimate, writing $D_i=Q_i(A)-Q_{-i}(R)$ at the same
+offer. Initially $D_i=0$. If $i$ alone signs, both entries move toward
+the same reward, multiplying $D_i$ by one minus the gain. If only the other
+buyer signs, $D_i$ is unchanged. At AA the signing payoff $(x+y)/2$
+is a maximum among possible rewards for signing, so $D_i$ cannot decrease.
+At RR the refusal reward 1,000 is a maximum for refusing, so $D_i$ cannot
+increase. Without RR, both differences stay nonnegative. Their sum is the
+sum of the two buyers' \emph{own} signing margins, excluding strict RR.
+Reversing signs proves the AA statement. $\square$
+
+This is a support restriction on the histories that can lead to strict
+preferences. It says nothing about a greedy tie and does not require
+the switching action itself to be joint. Nor does it imply that a single
+joint action guarantees a lasting switch. The argument uses equal realized
+rewards under unilateral signing and updates of the chosen actions only.
+
+At $s<1/2$ the unilateral update instead gives
+$D_i'=(1-\alpha)D_i+\alpha(1-2s)x_i$. Strict RR still requires
+an actual RR. The converse for AA fails. On two alternating unilateral
+signatures from zero the own margins become
+$\alpha((1-s)x-sy)$ and $\alpha((1-s)y-sx)$.
+At equal offers both are strictly positive for every $s<1/2$.
+
+\subsection{Evidence before the interventions}
+
+\begin{table}[ht]
+\centering
+\caption{Historical estimates from the frozen archives. Positive numbers
+mean more joint refusal under the first condition. The final two rows
+measure strict refusal at the focal offer among initially strict signers.
+Intervals are in percentage points.}
+\label{tab:prior}
+\small
+\begin{tabular}{@{}llrr@{}}
+\toprule
+Study & Contrast & Change & Interval\\
+\midrule
+\input generated/prior.tex
+\bottomrule
+\end{tabular}
+\end{table}
+
+The original computer experiment was reproduced in all 22 conditions.
+In fresh trios, mandatory sharing protected buyers against a uniform menu.
+Under equal sharing, both the original and a newly trained supplier against
+frozen buyers found a sale in all 288 exploitable pairs out of 300.
+Discovery is sufficient in this probe. The large visitor advantage in
+Table~\ref{tab:prior} cannot establish when a vulnerability arose.
+
+In a new blocked experiment the buyers stayed together while either retaining
+one supplier or meeting all eight once per eight-market cycle. Rotation
+reduced cooperation against fresh suppliers. Raising exploration for every
+agent to a schedule declining from 0.90 toward 0.10 left a contrast near
+zero, with uncertainty on both sides. Independent replay then broke the
+connection between a buyer's draws and the chronological offers they helped
+elicit. Let $G_g(U,V)$ be the history produced under assignment $g$ by buyer
+randomness $U$ and supplier and assignment randomness $V$. For a panel $P$,
+write $F(X,U,P)$ for refusal after learning from history $X$. Live minus
+replay estimates
+\[
+ L_g=\mathbb E\{F(G_g(U,V),U,P)-F(G_g(U,V),U',P)\},
+\]
+where $U'$ is an independent copy. The interaction is $L_{\rm rotating}-
+L_{\rm fixed}$. The fixed advantage accounts for most of its negative sign.
+Replaying a history with the \emph{same} buyer random draws would leave all
+decisions unchanged. Replay with fresh draws retains the influence of the
+donors on the distribution of histories.
+
+In live play, 650/800 and 800/650 contributed 2,117 of the net 2,539
+lost held-out refusals. At 650/650 the change in signing was substantial
+but that offer received little panel weight. These signed contributions do
+not estimate mediation. Subsequent studies follow up selected offers.
+
+Finally, in M3b the same learners who strictly preferred AA at round 1,000
+received either 40 or 180 focal presentations in each of two controlled
+windows. Earlier additional exposure helped them reach RR, including when
+the total count vector was matched. With a flat exploration clock every
+one of 12,800 matched terminal comparisons coincided. The study began after
+preference formation and removed the responsive supplier. This left open
+the separate effects of a first sale and of crediting it.

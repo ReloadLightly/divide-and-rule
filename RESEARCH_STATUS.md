@@ -1,6 +1,6 @@
 # Research status
 
-2026-12-23 11:49 UTC · **M4 · independent numerical audit complete**
+2026-12-23 11:51 UTC · **M4 · review complete, release prepared**
 
 ## Question and hypotheses
 
@@ -8,16 +8,16 @@ Does a supplier that learns from early profits entrench or reverse the first sal
 
 ## Verified evidence
 
-[Full replay](results/lab/m4/audit.json) recovered every block, table digest, frozen policy, panel, landmark, schedule result, and all 1,320 series and bootstrap intervals. H6 is supported. Credit reduced strict AA by 20.425 points [19.644, 21.219 in magnitude]. Protocol `d68dce3`, training `76702eb`, scoring `2dab5b7`.
+H6 is supported. The first sale increased later signing by 23.33 points versus first refusal. Active credit versus a temporary mask reduced it by 20.425 points [−21.219, −19.644 in signed units]. [Review](docs/lab/m4_report.md), [paper](manuscript/paper.pdf) and [memory](docs/lab/memory.json) integrate the opposing effects. Full scalar audit `293767b` and fresh two-worker execution both agree with the three-worker seal.
 
 ## Execution
 
-Training, analysis and independent replay each complete for 1,000/1,000 blocks. A separate clean two-worker rebuild has passed 640/1,000, about 2–3 minutes to go. Reports and browser checks in progress.
+M4 complete at 1,000/1,000 blocks for production, analysis, independent replay and alternate worker reconstruction. Verified 89 files, 80 plotted estimates, 240,000 viewer policies and a repeat PDF build. No active training.
 
 ## Obstacles
 
-The two interrupted replay attempts resumed with 168 and 600 validated receipts. Replay finished without numerical differences. No change to design or exclusions.
+Two verification interruptions recovered. The result concerns a first trial under ties at selected offers. A panel gain of 2.35 points is far smaller than the local gain.
 
 ## Next steps and recovery
 
-If needed, resume the worker comparison with `.venv/bin/python -m lab resume m4 --root .lab-work/reproduce-m4/out --work .lab-work/reproduce-m4/checkpoints --workers 2` and compare the seal. Then `make lab-report lab-check-viewer STUDY=m4` and `make paper`. Complete the scientific review and release before choosing M5.
+Check `m4-v1.0` and release asset digests. Reproduce with `make lab-verify STUDIES=m4` and `make paper`. Next compare explanations of the menu-wide effects with naturally competing offers and choose M5 from that evidence. M5 and M6 have no production data.

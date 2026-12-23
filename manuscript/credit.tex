@@ -1,0 +1,134 @@
+\section{A first success and the supplier's response}
+
+\subsection{Experiment and predictions}
+
+With empty tables each offer has probability $1/15$ and each action profile
+conditional on it has probability $1/4$. This gives a particularly clean
+intervention. Start with 650/800 or 800/650 and set the first actions to AA.
+The resulting state has the law of a natural first sale by both buyers at
+that offer. Repeat with RR as a reference. The trials omit unilateral sales
+and any selection by a history of profitable alternatives.
+
+Clone each state. In the active branch the supplier learns from every profit.
+In a second branch mask the supplier's updates at the focal offer through
+round 1,000, including its first observation. In a third, skip only the
+initial sale. Masking retains the buyers' rewards, supplier income and all
+other learning opportunities, subject to changes in offer selection. Each
+supplier decides freely from round two onward. The primary hypothesis (H6)
+is that immediate credit \emph{reduces} final strict AA relative to the
+thousand-round mask by giving buyers earlier chances to discover alternatives.
+Reinforcement of profitable signatures predicts the opposite. Pure discovery
+with no influence on the final focal policy predicts zero.
+
+To isolate timing, a separate set of clones receives a schedule independent
+of responses. In rounds 2--1,001 and 3,002--4,001, baseline schedules have
+40 focal visits each. Replace the same list of 140 other offers in either the
+early or late window. Positions are randomly permuted within each window.
+Remaining offers inside the windows are uniform over nonfocal rows. Outside
+the windows all schedules share uniform offers. Early minus late matches
+the count of every offer. Holding exploration at 0.45 after round one tests
+the invariance proposition. Every path ends at 8,000. Each of 1,000 blocks
+contains eight fresh pairs per asymmetric orientation and four further pairs
+at 650/650. The latter provide an offer-specific check. There are twelve
+branches per pair, including the controls after RR.
+
+\subsection{The effect on the first return}
+
+A first joint sale at 650/800 leaves the buyers' signing estimates at 58,
+refusal estimates at zero and the credited supplier value at 40. Hence the
+round-two return probabilities are $1-14\epsilon_1/15$ with credit and $1/15$
+without. Given a return, both buyers reverse precisely if both explore and
+refuse. One refusal raises its estimate by at most 32. A joint refusal raises
+both to 80. The implied probabilities of returning and immediately reaching
+strict RR are approximately 3.96\% and 0.60\%. Observed returns were
+\CreditRepeat\% and \MaskedRepeat\%. Observed returns with reversals were
+\CreditEscape\% and \MaskedEscape\%, respectively.
+
+\begin{table}[ht]
+\centering
+\caption{Changes in strict joint signing at round 8,000, in percentage points.
+The first row is primary. Contrasts start from joint signing and pool the
+asymmetric offers unless otherwise specified. The exact zero follows from
+matched visits.}
+\label{tab:credit}
+\small
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Intervention & Change & Interval\\
+\midrule
+\input generated/credit.tex
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{The effect after training}
+
+After a first sale, strict AA fell from \MaskedSign\% with masking to
+\CreditSign\% with ordinary feedback. The change of $\CreditEffect$ points
+($98\tfrac{1}{3}\%$ interval $[\CreditLow,\CreditHigh]$) supports H6 and
+exceeds the prespecified two-point reference magnitude. Yet with full
+feedback, starting with a sale instead of a refusal raised the final AA
+rate from \CreditRefuse\% to \CreditSign\%. Table~\ref{tab:credit} separates
+these opposing effects. Omitting just the first credit produced a smaller
+gap. The difference between the two masking contrasts describes the
+consequence of extending the mask in that particular order. It does not
+isolate a natural indirect effect \cite{causal}.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\linewidth]{m4_time.pdf}
+\caption{Live responses after an initial sale at an asymmetric offer.
+The ordering of cumulative visit counts reverses during training. The upper
+panel uses logarithmic axes. The lower panel retains log time.
+Intervals are small relative to some markers.}
+\label{fig:time}
+\end{figure}
+
+\paragraph{An upper bound on immediate escape.}
+Consider the first return whenever it occurs. Both buyers still prefer
+signing. Since $\epsilon_t$ decreases, the set of first-return draws that
+can reverse both in \emph{either} branch is contained in the event that
+both gates are below $\epsilon_1$ and both uniform actions favor refusal.
+This event has probability $(\epsilon_1/2)^2<0.09$. A signed binary
+difference supported on that event has magnitude at most 0.09 in expectation.
+The observed contrast is much larger. In an exploratory calculation on the
+assigned tapes, 1,494 of 16,000 draws fell inside this envelope. The signed
+sum there was $-59$. The other draws contributed $-3,209$. These are
+additive contributions to the full-sample difference. They depend on the
+coupling. They do not compare selected populations of actual returners.
+
+\paragraph{Timing versus cumulative exposure.}
+Credit raised the mean focal visit count through round 1,000 by
+$\CreditVisits$. Its effect on the final count was $\FinalVisits$
+(Figure~\ref{fig:time}). Average supplier profit per market changed by
+$\CreditProfit$. A supplier can lose future opportunities as its buyers
+learn. Regressing the terminal outcome on the realized count could therefore
+mislead in either direction. With exogenous offers, moving 140 visits forward
+had a large effect even at equal total counts. All 20,000 flat-clock pairs
+agreed exactly at the end. Neither result establishes how much of the live
+contrast was mediated by timing.
+
+\paragraph{From one offer to the menu.}
+Credit increased panel refusal by \CreditPanel\ points and resistance to
+\emph{all} offers by \CreditRobust\ point. An exploratory identity helps
+explain why. Write $\Delta r_k$ for a pair's change in refusal at offer $k$.
+For a focal row $h$, its panel contribution is $w_h\Delta r_h$ and that
+of other offers is $\sum_{k\ne h} w_k\Delta r_k$. Under exogenous timing,
+the second term is identical after initial AA and RR by row separation.
+Bringing the focal visits forward delays opportunities elsewhere.
+After a sale, moving them forward raised panel refusal by
+\AfterSalePanel\ points. After an initial refusal the same intervention
+reduced strict signing locally yet changed panel refusal by
+$\AfterRefusalPanel$ points. Figure~\ref{fig:displacement} shows why.
+This sign reversal motivates a test in which the supplier selects its
+own targets across the whole menu.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\linewidth]{m4_panel.pdf}
+\caption{Panel accounting for the controlled timing contrast.
+The other offers have the same negative contribution in both panels
+on every matched block. Their common cost outweighs the smaller local
+gain following joint refusal. Components use the original panel weights.}
+\label{fig:displacement}
+\end{figure}

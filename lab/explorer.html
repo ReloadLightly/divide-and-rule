@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:">
+<title>%%ID%% · Divide and Rule | Matched histories</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--ink:#eef6ff;--muted:#a5bad4;--pale:#d5e6ff;--bg:#081325;--panel:#10213a;--rule:#2b405e;--blue:#8bb7ff;--teal:#5ee4e0;--gold:#ffbd82}
+body{margin:0 auto;max-width:1250px;padding:24px 3.5vw 35px;background:var(--bg);color:var(--ink);font:15px/1.4 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+header,.row,.bar,.scrub,.flex{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header,.row,.bar{justify-content:space-between}
+header,footer{font-size:.8rem;color:var(--muted)}
+header b,.tag{letter-spacing:.14em;color:var(--teal);text-transform:uppercase;font-weight:700}
+h1{font-size:clamp(27px,3.6vw,42px);letter-spacing:-.045em;line-height:1.08;margin:.47em 0 .26em}
+h2{font-size:1.04rem;margin:0;letter-spacing:-.01em}
+p{margin:0;color:var(--muted)}#subtitle{max-width:920px;font-size:1rem}
+.box,article{background:var(--panel);border:1px solid var(--rule);border-radius:14px;margin-top:18px;padding:17px}
+input,button,select{font:inherit;color:var(--ink);background:#112846;border:1px solid #415979;border-radius:7px;padding:8px 10px;max-width:100%;min-width:0;accent-color:var(--blue)}
+button,select{cursor:pointer}button:hover,select:hover{border-color:var(--teal)}button:disabled{opacity:.5}button[aria-pressed=true]{background:var(--pale);color:var(--bg);border-color:var(--pale)}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+label,small,.minor,dt{color:var(--muted);font-size:.81rem}
+label>*{display:block;width:100%;margin-top:5px;font-size:.93rem}
+fieldset{border:0;padding:0;margin:0}
+.bar{gap:16px}.bar>label{flex:1 1 95px}.bar>label:nth-child(3){flex:1.5 1 120px}
+.bar>label:nth-child(n+4){flex:2.3 1 185px}
+#presets{padding-top:13px;gap:7px}#presets button{font-size:.8rem;padding:5px 11px;border-radius:20px}
+#presets span{font-size:.78rem;color:var(--muted);margin-right:3px}
+#examples:not(:empty){margin-top:15px;color:var(--muted);font-size:.82rem}
+#examples button{padding:5px 9px;font-size:.8rem}
+.scrub{margin-top:16px;border-top:1px solid var(--rule);padding-top:14px}
+#slider{flex:1 1 220px;min-width:150px;cursor:ew-resize;padding:0}
+#position{width:6.2rem}#mode{font-size:.85rem}
+#download{font-size:.86rem}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+article{position:relative;min-width:0;overflow:hidden}article:before{content:"";position:absolute;top:0;left:0;width:100%;height:3px;background:var(--accent)}
+article .tag{font-size:.7rem;color:var(--accent)}
+article h2{font-size:1.2rem;margin:4px 0}
+.description{min-height:2.8em;font-size:.88rem}
+.metrics{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin:13px 0}
+dd{margin:2px 0;font-size:1.2rem;font-weight:600}
+.chart{width:100%;display:block;aspect-ratio:480/188;overflow:visible;touch-action:pan-y;cursor:crosshair}
+.legend{display:flex;gap:14px;align-items:center;justify-content:space-between;margin-top:13px;flex-wrap:wrap}
+.legend b{color:var(--pale);font-size:.87rem}
+#left{--accent:var(--blue)}#right{--accent:var(--gold)}
+.left{color:var(--teal)}.right{color:var(--gold)}
+.legend span{font-size:.85rem}
+table{border-collapse:collapse;width:100%;margin:10px 0;font-size:.9rem}
+th,td{padding:7px 5px;text-align:right;border-bottom:1px solid var(--rule)}
+th{font-weight:500;color:var(--muted)}th:first-child,td:first-child{text-align:left;padding-left:0}
+.frozen{border-top:1px solid var(--rule);margin-top:12px;padding-top:12px}
+#note{font-size:.88rem;margin-top:13px}
+#verified{color:var(--teal)}
+#error{color:var(--gold)}footer{margin-top:22px}footer p{margin:.45em 0}summary{cursor:pointer;color:var(--pale)}
+@media(max-width:790px){.grid{grid-template-columns:1fr;gap:0}.description{min-height:0}body{padding:18px 14px}.bar{gap:10px}.bar>label:nth-child(n+4){flex:1 1 45%}.scrub{gap:7px}#slider{order:5;flex-basis:100%;margin:8px 0}.box,article{padding:13px}.chart{font-size:17px}.metrics{gap:4px}dd{font-size:1.06rem}.legend{gap:6px}.bar>label{flex-basis:65px}.bar>label:nth-child(3){flex-basis:118px}.legend b{font-size:.83rem}#download{display:block}input,select,button{padding:8px 6px}#position{width:5rem}.metrics dt{font-size:.75rem}}
+@media(max-width:580px){
+.bar{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(138px,1.94fr);gap:9px}
+.bar label{min-width:0}.bar>label:nth-child(n+4){grid-column:1/-1;display:flex;align-items:center;gap:10px;white-space:nowrap}
+.bar>label:nth-child(n+4) select{margin:0}
+.bar input[type=number]{appearance:textfield}.bar input[type=number]::-webkit-inner-spin-button{appearance:none}
+#offer{font-size:.82rem;padding-inline:3px}#slider{flex:1 1 145px;order:1}#download{order:2}.chart{font-size:16px}
+}
+</style>
+<header><b>Divide and Rule &nbsp; / &nbsp; %%ID%%</b><span id="verified" role="status"></span></header>
+<h1 id="title"></h1>
+<p id="subtitle"></p>
+<main>
+<section class="box" aria-label="Trajectory controls">
+<fieldset class="bar">
+<label>Block<input type="number" id="block" min="0" value="0"></label>
+<label>Pair<input type="number" id="pair" min="0" value="0"></label>
+<label>Track offer<select id="offer"></select></label>
+<label>Branch A<select id="arm0"></select></label>
+<label>Branch B<select id="arm1"></select></label>
+</fieldset>
+<div id="presets" class="flex"><span>Compare</span></div>
+<div class="scrub">
+<select id="mode" aria-label="Time scale"><option value="t">Calendar round</option><option value="n">Offer visit</option></select>
+<button id="prev" aria-label="Previous">−</button>
+<input id="position" aria-label="Current step" type="number" min="1">
+<button id="next" aria-label="Next">+</button>
+<input id="slider" aria-label="Synchronized time" type="range" min="1">
+<button id="download">Export CSV</button>
+</div>
+<p id="note"></p>
+<p id="error" role="alert"></p>
+</section>
+<div id="examples" class="flex"></div>
+<div class="grid">
+<article id="left"></article>
+<article id="right"></article>
+</div>
+</main>
+<footer>
+<details open><summary>How to read the histories</summary>
+<p>Both charts follow the same ordered offer. The lines show each buyer’s signing value minus its refusal value after updating. Positive favors signing. An exploratory decision can differ from this preference. AA means both sign, RR means both refuse, and AR means only the left buyer signs. A tie uses no random draw in the preference label.</p>
+<p>Calendar mode aligns rounds. Visit mode aligns the first, second and later encounters with the tracked offer up to the shorter history. Markers show recorded values at the selected step. Click either chart or use the slider. The CSV contains all rounds in both branches.</p>
+<p>The reader reconstructs histories locally from the committed seeds. It compares both complete frozen policies with packed data from the archive. No network or live service is used. Runs within a block are dependent. See the study report for estimates across blocks.</p>
+<p id="source"></p></details></footer>
+<script>
+/*META*/
+/*CODE*/
+</script>
+</html>

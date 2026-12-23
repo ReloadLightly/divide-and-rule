@@ -1,0 +1,70 @@
+\section{Implementation and checks}
+
+\paragraph{Interaction order.}
+At each calendar step the supplier chooses first. Each buyer sees the
+ordered pair and acts before observing the other decision. Choices in a
+greedy tie are uniform. A uniform exploratory choice can coincide with the
+greedy action. The reward is terminal. There is no continuation term.
+The near-terminal exploration probability is 0.0200725, followed by a
+freeze with no exploration. Supplier maxima use a running count to sample
+ties. The production engine uses binary64 arithmetic. A separate Python
+implementation reconstructs the tables and frozen responses with the
+standard-library random generator. Held-out suppliers train from scratch
+with separate buyers under the original per-agent draw order. The test
+panel never affects training or allocation.
+
+\paragraph{Exposure construction.}
+For the exogenous arms after the first trial, draw 7,999 uniform menu
+indices. Randomize positions separately in each thousand-round window.
+Set ranks 1--40 to the focal offer and fill ranks 41--180 with a common
+list of independent uniform nonfocal indices. Replace remaining occurrences
+of the focal offer in those windows by fresh uniform nonfocal indices.
+Replace ranks 41--180 with the focal index in just the first or just the
+second window. The extra visits displace exactly the same list in the
+two arms. The two windows end at rounds 1,001 and 4,001. Full and masked
+feedback after both first actions, omission of only the first sale, three
+exogenous schedules after AA, two after RR and two constant-clock schedules
+after AA give twelve conditions per pair.
+
+\paragraph{Sample planning.}
+A disjoint pilot of 64 blocks gave a block SD of 9.46 points for the
+primary signing contrast. A normal approximation with critical value 2.394
+and 1,000 independent blocks gives a projected half-width of 0.72 points.
+The chosen minimum effect of interest was two points. Simulation precision
+does not quantify misspecification. Secondary estimates and post hoc
+identities are presented separately in the accompanying reports.
+
+\paragraph{A conservative check.}
+For the M4 block contrast $d_b\in[-1,1]$, Hoeffding's inequality
+\cite{hoeffding} applied to $(1\pm d_b)/2$ gives a two-sided bound
+$2\exp(-B h^2/2)$ on deviations by at least $h$ from the expectation.
+With $B=1{,}000$ and $h=\sqrt{2\log(120)/B}$, the interval in points
+is $[-30.21,-10.64]$. This post hoc check assumes independent blocks
+and places no restrictions on dependence within a block. Even its upper
+end is below the limit of a mechanism confined to immediate escape.
+
+\section{Reproduction and provenance}
+
+The \href{https://github.com/ReloadLightly/divide-and-rule}{repository}
+contains protocol sources, development allocations, immutable training
+shards, block numerators and denominators, bootstrap settings, a second
+implementation and an offline explorer for matched trials. The laboratory
+uses Python 3.10, pinned packages and Node.js. See
+\href{https://github.com/ReloadLightly/divide-and-rule/blob/main/docs/lab/operations.md}{the operating guide}
+for a clean rebuild. On a checkout with dependencies installed, run the
+following from the root for M4.
+\begin{verbatim}
+.venv/bin/python -m lab inspect m4
+.venv/bin/python -m lab analyze m4
+.venv/bin/python -m lab validate m4 --deep --workers 4
+.venv/bin/python -m lab report m4
+.venv/bin/python -m lab.viewer m4
+node scripts/check_lab_viewer.cjs m4
+\end{verbatim}
+The Git history records public protocol publication before production and
+sealed training outputs before scoring. This is a project-controlled
+record. Development observations informed the designs. The new studies
+and manuscript were produced by a Codex session with scientific judgment
+delegated by the repository owner. Independent verification refers to
+computational methods. Neither external peer review nor independent human
+replication is claimed.

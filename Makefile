@@ -110,3 +110,49 @@ m3b-audit:
 
 m3b-rebuild: m3b-analyze
 	$(MAKE) m3b-figures m3b-viewer
+
+# Autonomous studies. Registration and release remain explicit Git decisions.
+STUDIES ?= m4
+STUDY ?= m4
+.PHONY: lab-status lab-pilot lab-register lab-run lab-resume lab-inspect lab-analyze \
+ lab-validate lab-deep lab-report lab-check-viewer lab-verify lab-figures lab-replay paper
+
+lab-status:
+	$(PYTHON) -m lab status
+
+lab-register:
+	$(PYTHON) -m lab register $(STUDY)
+
+lab-pilot lab-run lab-resume lab-inspect lab-analyze lab-validate:
+	$(PYTHON) -u -m lab $(@:lab-%=%) $(STUDY) --workers $(WORKERS)
+
+lab-deep:
+	$(PYTHON) -u -m lab validate $(STUDY) --deep --workers $(WORKERS)
+
+lab-report:
+	$(PYTHON) -m lab report $(STUDY)
+	$(PYTHON) -m lab.viewer $(STUDY)
+
+lab-check-viewer:
+	node scripts/check_lab_viewer.cjs $(STUDY)
+
+lab-verify:
+	@set -e; for sid in $(STUDIES); do \
+	    $(PYTHON) -m lab.bundle $$sid; \
+	    $(PYTHON) -m lab inspect $$sid; \
+	    $(PYTHON) -m lab validate $$sid; \
+	    node scripts/check_lab_viewer.cjs $$sid; \
+	done
+	$(PYTHON) scripts/check_m4_accounting.py
+	$(PYTHON) scripts/check_lab_figures.py $(STUDIES)
+	$(PYTHON) scripts/check_lab_paper.py
+
+lab-figures:
+	@set -e; for sid in $(STUDIES); do $(MAKE) lab-report STUDY=$$sid; done
+
+lab-replay:
+	@set -e; for sid in $(STUDIES); do $(MAKE) lab-deep STUDY=$$sid; done
+
+paper:
+	$(PYTHON) -m lab.paper $(STUDIES)
+	$(MAKE) -C manuscript pdf

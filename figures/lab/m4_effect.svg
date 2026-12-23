@@ -1,0 +1,323 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg role="img" aria-labelledby="title desc" xmlns:xlink="http://www.w3.org/1999/xlink" width="720pt" height="390.24pt" viewBox="0 0 720 390.24" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <title id="title">A first sale and the supplier’s feedback pull in opposite directions</title>
+ <desc id="desc">Change in final joint signing preference (points). Diamond shows the primary 98⅓% interval. Circles show descriptive 95% intervals. Negative favors less signing.</desc>
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:title>A first sale and the supplier’s feedback pull in opposite directions</dc:title>
+    <dc:description>Change in final joint signing preference (points). Diamond shows the primary 98⅓% interval. Circles show descriptive 95% intervals. Negative favors less signing.</dc:description>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.9.4, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 390.24
+L 720 390.24
+L 720 0
+L 0 0
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 230.4 296.5824
+L 547.2 296.5824
+L 547.2 70.2432
+L 230.4 70.2432
+z
+" style="fill: #ffffff"/>
+   </g>
+   <g id="matplotlib.axis_1">
+    <g id="xtick_1">
+     <g id="line2d_1">
+      <path d="M 255.033858 296.5824
+L 255.033858 70.2432
+" clip-path="url(#p452b8995c7)" style="fill: none; stroke: #dfe8f2; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_2"/>
+     <g id="text_1">
+      <text style="fill: #122946; font: 10px 'DejaVu Sans'; text-anchor: middle" x="255.033858" y="310.180837" transform="rotate(-0 255.033858 310.180837)">−40</text>
+     </g>
+    </g>
+    <g id="xtick_2">
+     <g id="line2d_3">
+      <path d="M 296.913483 296.5824
+L 296.913483 70.2432
+" clip-path="url(#p452b8995c7)" style="fill: none; stroke: #dfe8f2; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_4"/>
+     <g id="text_2">
+      <text style="fill: #122946; font: 10px 'DejaVu Sans'; text-anchor: middle" x="296.913483" y="310.180837" transform="rotate(-0 296.913483 310.180837)">−30</text>
+     </g>
+    </g>
+    <g id="xtick_3">
+     <g id="line2d_5">
+      <path d="M 338.793109 296.5824
+L 338.793109 70.2432
+" clip-path="url(#p452b8995c7)" style="fill: none; stroke: #dfe8f2; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_6"/>
+     <g id="text_3">
+      <text style="fill: #122946; font: 10px 'DejaVu Sans'; text-anchor: middle" x="338.793109" y="310.180837" transform="rotate(-0 338.793109 310.180837)">−20</text>
+     </g>
+    </g>
+    <g id="xtick_4">
+     <g id="line2d_7">
+      <path d="M 380.672735 296.5824
+L 380.672735 70.2432
+" clip-path="url(#p452b8995c7)" style="fill: none; stroke: #dfe8f2; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_8"/>
+     <g id="text_4">
+      <text style="fill: #122946; font: 10px 'DejaVu Sans'; text-anchor: middle" x="380.672735" y="310.180837" transform="rotate(-0 380.672735 310.180837)">−10</text>
+     </g>
+    </g>
+    <g id="xtick_5">
+     <g id="line2d_9">
+      <path d="M 422.552361 296.5824
+L 422.552361 70.2432
+" clip-path="url(#p452b8995c7)" style="fill: none; stroke: #dfe8f2; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_10"/>
+     <g id="text_5">
+      <text style="fill: #122946; font: 10px 'DejaVu Sans'; text-anchor: middle" x="422.552361" y="310.180837" transform="rotate(-0 422.552361 310.180837)">0</text>
+     </g>
+    </g>
+    <g id="xtick_6">
+     <g id="line2d_11">
+      <path d="M 464.431987 296.5824
+L 464.431987 70.2432
+" clip-path="url(#p452b8995c7)" style="fill: none; stroke: #dfe8f2; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_12"/>
+     <g id="text_6">
+      <text style="fill: #122946; font: 10px 'DejaVu Sans'; text-anchor: middle" x="464.431987" y="310.180837" transform="rotate(-0 464.431987 310.180837)">10</text>
+     </g>
+    </g>
+    <g id="xtick_7">
+     <g id="line2d_13">
+      <path d="M 506.311613 296.5824
+L 506.311613 70.2432
+" clip-path="url(#p452b8995c7)" style="fill: none; stroke: #dfe8f2; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_14"/>
+     <g id="text_7">
+      <text style="fill: #122946; font: 10px 'DejaVu Sans'; text-anchor: middle" x="506.311613" y="310.180837" transform="rotate(-0 506.311613 310.180837)">20</text>
+     </g>
+    </g>
+    <g id="text_8">
+     <text style="fill: #122946; font: 10px 'DejaVu Sans'; text-anchor: middle" x="388.8" y="326.858963" transform="rotate(-0 388.8 326.858963)">Change in final joint signing preference (points)</text>
+    </g>
+   </g>
+   <g id="matplotlib.axis_2">
+    <g id="ytick_1">
+     <g id="line2d_15"/>
+     <g id="text_9">
+      <text style="fill: #122946; font: 10px 'DejaVu Sans'; text-anchor: end" x="224.4" y="89.41113" transform="rotate(-0 224.4 89.41113)">Credit all vs mask through 1,000</text>
+     </g>
+    </g>
+    <g id="ytick_2">
+     <g id="line2d_16"/>
+     <g id="text_10">
+      <text style="fill: #122946; font: 10px 'DejaVu Sans'; text-anchor: end" x="224.4" y="117.354241" transform="rotate(-0 224.4 117.354241)">Credit all vs omit first sale</text>
+     </g>
+    </g>
+    <g id="ytick_3">
+     <g id="line2d_17"/>
+     <g id="text_11">
+      <text style="fill: #122946; font: 10px 'DejaVu Sans'; text-anchor: end" x="224.4" y="145.297352" transform="rotate(-0 224.4 145.297352)">First sale vs first refusal, live</text>
+     </g>
+    </g>
+    <g id="ytick_4">
+     <g id="line2d_18"/>
+     <g id="text_12">
+      <text style="fill: #122946; font: 10px 'DejaVu Sans'; text-anchor: end" x="224.4" y="173.240463" transform="rotate(-0 224.4 173.240463)">Early vs base after sale</text>
+     </g>
+    </g>
+    <g id="ytick_5">
+     <g id="line2d_19"/>
+     <g id="text_13">
+      <text style="fill: #122946; font: 10px 'DejaVu Sans'; text-anchor: end" x="224.4" y="201.183574" transform="rotate(-0 224.4 201.183574)">Late vs base after sale</text>
+     </g>
+    </g>
+    <g id="ytick_6">
+     <g id="line2d_20"/>
+     <g id="text_14">
+      <text style="fill: #122946; font: 10px 'DejaVu Sans'; text-anchor: end" x="224.4" y="229.126685" transform="rotate(-0 224.4 229.126685)">Early vs late after sale</text>
+     </g>
+    </g>
+    <g id="ytick_7">
+     <g id="line2d_21"/>
+     <g id="text_15">
+      <text style="fill: #122946; font: 10px 'DejaVu Sans'; text-anchor: end" x="224.4" y="257.069797" transform="rotate(-0 224.4 257.069797)">Early vs late after refusal</text>
+     </g>
+    </g>
+    <g id="ytick_8">
+     <g id="line2d_22"/>
+     <g id="text_16">
+      <text style="fill: #122946; font: 10px 'DejaVu Sans'; text-anchor: end" x="224.4" y="285.012908" transform="rotate(-0 224.4 285.012908)">Early vs late, flat exploration</text>
+     </g>
+    </g>
+   </g>
+   <g id="line2d_23">
+    <path d="M 422.552361 296.5824
+L 422.552361 70.2432
+" clip-path="url(#p452b8995c7)" style="fill: none; stroke: #122946; stroke-linecap: square"/>
+   </g>
+   <g id="interval-0">
+    <path d="M 333.68903 85.611911
+L 340.285071 85.611911
+" clip-path="url(#p452b8995c7)" style="fill: none; stroke: #c24a14; stroke-width: 3; stroke-linecap: round"/>
+   </g>
+   <g id="interval-1">
+    <path d="M 401.717247 113.555022
+L 404.779695 113.555022
+" clip-path="url(#p452b8995c7)" style="fill: none; stroke: #235fba; stroke-width: 3; stroke-linecap: round"/>
+   </g>
+   <g id="interval-2">
+    <path d="M 517.514412 141.498133
+L 523.037288 141.498133
+" clip-path="url(#p452b8995c7)" style="fill: none; stroke: #235fba; stroke-width: 3; stroke-linecap: round"/>
+   </g>
+   <g id="interval-3">
+    <path d="M 254.562712 169.441244
+L 260.687607 169.441244
+" clip-path="url(#p452b8995c7)" style="fill: none; stroke: #235fba; stroke-width: 3; stroke-linecap: round"/>
+   </g>
+   <g id="interval-4">
+    <path d="M 415.982495 197.384356
+L 417.526806 197.384356
+" clip-path="url(#p452b8995c7)" style="fill: none; stroke: #235fba; stroke-width: 3; stroke-linecap: round"/>
+   </g>
+   <g id="interval-5">
+    <path d="M 260.294986 225.327467
+L 266.52458 225.327467
+" clip-path="url(#p452b8995c7)" style="fill: none; stroke: #235fba; stroke-width: 3; stroke-linecap: round"/>
+   </g>
+   <g id="interval-6">
+    <path d="M 415.249601 253.270578
+L 416.950961 253.270578
+" clip-path="url(#p452b8995c7)" style="fill: none; stroke: #235fba; stroke-width: 3; stroke-linecap: round"/>
+   </g>
+   <g id="interval-7">
+    <path d="M 422.552361 281.213689
+L 422.552361 281.213689
+" clip-path="url(#p452b8995c7)" style="fill: none; stroke: #235fba; stroke-width: 3; stroke-linecap: round"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 230.4 296.5824
+L 547.2 296.5824
+" style="fill: none; stroke: #dfe8f2; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="estimate-0">
+    <text style="fill: #c24a14; font: 700 9.2px 'DejaVu Sans'; text-anchor: start" x="559.872" y="88.150536" transform="rotate(-0 559.872 88.150536)">−20.425 [−21.219, −19.644]</text>
+   </g>
+   <g id="estimate-1">
+    <text style="fill: #235fba; font: 9.2px 'DejaVu Sans'; text-anchor: start" x="559.872" y="116.093647" transform="rotate(-0 559.872 116.093647)">−4.61 [−4.98, −4.24]</text>
+   </g>
+   <g id="estimate-2">
+    <text style="fill: #235fba; font: 9.2px 'DejaVu Sans'; text-anchor: start" x="559.872" y="144.036758" transform="rotate(-0 559.872 144.036758)">23.33 [22.68, 23.99]</text>
+   </g>
+   <g id="estimate-3">
+    <text style="fill: #235fba; font: 9.2px 'DejaVu Sans'; text-anchor: start" x="559.872" y="171.979869" transform="rotate(-0 559.872 171.979869)">−39.39 [−40.11, −38.65]</text>
+   </g>
+   <g id="estimate-4">
+    <text style="fill: #235fba; font: 9.2px 'DejaVu Sans'; text-anchor: start" x="559.872" y="199.922981" transform="rotate(-0 559.872 199.922981)">−1.38 [−1.57, −1.20]</text>
+   </g>
+   <g id="estimate-5">
+    <text style="fill: #235fba; font: 9.2px 'DejaVu Sans'; text-anchor: start" x="559.872" y="227.866092" transform="rotate(-0 559.872 227.866092)">−38.01 [−38.74, −37.26]</text>
+   </g>
+   <g id="estimate-6">
+    <text style="fill: #235fba; font: 9.2px 'DejaVu Sans'; text-anchor: start" x="559.872" y="255.809203" transform="rotate(-0 559.872 255.809203)">−1.54 [−1.74, −1.34]</text>
+   </g>
+   <g id="estimate-7">
+    <text style="fill: #235fba; font: 9.2px 'DejaVu Sans'; text-anchor: start" x="559.872" y="283.752314" transform="rotate(-0 559.872 283.752314)">0.00 [0.00, 0.00]</text>
+   </g>
+   <g id="point-0">
+    <defs>
+     <path id="mddf0222ea1" d="M -0 4.242641
+L 4.242641 0
+L 0 -4.242641
+L -4.242641 -0
+z
+" style="stroke: #ffffff; stroke-width: 0.6"/>
+    </defs>
+    <g clip-path="url(#p452b8995c7)">
+     <use xlink:href="#mddf0222ea1" x="337.013225" y="85.611911" style="fill: #c24a14; stroke: #ffffff; stroke-width: 0.6"/>
+    </g>
+   </g>
+   <g id="point-1">
+    <defs>
+     <path id="mef2dfad3a7" d="M 0 3
+C 0.795609 3 1.55874 2.683901 2.12132 2.12132
+C 2.683901 1.55874 3 0.795609 3 0
+C 3 -0.795609 2.683901 -1.55874 2.12132 -2.12132
+C 1.55874 -2.683901 0.795609 -3 0 -3
+C -0.795609 -3 -1.55874 -2.683901 -2.12132 -2.12132
+C -2.683901 -1.55874 -3 -0.795609 -3 0
+C -3 0.795609 -2.683901 1.55874 -2.12132 2.12132
+C -1.55874 2.683901 -0.795609 3 0 3
+z
+" style="stroke: #ffffff; stroke-width: 0.6"/>
+    </defs>
+    <g clip-path="url(#p452b8995c7)">
+     <use xlink:href="#mef2dfad3a7" x="403.261558" y="113.555022" style="fill: #235fba; stroke: #ffffff; stroke-width: 0.6"/>
+    </g>
+   </g>
+   <g id="point-2">
+    <g clip-path="url(#p452b8995c7)">
+     <use xlink:href="#mef2dfad3a7" x="520.262763" y="141.498133" style="fill: #235fba; stroke: #ffffff; stroke-width: 0.6"/>
+    </g>
+   </g>
+   <g id="point-3">
+    <g clip-path="url(#p452b8995c7)">
+     <use xlink:href="#mef2dfad3a7" x="257.598985" y="169.441244" style="fill: #235fba; stroke: #ffffff; stroke-width: 0.6"/>
+    </g>
+   </g>
+   <g id="point-4">
+    <g clip-path="url(#p452b8995c7)">
+     <use xlink:href="#mef2dfad3a7" x="416.767738" y="197.384356" style="fill: #235fba; stroke: #ffffff; stroke-width: 0.6"/>
+    </g>
+   </g>
+   <g id="point-5">
+    <g clip-path="url(#p452b8995c7)">
+     <use xlink:href="#mef2dfad3a7" x="263.383608" y="225.327467" style="fill: #235fba; stroke: #ffffff; stroke-width: 0.6"/>
+    </g>
+   </g>
+   <g id="point-6">
+    <g clip-path="url(#p452b8995c7)">
+     <use xlink:href="#mef2dfad3a7" x="416.113368" y="253.270578" style="fill: #235fba; stroke: #ffffff; stroke-width: 0.6"/>
+    </g>
+   </g>
+   <g id="point-7">
+    <g clip-path="url(#p452b8995c7)">
+     <use xlink:href="#mef2dfad3a7" x="422.552361" y="281.213689" style="fill: #235fba; stroke: #ffffff; stroke-width: 0.6"/>
+    </g>
+   </g>
+  </g>
+  <g id="text_17">
+   <text style="fill: #122946; font: 700 15px 'DejaVu Sans'; text-anchor: start" x="18" y="31.2192" transform="rotate(-0 18 31.2192)">A first sale and the supplier’s feedback pull in opposite directions</text>
+  </g>
+  <g id="text_18">
+   <text style="fill: #445e7a; font: 9px 'DejaVu Sans'; text-anchor: start" x="18" y="375.80112" transform="rotate(-0 18 375.80112)">Diamond shows the primary 98⅓% interval. Circles show descriptive 95% intervals. Negative favors less signing.</text>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p452b8995c7">
+   <rect x="230.4" y="70.2432" width="316.8" height="226.3392"/>
+  </clipPath>
+ </defs>
+</svg>

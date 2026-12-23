@@ -1,0 +1,61 @@
+\section{Paired interventions and inference}
+
+\paragraph{Randomness.}
+Each trial has a distinct allocation of pseudorandom streams, with separate
+namespaces for development and production. Conditional on the stated inputs,
+the simulator defines the potential outcomes jointly. We observe every
+assigned branch. Common random numbers synchronize shocks without promising
+a reduction in variance \cite{crn}. In particular, ordinary sequential draws
+can become misaligned after an exploratory move. We instead index gates and
+action uniforms by buyer, ordered offer and visit number. Supplier uniforms
+are indexed by decision number and purpose. Within each branch each needed
+draw is fresh given the past under the independent-uniform model. This
+preserves transition probabilities while changing the joint distribution of
+the two trajectories. A matched pair difference in expectations is invariant
+to this coupling. Frequencies of individual switches across branches need
+not be \cite{oberst}.
+In particular the recipients of many repeat visits can differ across arms.
+Conditioning on that post-treatment variable could destroy the comparison
+of like populations \cite{strata}. We report contrasts on assigned populations
+under explicitly stated continuation rules \cite{excursion}.
+
+\paragraph{Scores.}
+We distinguish a learning agent's actual choice from its strict preference.
+Strict AA requires $Q_i(k,A)>Q_i(k,R)$ for both buyers. Similarly define
+strict RR. Ties and disagreements satisfy neither event. For deployment,
+freeze each greedy policy, resolving ties once. Let $r_{ik}$ indicate that
+both frozen buyers in pair $i$ refuse offer $k$. With the empirical frequencies
+$w_k$ of eight independent test suppliers in the same block, panel performance
+is $\sum_k w_k r_{ik}$. Uniform refusal replaces $w_k$ by $1/15$.
+Worst-case resistance requires $\min_k r_{ik}=1$. We also maximize supplier
+profit over all offers for each frozen pair. A perfect-information best
+response can exploit a single signature, even off equilibrium.
+
+\paragraph{Sampling and decisions.}
+Different studies use disjoint streams. Each block contains all linked
+learners, policies, treatments and the shared panel. In the new studies, for
+paired total difference $D_b$ over $N_b$ eligible cases in block $b$, use
+\[
+ \hat\theta=\frac{\sum_b D_b}{\sum_b N_b},\qquad
+ \widehat{\mathrm{SE}}=
+ \frac{\mathrm{sd}_b((D_b-\hat\theta N_b)/\bar N)}{\sqrt{B}}.
+\]
+We resample $B$ whole blocks with replacement 20,000 times, recomputing both
+totals. Zero-denominator blocks remain in the sample. We suppress an interval
+if any replicate is undefined. There is one primary comparison in each of
+three new studies. Two-sided percentile intervals use tail probability
+$1/120$ for each primary, allocating $0.05/3$ per study. This yields approximate
+family control given conditional coverage on fresh data. We use a directional
+decision only for a nondegenerate interval strictly to one side of zero.
+Other intervals are pointwise 95\% descriptions. Uncertainty concerns
+finite simulation under the specified learner and distribution. No
+conclusion of equivalence follows from an interval containing zero.
+Fresh experiments may follow exploratory analyses. Such selection limits
+the scope of claims beyond the tested conditions.
+
+In the historical work, M1 used 4,000 whole-trio resamples of 300 trios
+and 97.5\% primary intervals. M2, M3 and M3b used 20,000 whole-block draws
+from 800 blocks each with 95\% coverage. Replay recipients, repeated matches
+and the two orientations of an offer were never treated as independent
+experimental units within a block. All numerical protocols and the
+chronology of each public Git record are available in the repository.

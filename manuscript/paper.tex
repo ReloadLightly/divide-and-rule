@@ -1,0 +1,52 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=24mm,bottom=25mm]{geometry}
+\usepackage{amsmath,amssymb,graphicx,booktabs,xcolor}
+\definecolor{ink}{HTML}{143155}
+\definecolor{link}{HTML}{174C9B}
+\usepackage[colorlinks=true,linkcolor=link,urlcolor=link,citecolor=link,
+ pdftitle={Learning to refuse an adaptive supplier},
+ pdfauthor={Divide and Rule computational research project}]{hyperref}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\graphicspath{{../figures/lab/}}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{2pt}
+\setlength{\textfloatsep}{14pt plus 2pt minus 2pt}
+\setlength{\intextsep}{14pt plus 2pt minus 2pt}
+\renewcommand{\topfraction}{.93}
+\renewcommand{\bottomfraction}{.8}
+\renewcommand{\textfraction}{.07}
+\renewcommand{\floatpagefraction}{.72}
+\input{generated/creditnumbers.tex}
+\title{\bfseries\color{ink}Learning to refuse an adaptive supplier\\
+\large\mdseries Equilibrium selection and collective resistance in an exclusion game}
+\author{\normalsize Divide and Rule computational research project\\
+\small\href{https://github.com/ReloadLightly/divide-and-rule}{Code, data, protocols and supplementary material}}
+\date{\small Working paper \quad December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+A supplier that can profit from a single signature faces two buyers who
+share the proceeds equally. Signing together and refusing together are
+both strict equilibria. In a tabular reinforcement learning model, a first
+joint sale makes later signing more likely. What does the supplier's
+response add? We intervene on the credit that the supplier gives the
+transaction while preserving the buyers' information. In 1,000 independent
+blocks, crediting early returns at two asymmetric offers changes terminal
+joint signing preference by $\CreditEffect$ percentage points relative
+to a temporary mask. Repeated exposure can teach the buyers to escape
+the equilibrium the supplier exploits. With fixed counts, the timing
+effect vanishes exactly when exploration is constant and random draws
+are aligned by visit. Measured gains depend on the test distribution,
+since allocating early visits to one offer delays other opportunities.
+These are finite-horizon findings about specified learning rules.
+\end{abstract}
+\input{foundation}
+\input{design}
+\input{credit}
+\input{discussion}
+\clearpage
+\appendix
+\input{technical}
+\input{references}
+\end{document}

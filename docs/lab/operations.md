@@ -52,3 +52,32 @@ If interrupted, repeat the same command, using `resume` in place of `run` if pre
 * `configs/lab/ID.lock.json` commits to file hashes and half-open integer reservations. `results/lab/ID/seal.json` holds the lock digest, ordered decompressed line hashes, compressed shard hashes, total logical markets and number of blocks. Each gzip file contains up to 25 JSON lines, one per independent block.
 * M4 stores each pair in `data`, with focal offer `k` and branch map `a`. A policy is a 15-character vector of twice the left action plus the right. Zero means RR. The digest hashes 30 left, 30 right and 15 supplier binary64 values in little-endian order. Buyer rows store refusal then signing. Exogenous branches use an empty zero-valued supplier table and choice −1. The focal vector `v` stores four buyer values then the supplier value. `path` gives cumulative count and strict preference code (−1 for any tie) at the registered landmarks. `n` gives all menu counts. Sales and joint signatures refer to the focal row, profit to the entire history. First is the closing round of the first 20-visit RR run, or zero. Again indicates a later strict AA. The independent panel is a separate array. Full trajectories are losslessly reproducible from the allocation and code.
 * `numerators.csv.gz` and `denominators.csv.gz` contain one row per block in order. Each column after the ID gives a sufficient statistic for the named endpoint. `summary.csv` carries all estimates, pointwise or primary limits and degeneracy flags. `analysis.json` binds these to the training seal. `audit.json` binds the analysis to independent code after deep replay. The scalar verifier imports neither the numerical engine nor the production analysis.
+
+## Publication and verification
+
+Run from the root. The default Python is `.venv/bin/python`. The CLI accepts `--workers`, `--work` and `--root` where relevant. The default Make worker count is three. The Linux numerical engine needs Node on a little-endian machine. Set `MPLCONFIGDIR` to a writable directory for a restricted environment. Tests for historical parity run under `make test`.
+
+```bash
+make lab-status
+make lab-deep STUDY=m4 WORKERS=4
+make lab-report lab-check-viewer STUDY=m4
+.venv/bin/python scripts/check_m4_accounting.py
+.venv/bin/python scripts/check_lab_figures.py m4
+.venv/bin/python -m lab.bundle m4
+sha256sum -c results/lab/m4/SHA256SUMS
+make paper
+```
+
+The study report command verifies the binding of the source, training, analysis and completed replay before writing figures and tables. The HTML packer embeds every frozen action and panel choice, together with the code needed to reconstruct the history of either branch. The reader checks its two frozen policies before drawing. The Node reader test checks every archived policy, every panel and trajectories from multiple blocks, pairs and arms. It compares values and counts with the sealed histories. Add `--all` to reconstruct every viewer trajectory, a separate, expensive presentation check. An optional browser test uses a fresh profile, a local file and a debugging pipe.
+
+```bash
+CHROME=/path/to/chromium node scripts/lab_browser.cjs results/lab/m4/explorer.html
+```
+
+The study inventory covers locked numerical inputs, raw shards, scores, audits, logs, study-specific reporting code, reports, figures and the offline HTML. Create it once with `.venv/bin/python -m lab.bundle m4 --create`. Some presentation utilities and the manuscript can evolve. Check out a tagged release in a separate directory for its precise versions. The build requires pdfLaTeX with amsmath, amssymb, booktabs, graphicx, geometry, xcolor and hyperref. The root target regenerates estimates and runs three LaTeX passes with a fixed build date. `make -C manuscript pdf` uses the existing table inputs. Differences in TeX and font packages can change the PDF bytes.
+
+After creating and remotely checking an annotated release tag, `.venv/bin/python -m lab.assets m4` extracts the exact tag's data ZIP, explorer and asset checksums into `.lab-work/releases/m4`. Publishing is an explicit GitHub operation. After publication add `--verify-remote` to compare remote tag targets, sizes and digests to these local files. The ZIP is an overlay of the numerical record on a checkout. GitHub automatically provides source archives separately.
+
+For long runs avoid interpreting `validate --deep`'s ETA immediately after resuming. Its elapsed time covers the latest process only while the numerator includes cached receipts. Estimate remaining wall time from the last few groups of 25 newly simulated blocks. To recover after a signal, preserve logs and rerun the same command. Each receipt is specific to the independent implementation and exact raw block. A signal before it is written causes that block to be computed again. No extra observation enters a ledger.
+
+For a full clone with all tags, `.venv/bin/python scripts/check_lab_history.py m4` checks that the protocol tag precedes the seal, analysis, audit and report commits in order, and that the grant of credit was scored on unchanged training data. Additional study IDs are accepted as positional arguments. The optional `--remote` check compares the annotated tag objects and their peeled commits with GitHub, and compares local HEAD with remote main. This is a provenance check, separate from validation of the numbers. Use a current clone on main for the remote branch test. A history check requires Git metadata, which the automatically generated source ZIP lacks.
