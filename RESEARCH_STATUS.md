@@ -1,23 +1,23 @@
 # Research status
 
-2026-12-23 10:46 UTC · **M4 · baseline audit and design**
+2026-12-23 10:54 UTC · **M4 · development and precision planning**
 
 ## Question and hypotheses
 
-Can a supplier's response to an initial sale entrench joint signing, or does early repetition help the buyers escape? Separate the buyers' experience from the supplier's profit update and the calendar of opportunities.
+Does a supplier learning from early sales entrench or reverse joint signing? Compare active and masked profit feedback, then isolate timing and the first joint action.
 
 ## Verified evidence
 
-Started from clean GitHub main at `4c44a23`, including M3b and both releases. All 84 existing tests and M1–M3 archive audits passed. The M3 audit recovered the −4.438 point interaction across 800 blocks. M3b already studied exogenous exposure after 1,000 rounds.
+[Baseline verification](docs/lab/baseline.md) passed through M3b, including all historical viewers and the 960-million-market study's deep audit. The new integer recount independently recovered M3's −4.4375 point interaction.
 
 ## Execution
 
-M3 and M3b reconstruction checks in progress. No new production data. M4 has 0 blocks, sample size and runtime pending development measurements. M5 and M6 await evidence.
+64/64 disjoint development blocks complete. Estimated 98.33% half-width 0.72 points at 1,000 blocks. M4 production 0/1,000, approximately nine minutes at the measured three-worker rate, excluding verification. M5 and M6 await new results.
 
 ## Obstacles
 
-GitHub requires network access outside the local sandbox. Remote inspection succeeded with the existing Git credentials. TeX tools downloaded for a local build.
+No baseline defects. Remote Git requires network access outside the sandbox. Limited RAM favors three workers.
 
 ## Next steps and recovery
 
-Run `make test verify h3-verify m3-verify m3-check-viewer m3b-verify m3b-audit m3b-check-viewer` for the complete baseline. Finish the literature review, derive timing controls, benchmark disjoint seeds and publish the protocol before training. Keep each study sealed through production, then analyze, verify, critique and integrate.
+Recount with `.venv/bin/python scripts/lab_baseline.py`. Complete the independent simulator, test recovery and publish M4's prospective specification and implementation. Do not launch on production seeds before checking the remote tag.
