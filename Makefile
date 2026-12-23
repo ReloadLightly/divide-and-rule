@@ -27,3 +27,23 @@ figures:
 rebuild: analysis
 	$(MAKE) figures
 	$(MAKE) test
+
+.PHONY: h3-train h3-analyze h3-figures h3-rebuild h3-verify
+
+h3-train:
+	$(PYTHON) -m divide_rule.h3_run --workers $(WORKERS)
+
+h3-analyze: h3-train
+	$(PYTHON) -m divide_rule.h3_analysis
+
+h3-figures:
+	$(PYTHON) -m divide_rule.h3_figures
+	$(PYTHON) -m divide_rule.h3_explorer
+
+h3-rebuild: h3-analyze
+	$(MAKE) h3-figures
+	$(MAKE) h3-verify
+
+h3-verify:
+	$(PYTHON) -m divide_rule.h3_manifest
+	$(PYTHON) scripts/check_h3.py

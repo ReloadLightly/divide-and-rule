@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Divide and Rule · H3 block explorer</title>
+<style>
+:root{color-scheme:dark;--ice:#63e7fc;--blue:#83abff;--orange:#ffb17e;--ink:#eef6ff;--muted:#b4c9e1;--rule:#2b415d;--panel:#152640;--bg:#0c1629}
+*{box-sizing:border-box}
+body{font:16px/1.45 system-ui,sans-serif;font-variant-numeric:tabular-nums;background:var(--bg);color:var(--ink);max-width:1260px;padding:32px 4vw;margin:auto}
+h1,h2,h3,p{margin:0 0 10px}h1{font-size:clamp(28px,4vw,45px);line-height:1.15;letter-spacing:-.035em}
+h2{font-size:21px;letter-spacing:-.015em}h3{font-size:16px}
+small,label,.label{font-size:13px;color:var(--muted)}p{color:var(--muted)}
+header,section{border-bottom:1px solid var(--rule);padding:20px 0}header{padding-top:0}
+header small{display:block;color:var(--ice);font-size:13px;font-weight:700;letter-spacing:.17em;margin-bottom:12px}
+.flex,header{display:flex;align-items:center;flex-wrap:wrap;gap:10px}header{justify-content:space-between}
+input,select,button{font:inherit;color:inherit;background:var(--panel);border:1px solid #395475;border-radius:6px;padding:7px 10px}
+input,select{font-size:16px;color:var(--ink)}input{width:90px}
+button,select{cursor:pointer}button:hover{border-color:var(--ice)}:focus-visible{outline:2px solid var(--ice);outline-offset:2px}
+#arms{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:12px 0}
+#arms button{text-align:left;padding:12px 15px;background:transparent}
+#arms button[aria-pressed=true]{border-color:var(--ice);background:var(--panel)}
+#arms .key{font-weight:650;font-size:15px}
+strong{color:var(--ice)}#arms strong{font-size:27px;margin-right:6px}
+#arms .fixed strong,.sell{color:var(--orange)}
+.bar{display:block;height:3px;background:var(--rule);margin:8px 0 3px}
+.bar i{display:block;height:100%;background:var(--ice)}.fixed .bar i{background:var(--orange)}
+.title{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:5px;margin-bottom:10px}
+.title h2{margin:0}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:34px}
+.grid{display:grid;gap:4px;text-align:center;align-items:center;font-size:13px;color:var(--muted)}
+#matrix,.assignment{grid-template-columns:36px repeat(8,minmax(0,1fr))}
+#offers{grid-template-columns:46px repeat(4,minmax(0,1fr))}
+.grid button{font-size:13px;font-weight:670;padding:0;height:36px;border:1px solid transparent;color:var(--ice);background:#153a4d}
+.grid button.sale{color:var(--orange);background:#442e2a}
+.grid button[aria-pressed=true]{outline:2px solid white;outline-offset:-2px}
+.grid button:hover{border-color:white}
+.grid button.dim{opacity:.83}
+#offers button{height:56px;font-size:16px}
+#offers small{display:block;font-weight:400;font-size:12px}
+.label{margin:10px 0 0}.focus{color:var(--ink);font-weight:bold}
+#outcome{min-height:112px;background:var(--panel);border-radius:7px;padding:12px 15px;margin:14px 0 0}
+.ledger{display:grid;grid-template-columns:repeat(3,1fr);margin-top:8px}
+.ledger strong{display:block;font-size:21px}
+.legend{display:flex;gap:20px;font-size:13px;margin:12px 0}
+.legend span:first-child{color:var(--ice)}.legend span:last-child{color:var(--orange)}
+.assignment span{font-size:14px;padding:4px 0}
+.assignment .active{background:var(--panel);border-radius:3px;color:var(--ice)}
+.assignment button{background:var(--panel);color:var(--ink);font-size:13px}
+.assignment button.selected{color:var(--ice);border:1px solid var(--ice)}
+#suppliers{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+#suppliers button{padding:7px 3px;font-size:13px}
+#suppliers button[aria-pressed=true]{border-color:var(--ice)}
+#suppliers small{display:block}
+footer{padding:18px 0;font-size:13px;color:var(--muted)}
+@media(max-width:930px){.cols{grid-template-columns:1fr;gap:24px}#arms{grid-template-columns:repeat(2,minmax(0,1fr))}.grid{gap:4px}}
+@media(max-width:570px){body{padding:16px}.grid{gap:3px}.grid button{height:32px;font-size:11px}#arms button{padding:8px}#arms{gap:7px}#arms .key{font-size:13px;min-height:38px}#arms strong{font-size:21px}#suppliers{grid-template-columns:repeat(2,1fr)}#matrix,.assignment{grid-template-columns:24px repeat(8,minmax(0,1fr))}.assignment button{font-size:11px}#offers{grid-template-columns:37px repeat(4,minmax(0,1fr))}.title h2{font-size:19px}input,select{padding:6px}}
+</style>
+<header>
+<div><small>DIVIDE AND RULE &nbsp; / &nbsp; H3</small>
+<h1>Inside a training block</h1>
+<p>Eight buyer pairs face the same eight unseen suppliers in each treatment.</p></div>
+<div class="flex"><button id="prev" aria-label="Previous block">←</button>
+<label>Block <input id="block" type="number" min="0" max="799" value="0"> (0–799)</label>
+<button id="next" aria-label="Next block">→</button></div>
+</header>
+<section>
+<div class="title"><h2>Held-out joint refusal</h2><span id="delta"></span></div>
+<div id="arms"></div>
+<small>Select a treatment. Percentages describe the selected block only. Each treatment has 64 matches. All buyers share 50%.</small>
+</section>
+<section class="cols">
+<div>
+<div class="title"><h2>Held-out matches</h2><label>Buyer pair <select id="pair"></select></label></div>
+<p>Choose a match. Rows are buyer pairs and columns are suppliers.</p>
+<div class="grid" id="matrix" aria-label="Held-out match outcomes"></div>
+<div class="legend"><span>RR &nbsp; Both reject</span><span>A &nbsp; Accept</span></div>
+<div id="panel" class="label"></div>
+</div>
+<div>
+<div class="title"><h2 id="profile">Frozen decisions</h2>
+<select id="window" aria-label="Visit count window"><option value="0">All 8,000 rounds</option><option value="1">Last 800 rounds</option></select></div>
+<p>Choose a deal. Rows show offers to A and columns show offers to B.</p>
+<div class="grid" id="offers" aria-label="Buyer actions and visits by offer"></div>
+<div class="label">A = accept, R = reject. Buyer A goes first in each label. Numbers count training visits.</div>
+<div id="outcome" aria-live="polite"></div>
+</div>
+</section>
+<section class="cols">
+<div>
+<div class="title"><h2>Supplier assignments</h2><label>Round <input type="number" id="round" min="1" max="8000" value="8000"></label></div>
+<p id="assignmentInfo"></p>
+<div class="grid assignment" id="assignment"></div>
+<div class="label" id="cycle"></div>
+</div>
+<div>
+<h2>Training suppliers after learning</h2>
+<p>Try any supplier’s frozen offer against the selected buyer pair.</p>
+<div id="suppliers"></div>
+<div class="flex" style="margin:12px 0"><button id="final">Final supplier</button><button id="best">Exact best response</button></div>
+<p id="resistance"></p>
+</div>
+</section>
+<footer>All block, pair and supplier IDs start at zero. H denotes a held-out supplier and S a training supplier. Duplicate offers retain their full weight. Changing the round displays the assignment at that time, paired with the supplier’s final greedy action. No policies update here.</footer>
+<script>
+"use strict";
+/*SCHEDULE*/
+const offers=/*OFFERS*/;
+const data=new DataView(Uint8Array.from(atob("/*POLICIES*/"),c=>c.charCodeAt(0)).buffer);
+const $=id=>document.getElementById(id);
+const ids=Array.from({length:8},(_,i)=>i);
+const armNames=["A · Fixed, standard","B · Rotating, standard","C · Fixed, high","D · Rotating, high"];
+const span=(text,cl="")=>'<span class="'+cl+'">'+text+'</span>';
+const money=x=>x.toLocaleString("en-US",{maximumFractionDigits:1});
+const deal=k=>offers[k].map(money).join(" / ");
+const pct=n=>(100*n/64).toFixed(1)+"%";
+const signed=n=>(n>0?"+":"")+(100*n/64).toFixed(1);
+function decode(b){
+  const offset=b*2088;
+  const panel=ids.map(j=>data.getUint8(offset+j));
+  const arms=armNames.map((name,t)=>{
+    const base=offset+8+t*520;
+    const choices=ids.map(i=>data.getUint8(base+i));
+    const pairs=ids.map(i=>{
+      const p=base+8+i*64, u=k=>data.getUint16(p+2*k,true);
+      const codes=offers.map((_,k)=>2*((u(0)>>k)&1)+((u(1)>>k)&1));
+      const visits=[2,17].map(v=>offers.map((_,k)=>u(v+k)));
+      return {codes,visits,refuse:panel.filter(k=>!codes[k]).length};
+    });
+    return {name,choices,pairs,n:pairs.reduce((n,p)=>n+p.refuse,0)};
+  });
+  return {panel,arms,rotation:schedule(b)};
+}
+const record=["RR","RA","AR","AA"];
+let block=0, arm=0, pair=0, round=7999, source="H", which=0, current=decode(0);
+const clamp=(val,lo,hi)=>Math.max(lo,Math.min(hi,Math.round(Number(val)||0)));
+const assigned=(i,t)=>arm%2?current.rotation[t*8+i]:i;
+function button(label,cls,selected,action,title){
+  return '<button class="'+cls+'" aria-pressed="'+selected+'" data-action="'+action+'" title="'+title+'" aria-label="'+title+'">'+label+'</button>';
+}
+function show(){
+  const {panel,arms}=current, a=arms[arm], host=a.pairs[pair];
+  const profit=offers.map(([x,y],k)=>{
+    const code=host.codes[k];
+    return code?1950-(code>>1)*x-(code&1)*y:0;
+  });
+  const best=profit.indexOf(Math.max(...profit));
+  const k=source==="H"?panel[which]:source==="S"?a.choices[which]:source==="best"?best:which;
+  const title=source==="H"?"Held-out H"+which:source==="S"?"Training S"+which:source==="best"?"Best response":"Menu offer";
+  $("block").value=block;$("pair").value=pair;$("round").value=round+1;
+  $("prev").disabled=block===0;$("next").disabled=block===799;
+  $("delta").textContent="Rotation effect in points · Standard "+signed(arms[1].n-arms[0].n)+" / High "+signed(arms[3].n-arms[2].n);
+  $("arms").innerHTML=arms.map((r,t)=>button(
+    '<div class="key">'+r.name+'</div><strong>'+pct(r.n)+'</strong><small>'+r.n+' / 64</small><div class="bar"><i style="width:'+100*r.n/64+'%"></i></div>',
+    t%2?"":"fixed",arm===t,"arm-"+t,r.name+" · "+r.n+" of 64 refused")).join("");
+  let grid=span("P/H")+ids.map(j=>span(j,source==="H"&&j===which?"focus":"")).join("");
+  for(const i of ids){
+    grid+=span(i,i===pair?"focus":"");
+    for(const j of ids){
+      const code=a.pairs[i].codes[panel[j]];
+      grid+=button(record[code],(code?"sale":"")+(i===pair?"":" dim"),
+        i===pair&&source==="H"&&which===j,"match-"+i+"-"+j,"Pair "+i+" · H"+j+" · "+deal(panel[j])+" · "+record[code]);
+    }
+  }
+  $("matrix").innerHTML=grid;
+  $("panel").textContent="Pair "+pair+" refuses "+host.refuse+" of 8 visitors. This panel selects "+new Set(panel).size+" distinct offers.";
+  $("profile").textContent="Pair "+pair+" · Frozen decisions";
+  const amounts=[100,650,800,1100];
+  let menu=span("A/B")+amounts.map(x=>span(x)).join("");
+  offers.forEach(([x,y],j)=>{
+    if(j%4===0)menu+=span(x);
+    const code=host.codes[j], v=money(host.visits[Number($("window").value)][j]);
+    menu+=button(record[code]+"<small>"+v+"</small>",code?"sale":"",k===j,"offer-"+j,
+      deal(j)+" · "+record[code]+" · "+v+" visits");
+  });
+  $("offers").innerHTML=menu+span("×");
+  const income=profit[k]?(1950-profit[k])/2:1000;
+  $("outcome").innerHTML='<small>'+title+' · '+deal(k)+'</small><div>Buyer A '+(host.codes[k]&2?"signs":"rejects")+
+    ' · Buyer B '+(host.codes[k]&1?"signs":"rejects")+'</div><div class="ledger">'+
+    [["Buyer A",income],["Buyer B",income],["Supplier",profit[k]]].map(([n,v])=>'<small>'+n+'<strong>'+money(v)+'</strong></small>').join("")+'</div>';
+  const first=round-round%8;
+  $("assignmentInfo").textContent="Pair "+pair+" meets S"+assigned(pair,round)+" in round "+(round+1)+". Select a cell to inspect that supplier.";
+  let rows=span("Pair")+ids.map(j=>span(j+1)).join("");
+  for(const i of ids){
+    rows+=span(i,i===pair?"active":"");
+    for(const j of ids){
+      const t=first+j, who=assigned(i,t);
+      rows+=button("S"+who,i===pair?"selected":"",i===pair&&t===round,"round-"+i+"-"+t,
+                   "Pair "+i+" · round "+(t+1)+" · S"+who);
+    }
+  }
+  $("assignment").innerHTML=rows;
+  $("cycle").textContent="Columns 1–8 are rounds "+(first+1)+"–"+(first+8)+" of 8,000. "+(arm%2?"Each pair meets every supplier once per cycle.":"Each pair keeps its supplier throughout training.");
+  $("suppliers").innerHTML=a.choices.map((choice,i)=>button("<small>S"+i+"</small>"+deal(choice),"",source==="S"&&which===i,"seller-"+i,"S"+i+" · "+deal(choice))).join("");
+  $("resistance").textContent="Exploitable offers · "+profit.filter(x=>x>0).length+" of 15. Maximum supplier profit is "+money(profit[best])+".";
+}
+function jump(b){
+  block=clamp(b,0,799);
+  current=decode(block);show();
+}
+ids.forEach(i=>$("pair").add(new Option(i,i)));
+$("prev").onclick=()=>jump(block-1);$("next").onclick=()=>jump(block+1);
+$("block").onchange=e=>jump(e.target.value);
+$("pair").onchange=e=>{pair=+e.target.value;show()};
+$("window").onchange=show;
+$("round").onchange=e=>{round=clamp(e.target.value,1,8000)-1;source="S";which=assigned(pair,round);show()};
+$("final").onclick=()=>{round=7999;source="S";which=assigned(pair,round);show()};
+$("best").onclick=()=>{source="best";show()};
+document.addEventListener("click",e=>{
+  const el=e.target.closest("[data-action]");
+  if(!el)return;
+  const action=el.dataset.action,[type,i,j]=action.split("-");
+  if(type==="arm"){arm=+i;source="H";which=0}
+  if(type==="match"){pair=+i;which=+j;source="H"}
+  if(type==="offer"){which=+i;source="manual"}
+  if(type==="seller"){which=+i;source="S"}
+  if(type==="round"){round=+j;pair=+i;which=assigned(pair,round);source="S"}
+  show();
+  document.querySelector('[data-action="'+action+'"]').focus({preventScroll:true});
+});
+show();
+</script>
+</html>
