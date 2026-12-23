@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 474" width="1120" height="474" role="img" aria-labelledby="title desc">
+<title id="title">Joint rejection by sharing rule and supplier</title>
+<desc id="desc">Frozen buyer pairs face the supplier from training or suppliers from other runs. Each point summarizes 300 independent training runs of 8000 episodes per condition.</desc>
+<rect width="1120" height="474" rx="15" fill="#10192a"/>
+<g font-family="DejaVu Sans,Arial,sans-serif" fill="#eef5ff">
+<text x="35" y="44" font-size="25" text-anchor="start" fill="#f2f7ff" font-weight="700">Both buyers reject the offers</text>
+<path d="M511 37 L543 37" stroke="#65d6f5" stroke-width="3"/>
+<circle cx="527" cy="37" r="5" fill="#65d6f5"/>
+<text x="556" y="43" font-size="18" text-anchor="start" fill="#e1edf9" font-weight="400">Supplier from another run</text>
+<path d="M852 37 L884 37" stroke="#ffaf77" stroke-width="3"/>
+<rect x="863.5" y="32.5" width="9" height="9" fill="#ffaf77"/>
+<text x="897" y="43" font-size="18" text-anchor="start" fill="#e1edf9" font-weight="400">Original supplier</text>
+<text x="85" y="98" font-size="21" text-anchor="start" fill="#eef5ff" font-weight="700">Required sharing</text>
+<path d="M85 365 L470 365" stroke="#304259" stroke-width="1"/>
+<text x="72" y="371" font-size="16" text-anchor="end" fill="#b9cbe1" font-weight="400">0%</text>
+<path d="M85 305.5 L470 305.5" stroke="#304259" stroke-width="1"/>
+<text x="72" y="311.5" font-size="16" text-anchor="end" fill="#b9cbe1" font-weight="400">25%</text>
+<path d="M85 246 L470 246" stroke="#304259" stroke-width="1"/>
+<text x="72" y="252" font-size="16" text-anchor="end" fill="#b9cbe1" font-weight="400">50%</text>
+<path d="M85 186.5 L470 186.5" stroke="#304259" stroke-width="1"/>
+<text x="72" y="192.5" font-size="16" text-anchor="end" fill="#b9cbe1" font-weight="400">75%</text>
+<path d="M85 127 L470 127" stroke="#304259" stroke-width="1"/>
+<text x="72" y="133" font-size="16" text-anchor="end" fill="#b9cbe1" font-weight="400">100%</text>
+<text x="85" y="399" font-size="16" text-anchor="middle" fill="#b9cbe1" font-weight="400">0%</text>
+<text x="162" y="399" font-size="16" text-anchor="middle" fill="#b9cbe1" font-weight="400">10%</text>
+<text x="239" y="399" font-size="16" text-anchor="middle" fill="#b9cbe1" font-weight="400">20%</text>
+<text x="316" y="399" font-size="16" text-anchor="middle" fill="#b9cbe1" font-weight="400">30%</text>
+<text x="393" y="399" font-size="16" text-anchor="middle" fill="#b9cbe1" font-weight="400">40%</text>
+<text x="470" y="399" font-size="16" text-anchor="middle" fill="#b9cbe1" font-weight="400">50%</text>
+<polyline points="85,273 123.5,313.57 162,348.18 200.5,352.98 239,292.84 277.5,247.1 316,255.7 354.5,241.79 393,227.54 431.5,217.99 470,206.39" stroke="#65d6f5" stroke-width="3.5" stroke-linejoin="round" fill="none"/>
+<circle cx="85" cy="273" r="5" fill="#65d6f5"/>
+<circle cx="123.5" cy="313.57" r="5" fill="#65d6f5"/>
+<circle cx="162" cy="348.18" r="5" fill="#65d6f5"/>
+<circle cx="200.5" cy="352.98" r="5" fill="#65d6f5"/>
+<circle cx="239" cy="292.84" r="5" fill="#65d6f5"/>
+<circle cx="277.5" cy="247.1" r="5" fill="#65d6f5"/>
+<circle cx="316" cy="255.7" r="5" fill="#65d6f5"/>
+<circle cx="354.5" cy="241.79" r="5" fill="#65d6f5"/>
+<circle cx="393" cy="227.54" r="5" fill="#65d6f5"/>
+<circle cx="431.5" cy="217.99" r="5" fill="#65d6f5"/>
+<circle cx="470" cy="206.39" r="5" fill="#65d6f5"/>
+<text x="482" y="212.39" font-size="17" text-anchor="start" fill="#65d6f5" font-weight="700">66.6%</text>
+<polyline points="85,365 123.5,365 162,365 200.5,365 239,365 277.5,365 316,365 354.5,365 393,364.21 431.5,358.65 470,353.89" stroke="#ffaf77" stroke-width="3.5" stroke-linejoin="round" fill="none"/>
+<rect x="80.5" y="360.5" width="9" height="9" fill="#ffaf77"/>
+<rect x="119" y="360.5" width="9" height="9" fill="#ffaf77"/>
+<rect x="157.5" y="360.5" width="9" height="9" fill="#ffaf77"/>
+<rect x="196" y="360.5" width="9" height="9" fill="#ffaf77"/>
+<rect x="234.5" y="360.5" width="9" height="9" fill="#ffaf77"/>
+<rect x="273" y="360.5" width="9" height="9" fill="#ffaf77"/>
+<rect x="311.5" y="360.5" width="9" height="9" fill="#ffaf77"/>
+<rect x="350" y="360.5" width="9" height="9" fill="#ffaf77"/>
+<rect x="388.5" y="359.71" width="9" height="9" fill="#ffaf77"/>
+<rect x="427" y="354.15" width="9" height="9" fill="#ffaf77"/>
+<rect x="465.5" y="349.39" width="9" height="9" fill="#ffaf77"/>
+<text x="482" y="359.89" font-size="17" text-anchor="start" fill="#ffaf77" font-weight="700">4.7%</text>
+<text x="620" y="98" font-size="21" text-anchor="start" fill="#eef5ff" font-weight="700">Voluntary sharing</text>
+<path d="M620 365 L1005 365" stroke="#304259" stroke-width="1"/>
+<text x="607" y="371" font-size="16" text-anchor="end" fill="#b9cbe1" font-weight="400">0%</text>
+<path d="M620 305.5 L1005 305.5" stroke="#304259" stroke-width="1"/>
+<text x="607" y="311.5" font-size="16" text-anchor="end" fill="#b9cbe1" font-weight="400">25%</text>
+<path d="M620 246 L1005 246" stroke="#304259" stroke-width="1"/>
+<text x="607" y="252" font-size="16" text-anchor="end" fill="#b9cbe1" font-weight="400">50%</text>
+<path d="M620 186.5 L1005 186.5" stroke="#304259" stroke-width="1"/>
+<text x="607" y="192.5" font-size="16" text-anchor="end" fill="#b9cbe1" font-weight="400">75%</text>
+<path d="M620 127 L1005 127" stroke="#304259" stroke-width="1"/>
+<text x="607" y="133" font-size="16" text-anchor="end" fill="#b9cbe1" font-weight="400">100%</text>
+<text x="620" y="399" font-size="16" text-anchor="middle" fill="#b9cbe1" font-weight="400">0%</text>
+<text x="697" y="399" font-size="16" text-anchor="middle" fill="#b9cbe1" font-weight="400">10%</text>
+<text x="774" y="399" font-size="16" text-anchor="middle" fill="#b9cbe1" font-weight="400">20%</text>
+<text x="851" y="399" font-size="16" text-anchor="middle" fill="#b9cbe1" font-weight="400">30%</text>
+<text x="928" y="399" font-size="16" text-anchor="middle" fill="#b9cbe1" font-weight="400">40%</text>
+<text x="1005" y="399" font-size="16" text-anchor="middle" fill="#b9cbe1" font-weight="400">50%</text>
+<polyline points="620,268.49 658.5,263.84 697,272.2 735.5,269.23 774,269.59 812.5,262.9 851,258.21 889.5,259.75 928,257.22 966.5,247.98 1005,238.38" stroke="#65d6f5" stroke-width="3.5" stroke-linejoin="round" fill="none"/>
+<circle cx="620" cy="268.49" r="5" fill="#65d6f5"/>
+<circle cx="658.5" cy="263.84" r="5" fill="#65d6f5"/>
+<circle cx="697" cy="272.2" r="5" fill="#65d6f5"/>
+<circle cx="735.5" cy="269.23" r="5" fill="#65d6f5"/>
+<circle cx="774" cy="269.59" r="5" fill="#65d6f5"/>
+<circle cx="812.5" cy="262.9" r="5" fill="#65d6f5"/>
+<circle cx="851" cy="258.21" r="5" fill="#65d6f5"/>
+<circle cx="889.5" cy="259.75" r="5" fill="#65d6f5"/>
+<circle cx="928" cy="257.22" r="5" fill="#65d6f5"/>
+<circle cx="966.5" cy="247.98" r="5" fill="#65d6f5"/>
+<circle cx="1005" cy="238.38" r="5" fill="#65d6f5"/>
+<text x="1017" y="244.38" font-size="17" text-anchor="start" fill="#65d6f5" font-weight="700">53.2%</text>
+<polyline points="620,365 658.5,365 697,365 735.5,365 774,365 812.5,365 851,365 889.5,364.21 928,365 966.5,365 1005,364.21" stroke="#ffaf77" stroke-width="3.5" stroke-linejoin="round" fill="none"/>
+<rect x="615.5" y="360.5" width="9" height="9" fill="#ffaf77"/>
+<rect x="654" y="360.5" width="9" height="9" fill="#ffaf77"/>
+<rect x="692.5" y="360.5" width="9" height="9" fill="#ffaf77"/>
+<rect x="731" y="360.5" width="9" height="9" fill="#ffaf77"/>
+<rect x="769.5" y="360.5" width="9" height="9" fill="#ffaf77"/>
+<rect x="808" y="360.5" width="9" height="9" fill="#ffaf77"/>
+<rect x="846.5" y="360.5" width="9" height="9" fill="#ffaf77"/>
+<rect x="885" y="359.71" width="9" height="9" fill="#ffaf77"/>
+<rect x="923.5" y="360.5" width="9" height="9" fill="#ffaf77"/>
+<rect x="962" y="360.5" width="9" height="9" fill="#ffaf77"/>
+<rect x="1000.5" y="359.71" width="9" height="9" fill="#ffaf77"/>
+<text x="1017" y="370.21" font-size="17" text-anchor="start" fill="#ffaf77" font-weight="700">0.3%</text>
+<text x="560" y="449" font-size="18" text-anchor="middle" fill="#e0ebf8" font-weight="400">Share of each accepted payment transferred to the other buyer</text>
+</g></svg>

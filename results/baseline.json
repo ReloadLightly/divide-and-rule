@@ -1,0 +1,2317 @@
+{
+  "seeds": 300,
+  "rounds": 8000,
+  "gain": 0.08,
+  "results": [
+    {
+      "pact": "required",
+      "sharePercent": 50,
+      "pactActive": 300,
+      "pairsRejectingOwn": 14,
+      "pairsRejectingAll": 14,
+      "rejectionPercent": {
+        "targeted": 100,
+        "uniform": 83.93333333333334,
+        "swapped": 66.64102564102564,
+        "own": 4.666666666666667
+      },
+      "byOffer": [
+        {
+          "a": 100,
+          "b": 100,
+          "pairsRejecting": 300,
+          "suppliersChoosing": 4
+        },
+        {
+          "a": 100,
+          "b": 650,
+          "pairsRejecting": 300,
+          "suppliersChoosing": 2
+        },
+        {
+          "a": 100,
+          "b": 800,
+          "pairsRejecting": 300,
+          "suppliersChoosing": 1
+        },
+        {
+          "a": 100,
+          "b": 1100,
+          "pairsRejecting": 300,
+          "suppliersChoosing": 2
+        },
+        {
+          "a": 650,
+          "b": 100,
+          "pairsRejecting": 300,
+          "suppliersChoosing": 1
+        },
+        {
+          "a": 650,
+          "b": 650,
+          "pairsRejecting": 298,
+          "suppliersChoosing": 3
+        },
+        {
+          "a": 650,
+          "b": 800,
+          "pairsRejecting": 262,
+          "suppliersChoosing": 34
+        },
+        {
+          "a": 650,
+          "b": 1100,
+          "pairsRejecting": 181,
+          "suppliersChoosing": 51
+        },
+        {
+          "a": 800,
+          "b": 100,
+          "pairsRejecting": 300,
+          "suppliersChoosing": 0
+        },
+        {
+          "a": 800,
+          "b": 650,
+          "pairsRejecting": 260,
+          "suppliersChoosing": 35
+        },
+        {
+          "a": 800,
+          "b": 800,
+          "pairsRejecting": 172,
+          "suppliersChoosing": 95
+        },
+        {
+          "a": 800,
+          "b": 1100,
+          "pairsRejecting": 159,
+          "suppliersChoosing": 17
+        },
+        {
+          "a": 1100,
+          "b": 100,
+          "pairsRejecting": 300,
+          "suppliersChoosing": 0
+        },
+        {
+          "a": 1100,
+          "b": 650,
+          "pairsRejecting": 181,
+          "suppliersChoosing": 35
+        },
+        {
+          "a": 1100,
+          "b": 800,
+          "pairsRejecting": 164,
+          "suppliersChoosing": 20
+        }
+      ]
+    },
+    {
+      "pact": "required",
+      "sharePercent": 45,
+      "pactActive": 300,
+      "pairsRejectingOwn": 8,
+      "pairsRejectingAll": 8,
+      "rejectionPercent": {
+        "targeted": 100,
+        "uniform": 78.71111111111111,
+        "swapped": 61.7670011148272,
+        "own": 2.6666666666666665
+      },
+      "byOffer": [
+        {
+          "a": 100,
+          "b": 100,
+          "pairsRejecting": 300,
+          "suppliersChoosing": 0
+        },
+        {
+          "a": 100,
+          "b": 650,
+          "pairsRejecting": 300,
+          "suppliersChoosing": 2
+        },
+        {
+          "a": 100,
+          "b": 800,
+          "pairsRejecting": 300,
+          "suppliersChoosing": 1
+        },
+        {
+          "a": 100,
+          "b": 1100,
+          "pairsRejecting": 300,
+          "suppliersChoosing": 0
+        },
+        {
+          "a": 650,
+          "b": 100,
+          "pairsRejecting": 300,
+          "suppliersChoosing": 0
+        },
+        {
+          "a": 650,
+          "b": 650,
+          "pairsRejecting": 284,
+          "suppliersChoosing": 16
+        },
+        {
+          "a": 650,
+          "b": 800,
+          "pairsRejecting": 209,
+          "suppliersChoosing": 65
+        },
+        {
+          "a": 650,
+          "b": 1100,
+          "pairsRejecting": 160,
+          "suppliersChoosing": 30
+        },
+        {
+          "a": 800,
+          "b": 100,
+          "pairsRejecting": 300,
+          "suppliersChoosing": 0
+        },
+        {
+          "a": 800,
+          "b": 650,
+          "pairsRejecting": 183,
+          "suppliersChoosing": 89
+        },
+        {
+          "a": 800,
+          "b": 800,
+          "pairsRejecting": 162,
+          "suppliersChoosing": 57
+        },
+        {
+          "a": 800,
+          "b": 1100,
+          "pairsRejecting": 141,
+          "suppliersChoosing": 4
+        },
+        {
+          "a": 1100,
+          "b": 100,
+          "pairsRejecting": 300,
+          "suppliersChoosing": 0
+        },
+        {
+          "a": 1100,
+          "b": 650,
+          "pairsRejecting": 154,
+          "suppliersChoosing": 27
+        },
+        {
+          "a": 1100,
+          "b": 800,
+          "pairsRejecting": 149,
+          "suppliersChoosing": 9
+        }
+      ]
+    },
+    {
+      "pact": "required",
+      "sharePercent": 40,
+      "pactActive": 300,
+      "pairsRejectingOwn": 1,
+      "pairsRejectingAll": 1,
+      "rejectionPercent": {
+        "targeted": 100,
+        "uniform": 73.66666666666667,
+        "swapped": 57.75585284280937,
+        "own": 0.3333333333333333
+      },
+      "byOffer": [
+        {
+          "a": 100,
+          "b": 100,
+          "pairsRejecting": 300,
+          "suppliersChoosing": 0
+        },
+        {
+          "a": 100,
+          "b": 650,
+          "pairsRejecting": 300,
+          "suppliersChoosing": 0
+        },
+        {
+          "a": 100,
+          "b": 800,
+          "pairsRejecting": 300,
+          "suppliersChoosing": 1
+        },
+        {
+          "a": 100,
+          "b": 1100,
+          "pairsRejecting": 300,
+          "suppliersChoosing": 0
+        },
+        {
+          "a": 650,
+          "b": 100,
+          "pairsRejecting": 300,
+          "suppliersChoosing": 0
+        },
+        {
+          "a": 650,
+          "b": 650,
+          "pairsRejecting": 237,
+          "suppliersChoosing": 63
+        },
+        {
+          "a": 650,
+          "b": 800,
+          "pairsRejecting": 177,
+          "suppliersChoosing": 71
+        },
+        {
+          "a": 650,
+          "b": 1100,
+          "pairsRejecting": 138,
+          "suppliersChoosing": 19
+        },
+        {
+          "a": 800,
+          "b": 100,
+          "pairsRejecting": 300,
+          "suppliersChoosing": 0
+        },
+        {
+          "a": 800,
+          "b": 650,
+          "pairsRejecting": 153,
+          "suppliersChoosing": 89
+        },
+        {
+          "a": 800,
+          "b": 800,
+          "pairsRejecting": 145,
+          "suppliersChoosing": 35
+        },
+        {
+          "a": 800,
+          "b": 1100,
+          "pairsRejecting": 117,
+          "suppliersChoosing": 3
+        },
+        {
+          "a": 1100,
+          "b": 100,
+          "pairsRejecting": 300,
+          "suppliersChoosing": 0
+        },
+        {
+          "a": 1100,
+          "b": 650,
+          "pairsRejecting": 123,
+          "suppliersChoosing": 15
+        },
+        {
+          "a": 1100,
+          "b": 800,
+          "pairsRejecting": 125,
+          "suppliersChoosing": 4
+        }
+      ]
+    },
+    {
+      "pact": "required",
+      "sharePercent": 35,
+      "pactActive": 300,
+      "pairsRejectingOwn": 0,
+      "pairsRejectingAll": 0,
+      "rejectionPercent": {
+        "targeted": 100,
+        "uniform": 68.82222222222222,
+        "swapped": 51.768115942028984,
+        "own": 0
+      },
+      "byOffer": [
+        {
+          "a": 100,
+          "b": 100,
+          "pairsRejecting": 300,
+          "suppliersChoosing": 0
+        },
+        {
+          "a": 100,
+          "b": 650,
+          "pairsRejecting": 300,
+          "suppliersChoosing": 0
+        },
+        {
+          "a": 100,
+          "b": 800,
+          "pairsRejecting": 300,
+          "suppliersChoosing": 0
+        },
+        {
+          "a": 100,
+          "b": 1100,
+          "pairsRejecting": 300,
+          "suppliersChoosing": 0
+        },
+        {
+          "a": 650,
+          "b": 100,
+          "pairsRejecting": 300,
+          "suppliersChoosing": 0
+        },
+        {
+          "a": 650,
+          "b": 650,
+          "pairsRejecting": 189,
+          "suppliersChoosing": 111
+        },
+        {
+          "a": 650,
+          "b": 800,
+          "pairsRejecting": 158,
+          "suppliersChoosing": 55
+        },
+        {
+          "a": 650,
+          "b": 1100,
+          "pairsRejecting": 103,
+          "suppliersChoosing": 9
+        },
+        {
+          "a": 800,
+          "b": 100,
+          "pairsRejecting": 300,
+          "suppliersChoosing": 0
+        },
+        {
+          "a": 800,
+          "b": 650,
+          "pairsRejecting": 131,
+          "suppliersChoosing": 89
+        },
+        {
+          "a": 800,
+          "b": 800,
+          "pairsRejecting": 127,
+          "suppliersChoosing": 22
+        },
+        {
+          "a": 800,
+          "b": 1100,
+          "pairsRejecting": 91,
+          "suppliersChoosing": 1
+        },
+        {
+          "a": 1100,
+          "b": 100,
+          "pairsRejecting": 300,
+          "suppliersChoosing": 0
+        },
+        {
+          "a": 1100,
+          "b": 650,
+          "pairsRejecting": 100,
+          "suppliersChoosing": 11
+        },
+        {
+          "a": 1100,
+          "b": 800,
+          "pairsRejecting": 98,
+          "suppliersChoosing": 2
+        }
+      ]
+    },
+    {
+      "pact": "required",
+      "sharePercent": 30,
+      "pactActive": 300,
+      "pairsRejectingOwn": 0,
+      "pairsRejectingAll": 0,
+      "rejectionPercent": {
+        "targeted": 99.83333333333333,
+        "uniform": 63.82222222222222,
+        "swapped": 45.92307692307692,
+        "own": 0
+      },
+      "byOffer": [
+        {
+          "a": 100,
+          "b": 100,
+          "pairsRejecting": 300,
+          "suppliersChoosing": 0
+        },
+        {
+          "a": 100,
+          "b": 650,
+          "pairsRejecting": 300,
+          "suppliersChoosing": 0
+        },
+        {
+          "a": 100,
+          "b": 800,
+          "pairsRejecting": 300,
+          "suppliersChoosing": 0
+        },
+        {
+          "a": 100,
+          "b": 1100,
+          "pairsRejecting": 300,
+          "suppliersChoosing": 0
+        },
+        {
+          "a": 650,
+          "b": 100,
+          "pairsRejecting": 300,
+          "suppliersChoosing": 0
+        },
+        {
+          "a": 650,
+          "b": 650,
+          "pairsRejecting": 160,
+          "suppliersChoosing": 140
+        },
+        {
+          "a": 650,
+          "b": 800,
+          "pairsRejecting": 139,
+          "suppliersChoosing": 54
+        },
+        {
+          "a": 650,
+          "b": 1100,
+          "pairsRejecting": 65,
+          "suppliersChoosing": 13
+        },
+        {
+          "a": 800,
+          "b": 100,
+          "pairsRejecting": 300,
+          "suppliersChoosing": 0
+        },
+        {
+          "a": 800,
+          "b": 650,
+          "pairsRejecting": 115,
+          "suppliersChoosing": 78
+        },
+        {
+          "a": 800,
+          "b": 800,
+          "pairsRejecting": 112,
+          "suppliersChoosing": 11
+        },
+        {
+          "a": 800,
+          "b": 1100,
+          "pairsRejecting": 62,
+          "suppliersChoosing": 0
+        },
+        {
+          "a": 1100,
+          "b": 100,
+          "pairsRejecting": 299,
+          "suppliersChoosing": 0
+        },
+        {
+          "a": 1100,
+          "b": 650,
+          "pairsRejecting": 60,
+          "suppliersChoosing": 4
+        },
+        {
+          "a": 1100,
+          "b": 800,
+          "pairsRejecting": 60,
+          "suppliersChoosing": 0
+        }
+      ]
+    },
+    {
+      "pact": "required",
+      "sharePercent": 25,
+      "pactActive": 300,
+      "pairsRejectingOwn": 0,
+      "pairsRejectingAll": 0,
+      "rejectionPercent": {
+        "targeted": 88.5,
+        "uniform": 58.22222222222222,
+        "swapped": 49.53734671125976,
+        "own": 0
+      },
+      "byOffer": [
+        {
+          "a": 100,
+          "b": 100,
+          "pairsRejecting": 300,
+          "suppliersChoosing": 0
+        },
+        {
+          "a": 100,
+          "b": 650,
+          "pairsRejecting": 300,
+          "suppliersChoosing": 0
+        },
+        {
+          "a": 100,
+          "b": 800,
+          "pairsRejecting": 300,
+          "suppliersChoosing": 0
+        },
+        {
+          "a": 100,
+          "b": 1100,
+          "pairsRejecting": 265,
+          "suppliersChoosing": 27
+        },
+        {
+          "a": 650,
+          "b": 100,
+          "pairsRejecting": 300,
+          "suppliersChoosing": 0
+        },
+        {
+          "a": 650,
+          "b": 650,
+          "pairsRejecting": 143,
+          "suppliersChoosing": 125
+        },
+        {
+          "a": 650,
+          "b": 800,
+          "pairsRejecting": 130,
+          "suppliersChoosing": 42
+        },
+        {
+          "a": 650,
+          "b": 1100,
+          "pairsRejecting": 29,
+          "suppliersChoosing": 5
+        },
+        {
+          "a": 800,
+          "b": 100,
+          "pairsRejecting": 300,
+          "suppliersChoosing": 0
+        },
+        {
+          "a": 800,
+          "b": 650,
+          "pairsRejecting": 106,
+          "suppliersChoosing": 61
+        },
+        {
+          "a": 800,
+          "b": 800,
+          "pairsRejecting": 104,
+          "suppliersChoosing": 13
+        },
+        {
+          "a": 800,
+          "b": 1100,
+          "pairsRejecting": 22,
+          "suppliersChoosing": 0
+        },
+        {
+          "a": 1100,
+          "b": 100,
+          "pairsRejecting": 266,
+          "suppliersChoosing": 22
+        },
+        {
+          "a": 1100,
+          "b": 650,
+          "pairsRejecting": 26,
+          "suppliersChoosing": 5
+        },
+        {
+          "a": 1100,
+          "b": 800,
+          "pairsRejecting": 29,
+          "suppliersChoosing": 0
+        }
+      ]
+    },
+    {
+      "pact": "required",
+      "sharePercent": 20,
+      "pactActive": 300,
+      "pairsRejectingOwn": 0,
+      "pairsRejectingAll": 0,
+      "rejectionPercent": {
+        "targeted": 29.333333333333332,
+        "uniform": 47.355555555555554,
+        "swapped": 30.317725752508363,
+        "own": 0
+      },
+      "byOffer": [
+        {
+          "a": 100,
+          "b": 100,
+          "pairsRejecting": 300,
+          "suppliersChoosing": 0
+        },
+        {
+          "a": 100,
+          "b": 650,
+          "pairsRejecting": 300,
+          "suppliersChoosing": 0
+        },
+        {
+          "a": 100,
+          "b": 800,
+          "pairsRejecting": 300,
+          "suppliersChoosing": 0
+        },
+        {
+          "a": 100,
+          "b": 1100,
+          "pairsRejecting": 83,
+          "suppliersChoosing": 138
+        },
+        {
+          "a": 650,
+          "b": 100,
+          "pairsRejecting": 300,
+          "suppliersChoosing": 0
+        },
+        {
+          "a": 650,
+          "b": 650,
+          "pairsRejecting": 127,
+          "suppliersChoosing": 16
+        },
+        {
+          "a": 650,
+          "b": 800,
+          "pairsRejecting": 109,
+          "suppliersChoosing": 12
+        },
+        {
+          "a": 650,
+          "b": 1100,
+          "pairsRejecting": 11,
+          "suppliersChoosing": 1
+        },
+        {
+          "a": 800,
+          "b": 100,
+          "pairsRejecting": 300,
+          "suppliersChoosing": 0
+        },
+        {
+          "a": 800,
+          "b": 650,
+          "pairsRejecting": 100,
+          "suppliersChoosing": 7
+        },
+        {
+          "a": 800,
+          "b": 800,
+          "pairsRejecting": 79,
+          "suppliersChoosing": 2
+        },
+        {
+          "a": 800,
+          "b": 1100,
+          "pairsRejecting": 7,
+          "suppliersChoosing": 0
+        },
+        {
+          "a": 1100,
+          "b": 100,
+          "pairsRejecting": 93,
+          "suppliersChoosing": 124
+        },
+        {
+          "a": 1100,
+          "b": 650,
+          "pairsRejecting": 8,
+          "suppliersChoosing": 0
+        },
+        {
+          "a": 1100,
+          "b": 800,
+          "pairsRejecting": 14,
+          "suppliersChoosing": 0
+        }
+      ]
+    },
+    {
+      "pact": "required",
+      "sharePercent": 15,
+      "pactActive": 300,
+      "pairsRejectingOwn": 0,
+      "pairsRejectingAll": 0,
+      "rejectionPercent": {
+        "targeted": 3.3333333333333335,
+        "uniform": 41.6,
+        "swapped": 5.052396878483835,
+        "own": 0
+      },
+      "byOffer": [
+        {
+          "a": 100,
+          "b": 100,
+          "pairsRejecting": 300,
+          "suppliersChoosing": 0
+        },
+        {
+          "a": 100,
+          "b": 650,
+          "pairsRejecting": 300,
+          "suppliersChoosing": 0
+        },
+        {
+          "a": 100,
+          "b": 800,
+          "pairsRejecting": 298,
+          "suppliersChoosing": 1
+        },
+        {
+          "a": 100,
+          "b": 1100,
+          "pairsRejecting": 10,
+          "suppliersChoosing": 162
+        },
+        {
+          "a": 650,
+          "b": 100,
+          "pairsRejecting": 300,
+          "suppliersChoosing": 0
+        },
+        {
+          "a": 650,
+          "b": 650,
+          "pairsRejecting": 110,
+          "suppliersChoosing": 1
+        },
+        {
+          "a": 650,
+          "b": 800,
+          "pairsRejecting": 97,
+          "suppliersChoosing": 0
+        },
+        {
+          "a": 650,
+          "b": 1100,
+          "pairsRejecting": 3,
+          "suppliersChoosing": 0
+        },
+        {
+          "a": 800,
+          "b": 100,
+          "pairsRejecting": 296,
+          "suppliersChoosing": 4
+        },
+        {
+          "a": 800,
+          "b": 650,
+          "pairsRejecting": 80,
+          "suppliersChoosing": 0
+        },
+        {
+          "a": 800,
+          "b": 800,
+          "pairsRejecting": 60,
+          "suppliersChoosing": 0
+        },
+        {
+          "a": 800,
+          "b": 1100,
+          "pairsRejecting": 1,
+          "suppliersChoosing": 0
+        },
+        {
+          "a": 1100,
+          "b": 100,
+          "pairsRejecting": 10,
+          "suppliersChoosing": 132
+        },
+        {
+          "a": 1100,
+          "b": 650,
+          "pairsRejecting": 2,
+          "suppliersChoosing": 0
+        },
+        {
+          "a": 1100,
+          "b": 800,
+          "pairsRejecting": 5,
+          "suppliersChoosing": 0
+        }
+      ]
+    },
+    {
+      "pact": "required",
+      "sharePercent": 10,
+      "pactActive": 300,
+      "pairsRejectingOwn": 0,
+      "pairsRejectingAll": 0,
+      "rejectionPercent": {
+        "targeted": 0.3333333333333333,
+        "uniform": 39.2,
+        "swapped": 7.06577480490524,
+        "own": 0
+      },
+      "byOffer": [
+        {
+          "a": 100,
+          "b": 100,
+          "pairsRejecting": 300,
+          "suppliersChoosing": 0
+        },
+        {
+          "a": 100,
+          "b": 650,
+          "pairsRejecting": 300,
+          "suppliersChoosing": 0
+        },
+        {
+          "a": 100,
+          "b": 800,
+          "pairsRejecting": 291,
+          "suppliersChoosing": 8
+        },
+        {
+          "a": 100,
+          "b": 1100,
+          "pairsRejecting": 1,
+          "suppliersChoosing": 149
+        },
+        {
+          "a": 650,
+          "b": 100,
+          "pairsRejecting": 300,
+          "suppliersChoosing": 0
+        },
+        {
+          "a": 650,
+          "b": 650,
+          "pairsRejecting": 101,
+          "suppliersChoosing": 0
+        },
+        {
+          "a": 650,
+          "b": 800,
+          "pairsRejecting": 73,
+          "suppliersChoosing": 0
+        },
+        {
+          "a": 650,
+          "b": 1100,
+          "pairsRejecting": 1,
+          "suppliersChoosing": 0
+        },
+        {
+          "a": 800,
+          "b": 100,
+          "pairsRejecting": 287,
+          "suppliersChoosing": 13
+        },
+        {
+          "a": 800,
+          "b": 650,
+          "pairsRejecting": 69,
+          "suppliersChoosing": 0
+        },
+        {
+          "a": 800,
+          "b": 800,
+          "pairsRejecting": 40,
+          "suppliersChoosing": 0
+        },
+        {
+          "a": 800,
+          "b": 1100,
+          "pairsRejecting": 0,
+          "suppliersChoosing": 0
+        },
+        {
+          "a": 1100,
+          "b": 100,
+          "pairsRejecting": 1,
+          "suppliersChoosing": 130
+        },
+        {
+          "a": 1100,
+          "b": 650,
+          "pairsRejecting": 0,
+          "suppliersChoosing": 0
+        },
+        {
+          "a": 1100,
+          "b": 800,
+          "pairsRejecting": 0,
+          "suppliersChoosing": 0
+        }
+      ]
+    },
+    {
+      "pact": "required",
+      "sharePercent": 5,
+      "pactActive": 300,
+      "pairsRejectingOwn": 0,
+      "pairsRejectingAll": 0,
+      "rejectionPercent": {
+        "targeted": 0.16666666666666666,
+        "uniform": 36.022222222222226,
+        "swapped": 21.60758082497213,
+        "own": 0
+      },
+      "byOffer": [
+        {
+          "a": 100,
+          "b": 100,
+          "pairsRejecting": 300,
+          "suppliersChoosing": 0
+        },
+        {
+          "a": 100,
+          "b": 650,
+          "pairsRejecting": 300,
+          "suppliersChoosing": 0
+        },
+        {
+          "a": 100,
+          "b": 800,
+          "pairsRejecting": 252,
+          "suppliersChoosing": 43
+        },
+        {
+          "a": 100,
+          "b": 1100,
+          "pairsRejecting": 0,
+          "suppliersChoosing": 126
+        },
+        {
+          "a": 650,
+          "b": 100,
+          "pairsRejecting": 300,
+          "suppliersChoosing": 0
+        },
+        {
+          "a": 650,
+          "b": 650,
+          "pairsRejecting": 89,
+          "suppliersChoosing": 0
+        },
+        {
+          "a": 650,
+          "b": 800,
+          "pairsRejecting": 51,
+          "suppliersChoosing": 0
+        },
+        {
+          "a": 650,
+          "b": 1100,
+          "pairsRejecting": 0,
+          "suppliersChoosing": 0
+        },
+        {
+          "a": 800,
+          "b": 100,
+          "pairsRejecting": 256,
+          "suppliersChoosing": 33
+        },
+        {
+          "a": 800,
+          "b": 650,
+          "pairsRejecting": 46,
+          "suppliersChoosing": 0
+        },
+        {
+          "a": 800,
+          "b": 800,
+          "pairsRejecting": 26,
+          "suppliersChoosing": 0
+        },
+        {
+          "a": 800,
+          "b": 1100,
+          "pairsRejecting": 0,
+          "suppliersChoosing": 0
+        },
+        {
+          "a": 1100,
+          "b": 100,
+          "pairsRejecting": 1,
+          "suppliersChoosing": 98
+        },
+        {
+          "a": 1100,
+          "b": 650,
+          "pairsRejecting": 0,
+          "suppliersChoosing": 0
+        },
+        {
+          "a": 1100,
+          "b": 800,
+          "pairsRejecting": 0,
+          "suppliersChoosing": 0
+        }
+      ]
+    },
+    {
+      "pact": "required",
+      "sharePercent": 0,
+      "pactActive": 300,
+      "pairsRejectingOwn": 0,
+      "pairsRejectingAll": 0,
+      "rejectionPercent": {
+        "targeted": 0,
+        "uniform": 29.822222222222223,
+        "swapped": 38.65663322185061,
+        "own": 0
+      },
+      "byOffer": [
+        {
+          "a": 100,
+          "b": 100,
+          "pairsRejecting": 300,
+          "suppliersChoosing": 0
+        },
+        {
+          "a": 100,
+          "b": 650,
+          "pairsRejecting": 295,
+          "suppliersChoosing": 4
+        },
+        {
+          "a": 100,
+          "b": 800,
+          "pairsRejecting": 158,
+          "suppliersChoosing": 116
+        },
+        {
+          "a": 100,
+          "b": 1100,
+          "pairsRejecting": 0,
+          "suppliersChoosing": 51
+        },
+        {
+          "a": 650,
+          "b": 100,
+          "pairsRejecting": 297,
+          "suppliersChoosing": 3
+        },
+        {
+          "a": 650,
+          "b": 650,
+          "pairsRejecting": 73,
+          "suppliersChoosing": 0
+        },
+        {
+          "a": 650,
+          "b": 800,
+          "pairsRejecting": 27,
+          "suppliersChoosing": 0
+        },
+        {
+          "a": 650,
+          "b": 1100,
+          "pairsRejecting": 0,
+          "suppliersChoosing": 0
+        },
+        {
+          "a": 800,
+          "b": 100,
+          "pairsRejecting": 166,
+          "suppliersChoosing": 86
+        },
+        {
+          "a": 800,
+          "b": 650,
+          "pairsRejecting": 19,
+          "suppliersChoosing": 0
+        },
+        {
+          "a": 800,
+          "b": 800,
+          "pairsRejecting": 7,
+          "suppliersChoosing": 0
+        },
+        {
+          "a": 800,
+          "b": 1100,
+          "pairsRejecting": 0,
+          "suppliersChoosing": 0
+        },
+        {
+          "a": 1100,
+          "b": 100,
+          "pairsRejecting": 0,
+          "suppliersChoosing": 40
+        },
+        {
+          "a": 1100,
+          "b": 650,
+          "pairsRejecting": 0,
+          "suppliersChoosing": 0
+        },
+        {
+          "a": 1100,
+          "b": 800,
+          "pairsRejecting": 0,
+          "suppliersChoosing": 0
+        }
+      ]
+    },
+    {
+      "pact": "optional",
+      "sharePercent": 50,
+      "pactActive": 116,
+      "pairsRejectingOwn": 1,
+      "pairsRejectingAll": 1,
+      "rejectionPercent": {
+        "targeted": 38.666666666666664,
+        "uniform": 51.733333333333334,
+        "swapped": 53.20066889632107,
+        "own": 0.3333333333333333
+      },
+      "byOffer": [
+        {
+          "a": 100,
+          "b": 100,
+          "pairsRejecting": 300,
+          "suppliersChoosing": 0
+        },
+        {
+          "a": 100,
+          "b": 650,
+          "pairsRejecting": 298,
+          "suppliersChoosing": 0
+        },
+        {
+          "a": 100,
+          "b": 800,
+          "pairsRejecting": 222,
+          "suppliersChoosing": 64
+        },
+        {
+          "a": 100,
+          "b": 1100,
+          "pairsRejecting": 115,
+          "suppliersChoosing": 38
+        },
+        {
+          "a": 650,
+          "b": 100,
+          "pairsRejecting": 299,
+          "suppliersChoosing": 1
+        },
+        {
+          "a": 650,
+          "b": 650,
+          "pairsRejecting": 151,
+          "suppliersChoosing": 11
+        },
+        {
+          "a": 650,
+          "b": 800,
+          "pairsRejecting": 128,
+          "suppliersChoosing": 18
+        },
+        {
+          "a": 650,
+          "b": 1100,
+          "pairsRejecting": 73,
+          "suppliersChoosing": 17
+        },
+        {
+          "a": 800,
+          "b": 100,
+          "pairsRejecting": 229,
+          "suppliersChoosing": 46
+        },
+        {
+          "a": 800,
+          "b": 650,
+          "pairsRejecting": 107,
+          "suppliersChoosing": 18
+        },
+        {
+          "a": 800,
+          "b": 800,
+          "pairsRejecting": 93,
+          "suppliersChoosing": 24
+        },
+        {
+          "a": 800,
+          "b": 1100,
+          "pairsRejecting": 63,
+          "suppliersChoosing": 5
+        },
+        {
+          "a": 1100,
+          "b": 100,
+          "pairsRejecting": 117,
+          "suppliersChoosing": 36
+        },
+        {
+          "a": 1100,
+          "b": 650,
+          "pairsRejecting": 69,
+          "suppliersChoosing": 13
+        },
+        {
+          "a": 1100,
+          "b": 800,
+          "pairsRejecting": 64,
+          "suppliersChoosing": 9
+        }
+      ]
+    },
+    {
+      "pact": "optional",
+      "sharePercent": 45,
+      "pactActive": 81,
+      "pairsRejectingOwn": 0,
+      "pairsRejectingAll": 0,
+      "rejectionPercent": {
+        "targeted": 27.166666666666668,
+        "uniform": 45.62222222222222,
+        "swapped": 49.16945373467112,
+        "own": 0
+      },
+      "byOffer": [
+        {
+          "a": 100,
+          "b": 100,
+          "pairsRejecting": 300,
+          "suppliersChoosing": 0
+        },
+        {
+          "a": 100,
+          "b": 650,
+          "pairsRejecting": 299,
+          "suppliersChoosing": 1
+        },
+        {
+          "a": 100,
+          "b": 800,
+          "pairsRejecting": 219,
+          "suppliersChoosing": 64
+        },
+        {
+          "a": 100,
+          "b": 1100,
+          "pairsRejecting": 81,
+          "suppliersChoosing": 55
+        },
+        {
+          "a": 650,
+          "b": 100,
+          "pairsRejecting": 299,
+          "suppliersChoosing": 1
+        },
+        {
+          "a": 650,
+          "b": 650,
+          "pairsRejecting": 122,
+          "suppliersChoosing": 11
+        },
+        {
+          "a": 650,
+          "b": 800,
+          "pairsRejecting": 95,
+          "suppliersChoosing": 13
+        },
+        {
+          "a": 650,
+          "b": 1100,
+          "pairsRejecting": 43,
+          "suppliersChoosing": 11
+        },
+        {
+          "a": 800,
+          "b": 100,
+          "pairsRejecting": 226,
+          "suppliersChoosing": 54
+        },
+        {
+          "a": 800,
+          "b": 650,
+          "pairsRejecting": 97,
+          "suppliersChoosing": 14
+        },
+        {
+          "a": 800,
+          "b": 800,
+          "pairsRejecting": 62,
+          "suppliersChoosing": 14
+        },
+        {
+          "a": 800,
+          "b": 1100,
+          "pairsRejecting": 40,
+          "suppliersChoosing": 3
+        },
+        {
+          "a": 1100,
+          "b": 100,
+          "pairsRejecting": 82,
+          "suppliersChoosing": 45
+        },
+        {
+          "a": 1100,
+          "b": 650,
+          "pairsRejecting": 48,
+          "suppliersChoosing": 9
+        },
+        {
+          "a": 1100,
+          "b": 800,
+          "pairsRejecting": 40,
+          "suppliersChoosing": 5
+        }
+      ]
+    },
+    {
+      "pact": "optional",
+      "sharePercent": 40,
+      "pactActive": 66,
+      "pairsRejectingOwn": 0,
+      "pairsRejectingAll": 0,
+      "rejectionPercent": {
+        "targeted": 22.166666666666668,
+        "uniform": 41.4,
+        "swapped": 45.28651059085842,
+        "own": 0
+      },
+      "byOffer": [
+        {
+          "a": 100,
+          "b": 100,
+          "pairsRejecting": 300,
+          "suppliersChoosing": 0
+        },
+        {
+          "a": 100,
+          "b": 650,
+          "pairsRejecting": 299,
+          "suppliersChoosing": 1
+        },
+        {
+          "a": 100,
+          "b": 800,
+          "pairsRejecting": 210,
+          "suppliersChoosing": 73
+        },
+        {
+          "a": 100,
+          "b": 1100,
+          "pairsRejecting": 66,
+          "suppliersChoosing": 52
+        },
+        {
+          "a": 650,
+          "b": 100,
+          "pairsRejecting": 298,
+          "suppliersChoosing": 1
+        },
+        {
+          "a": 650,
+          "b": 650,
+          "pairsRejecting": 113,
+          "suppliersChoosing": 11
+        },
+        {
+          "a": 650,
+          "b": 800,
+          "pairsRejecting": 83,
+          "suppliersChoosing": 11
+        },
+        {
+          "a": 650,
+          "b": 1100,
+          "pairsRejecting": 29,
+          "suppliersChoosing": 4
+        },
+        {
+          "a": 800,
+          "b": 100,
+          "pairsRejecting": 208,
+          "suppliersChoosing": 66
+        },
+        {
+          "a": 800,
+          "b": 650,
+          "pairsRejecting": 63,
+          "suppliersChoosing": 20
+        },
+        {
+          "a": 800,
+          "b": 800,
+          "pairsRejecting": 48,
+          "suppliersChoosing": 14
+        },
+        {
+          "a": 800,
+          "b": 1100,
+          "pairsRejecting": 24,
+          "suppliersChoosing": 2
+        },
+        {
+          "a": 1100,
+          "b": 100,
+          "pairsRejecting": 67,
+          "suppliersChoosing": 41
+        },
+        {
+          "a": 1100,
+          "b": 650,
+          "pairsRejecting": 33,
+          "suppliersChoosing": 2
+        },
+        {
+          "a": 1100,
+          "b": 800,
+          "pairsRejecting": 22,
+          "suppliersChoosing": 2
+        }
+      ]
+    },
+    {
+      "pact": "optional",
+      "sharePercent": 35,
+      "pactActive": 67,
+      "pairsRejectingOwn": 1,
+      "pairsRejectingAll": 1,
+      "rejectionPercent": {
+        "targeted": 21.833333333333332,
+        "uniform": 42.13333333333333,
+        "swapped": 44.22408026755853,
+        "own": 0.3333333333333333
+      },
+      "byOffer": [
+        {
+          "a": 100,
+          "b": 100,
+          "pairsRejecting": 300,
+          "suppliersChoosing": 0
+        },
+        {
+          "a": 100,
+          "b": 650,
+          "pairsRejecting": 299,
+          "suppliersChoosing": 1
+        },
+        {
+          "a": 100,
+          "b": 800,
+          "pairsRejecting": 210,
+          "suppliersChoosing": 66
+        },
+        {
+          "a": 100,
+          "b": 1100,
+          "pairsRejecting": 66,
+          "suppliersChoosing": 53
+        },
+        {
+          "a": 650,
+          "b": 100,
+          "pairsRejecting": 300,
+          "suppliersChoosing": 0
+        },
+        {
+          "a": 650,
+          "b": 650,
+          "pairsRejecting": 115,
+          "suppliersChoosing": 11
+        },
+        {
+          "a": 650,
+          "b": 800,
+          "pairsRejecting": 85,
+          "suppliersChoosing": 13
+        },
+        {
+          "a": 650,
+          "b": 1100,
+          "pairsRejecting": 35,
+          "suppliersChoosing": 2
+        },
+        {
+          "a": 800,
+          "b": 100,
+          "pairsRejecting": 213,
+          "suppliersChoosing": 69
+        },
+        {
+          "a": 800,
+          "b": 650,
+          "pairsRejecting": 76,
+          "suppliersChoosing": 13
+        },
+        {
+          "a": 800,
+          "b": 800,
+          "pairsRejecting": 49,
+          "suppliersChoosing": 16
+        },
+        {
+          "a": 800,
+          "b": 1100,
+          "pairsRejecting": 22,
+          "suppliersChoosing": 3
+        },
+        {
+          "a": 1100,
+          "b": 100,
+          "pairsRejecting": 65,
+          "suppliersChoosing": 47
+        },
+        {
+          "a": 1100,
+          "b": 650,
+          "pairsRejecting": 33,
+          "suppliersChoosing": 4
+        },
+        {
+          "a": 1100,
+          "b": 800,
+          "pairsRejecting": 28,
+          "suppliersChoosing": 2
+        }
+      ]
+    },
+    {
+      "pact": "optional",
+      "sharePercent": 30,
+      "pactActive": 79,
+      "pairsRejectingOwn": 0,
+      "pairsRejectingAll": 0,
+      "rejectionPercent": {
+        "targeted": 22.666666666666668,
+        "uniform": 41.51111111111111,
+        "swapped": 44.87068004459309,
+        "own": 0
+      },
+      "byOffer": [
+        {
+          "a": 100,
+          "b": 100,
+          "pairsRejecting": 300,
+          "suppliersChoosing": 0
+        },
+        {
+          "a": 100,
+          "b": 650,
+          "pairsRejecting": 300,
+          "suppliersChoosing": 0
+        },
+        {
+          "a": 100,
+          "b": 800,
+          "pairsRejecting": 207,
+          "suppliersChoosing": 73
+        },
+        {
+          "a": 100,
+          "b": 1100,
+          "pairsRejecting": 66,
+          "suppliersChoosing": 54
+        },
+        {
+          "a": 650,
+          "b": 100,
+          "pairsRejecting": 299,
+          "suppliersChoosing": 1
+        },
+        {
+          "a": 650,
+          "b": 650,
+          "pairsRejecting": 113,
+          "suppliersChoosing": 10
+        },
+        {
+          "a": 650,
+          "b": 800,
+          "pairsRejecting": 86,
+          "suppliersChoosing": 15
+        },
+        {
+          "a": 650,
+          "b": 1100,
+          "pairsRejecting": 36,
+          "suppliersChoosing": 1
+        },
+        {
+          "a": 800,
+          "b": 100,
+          "pairsRejecting": 205,
+          "suppliersChoosing": 67
+        },
+        {
+          "a": 800,
+          "b": 650,
+          "pairsRejecting": 68,
+          "suppliersChoosing": 22
+        },
+        {
+          "a": 800,
+          "b": 800,
+          "pairsRejecting": 40,
+          "suppliersChoosing": 9
+        },
+        {
+          "a": 800,
+          "b": 1100,
+          "pairsRejecting": 27,
+          "suppliersChoosing": 2
+        },
+        {
+          "a": 1100,
+          "b": 100,
+          "pairsRejecting": 70,
+          "suppliersChoosing": 45
+        },
+        {
+          "a": 1100,
+          "b": 650,
+          "pairsRejecting": 25,
+          "suppliersChoosing": 1
+        },
+        {
+          "a": 1100,
+          "b": 800,
+          "pairsRejecting": 26,
+          "suppliersChoosing": 0
+        }
+      ]
+    },
+    {
+      "pact": "optional",
+      "sharePercent": 25,
+      "pactActive": 68,
+      "pairsRejectingOwn": 0,
+      "pairsRejectingAll": 0,
+      "rejectionPercent": {
+        "targeted": 15,
+        "uniform": 40.15555555555556,
+        "swapped": 42.8974358974359,
+        "own": 0
+      },
+      "byOffer": [
+        {
+          "a": 100,
+          "b": 100,
+          "pairsRejecting": 300,
+          "suppliersChoosing": 0
+        },
+        {
+          "a": 100,
+          "b": 650,
+          "pairsRejecting": 300,
+          "suppliersChoosing": 0
+        },
+        {
+          "a": 100,
+          "b": 800,
+          "pairsRejecting": 214,
+          "suppliersChoosing": 61
+        },
+        {
+          "a": 100,
+          "b": 1100,
+          "pairsRejecting": 48,
+          "suppliersChoosing": 60
+        },
+        {
+          "a": 650,
+          "b": 100,
+          "pairsRejecting": 299,
+          "suppliersChoosing": 1
+        },
+        {
+          "a": 650,
+          "b": 650,
+          "pairsRejecting": 107,
+          "suppliersChoosing": 8
+        },
+        {
+          "a": 650,
+          "b": 800,
+          "pairsRejecting": 81,
+          "suppliersChoosing": 10
+        },
+        {
+          "a": 650,
+          "b": 1100,
+          "pairsRejecting": 30,
+          "suppliersChoosing": 0
+        },
+        {
+          "a": 800,
+          "b": 100,
+          "pairsRejecting": 213,
+          "suppliersChoosing": 66
+        },
+        {
+          "a": 800,
+          "b": 650,
+          "pairsRejecting": 60,
+          "suppliersChoosing": 13
+        },
+        {
+          "a": 800,
+          "b": 800,
+          "pairsRejecting": 50,
+          "suppliersChoosing": 2
+        },
+        {
+          "a": 800,
+          "b": 1100,
+          "pairsRejecting": 19,
+          "suppliersChoosing": 0
+        },
+        {
+          "a": 1100,
+          "b": 100,
+          "pairsRejecting": 42,
+          "suppliersChoosing": 77
+        },
+        {
+          "a": 1100,
+          "b": 650,
+          "pairsRejecting": 27,
+          "suppliersChoosing": 2
+        },
+        {
+          "a": 1100,
+          "b": 800,
+          "pairsRejecting": 17,
+          "suppliersChoosing": 0
+        }
+      ]
+    },
+    {
+      "pact": "optional",
+      "sharePercent": 20,
+      "pactActive": 73,
+      "pairsRejectingOwn": 0,
+      "pairsRejectingAll": 0,
+      "rejectionPercent": {
+        "targeted": 9.5,
+        "uniform": 38.37777777777778,
+        "swapped": 40.088071348940915,
+        "own": 0
+      },
+      "byOffer": [
+        {
+          "a": 100,
+          "b": 100,
+          "pairsRejecting": 300,
+          "suppliersChoosing": 0
+        },
+        {
+          "a": 100,
+          "b": 650,
+          "pairsRejecting": 299,
+          "suppliersChoosing": 1
+        },
+        {
+          "a": 100,
+          "b": 800,
+          "pairsRejecting": 212,
+          "suppliersChoosing": 70
+        },
+        {
+          "a": 100,
+          "b": 1100,
+          "pairsRejecting": 30,
+          "suppliersChoosing": 77
+        },
+        {
+          "a": 650,
+          "b": 100,
+          "pairsRejecting": 299,
+          "suppliersChoosing": 1
+        },
+        {
+          "a": 650,
+          "b": 650,
+          "pairsRejecting": 94,
+          "suppliersChoosing": 2
+        },
+        {
+          "a": 650,
+          "b": 800,
+          "pairsRejecting": 69,
+          "suppliersChoosing": 6
+        },
+        {
+          "a": 650,
+          "b": 1100,
+          "pairsRejecting": 23,
+          "suppliersChoosing": 0
+        },
+        {
+          "a": 800,
+          "b": 100,
+          "pairsRejecting": 216,
+          "suppliersChoosing": 60
+        },
+        {
+          "a": 800,
+          "b": 650,
+          "pairsRejecting": 55,
+          "suppliersChoosing": 2
+        },
+        {
+          "a": 800,
+          "b": 800,
+          "pairsRejecting": 43,
+          "suppliersChoosing": 2
+        },
+        {
+          "a": 800,
+          "b": 1100,
+          "pairsRejecting": 17,
+          "suppliersChoosing": 0
+        },
+        {
+          "a": 1100,
+          "b": 100,
+          "pairsRejecting": 27,
+          "suppliersChoosing": 79
+        },
+        {
+          "a": 1100,
+          "b": 650,
+          "pairsRejecting": 22,
+          "suppliersChoosing": 0
+        },
+        {
+          "a": 1100,
+          "b": 800,
+          "pairsRejecting": 21,
+          "suppliersChoosing": 0
+        }
+      ]
+    },
+    {
+      "pact": "optional",
+      "sharePercent": 15,
+      "pactActive": 68,
+      "pairsRejectingOwn": 0,
+      "pairsRejectingAll": 0,
+      "rejectionPercent": {
+        "targeted": 9,
+        "uniform": 37.37777777777778,
+        "swapped": 40.240802675585286,
+        "own": 0
+      },
+      "byOffer": [
+        {
+          "a": 100,
+          "b": 100,
+          "pairsRejecting": 300,
+          "suppliersChoosing": 0
+        },
+        {
+          "a": 100,
+          "b": 650,
+          "pairsRejecting": 300,
+          "suppliersChoosing": 0
+        },
+        {
+          "a": 100,
+          "b": 800,
+          "pairsRejecting": 217,
+          "suppliersChoosing": 58
+        },
+        {
+          "a": 100,
+          "b": 1100,
+          "pairsRejecting": 22,
+          "suppliersChoosing": 89
+        },
+        {
+          "a": 650,
+          "b": 100,
+          "pairsRejecting": 299,
+          "suppliersChoosing": 1
+        },
+        {
+          "a": 650,
+          "b": 650,
+          "pairsRejecting": 92,
+          "suppliersChoosing": 3
+        },
+        {
+          "a": 650,
+          "b": 800,
+          "pairsRejecting": 54,
+          "suppliersChoosing": 2
+        },
+        {
+          "a": 650,
+          "b": 1100,
+          "pairsRejecting": 20,
+          "suppliersChoosing": 0
+        },
+        {
+          "a": 800,
+          "b": 100,
+          "pairsRejecting": 205,
+          "suppliersChoosing": 74
+        },
+        {
+          "a": 800,
+          "b": 650,
+          "pairsRejecting": 43,
+          "suppliersChoosing": 4
+        },
+        {
+          "a": 800,
+          "b": 800,
+          "pairsRejecting": 43,
+          "suppliersChoosing": 0
+        },
+        {
+          "a": 800,
+          "b": 1100,
+          "pairsRejecting": 15,
+          "suppliersChoosing": 0
+        },
+        {
+          "a": 1100,
+          "b": 100,
+          "pairsRejecting": 32,
+          "suppliersChoosing": 69
+        },
+        {
+          "a": 1100,
+          "b": 650,
+          "pairsRejecting": 21,
+          "suppliersChoosing": 0
+        },
+        {
+          "a": 1100,
+          "b": 800,
+          "pairsRejecting": 19,
+          "suppliersChoosing": 0
+        }
+      ]
+    },
+    {
+      "pact": "optional",
+      "sharePercent": 10,
+      "pactActive": 57,
+      "pairsRejectingOwn": 0,
+      "pairsRejectingAll": 0,
+      "rejectionPercent": {
+        "targeted": 4.833333333333333,
+        "uniform": 35.17777777777778,
+        "swapped": 38.99219620958751,
+        "own": 0
+      },
+      "byOffer": [
+        {
+          "a": 100,
+          "b": 100,
+          "pairsRejecting": 300,
+          "suppliersChoosing": 0
+        },
+        {
+          "a": 100,
+          "b": 650,
+          "pairsRejecting": 295,
+          "suppliersChoosing": 4
+        },
+        {
+          "a": 100,
+          "b": 800,
+          "pairsRejecting": 195,
+          "suppliersChoosing": 70
+        },
+        {
+          "a": 100,
+          "b": 1100,
+          "pairsRejecting": 16,
+          "suppliersChoosing": 60
+        },
+        {
+          "a": 650,
+          "b": 100,
+          "pairsRejecting": 298,
+          "suppliersChoosing": 1
+        },
+        {
+          "a": 650,
+          "b": 650,
+          "pairsRejecting": 85,
+          "suppliersChoosing": 1
+        },
+        {
+          "a": 650,
+          "b": 800,
+          "pairsRejecting": 68,
+          "suppliersChoosing": 0
+        },
+        {
+          "a": 650,
+          "b": 1100,
+          "pairsRejecting": 14,
+          "suppliersChoosing": 0
+        },
+        {
+          "a": 800,
+          "b": 100,
+          "pairsRejecting": 186,
+          "suppliersChoosing": 86
+        },
+        {
+          "a": 800,
+          "b": 650,
+          "pairsRejecting": 35,
+          "suppliersChoosing": 0
+        },
+        {
+          "a": 800,
+          "b": 800,
+          "pairsRejecting": 40,
+          "suppliersChoosing": 0
+        },
+        {
+          "a": 800,
+          "b": 1100,
+          "pairsRejecting": 14,
+          "suppliersChoosing": 0
+        },
+        {
+          "a": 1100,
+          "b": 100,
+          "pairsRejecting": 13,
+          "suppliersChoosing": 78
+        },
+        {
+          "a": 1100,
+          "b": 650,
+          "pairsRejecting": 8,
+          "suppliersChoosing": 0
+        },
+        {
+          "a": 1100,
+          "b": 800,
+          "pairsRejecting": 16,
+          "suppliersChoosing": 0
+        }
+      ]
+    },
+    {
+      "pact": "optional",
+      "sharePercent": 5,
+      "pactActive": 45,
+      "pairsRejectingOwn": 0,
+      "pairsRejectingAll": 0,
+      "rejectionPercent": {
+        "targeted": 3.1666666666666665,
+        "uniform": 33.93333333333333,
+        "swapped": 42.50501672240803,
+        "own": 0
+      },
+      "byOffer": [
+        {
+          "a": 100,
+          "b": 100,
+          "pairsRejecting": 300,
+          "suppliersChoosing": 0
+        },
+        {
+          "a": 100,
+          "b": 650,
+          "pairsRejecting": 297,
+          "suppliersChoosing": 2
+        },
+        {
+          "a": 100,
+          "b": 800,
+          "pairsRejecting": 181,
+          "suppliersChoosing": 89
+        },
+        {
+          "a": 100,
+          "b": 1100,
+          "pairsRejecting": 10,
+          "suppliersChoosing": 53
+        },
+        {
+          "a": 650,
+          "b": 100,
+          "pairsRejecting": 294,
+          "suppliersChoosing": 4
+        },
+        {
+          "a": 650,
+          "b": 650,
+          "pairsRejecting": 81,
+          "suppliersChoosing": 4
+        },
+        {
+          "a": 650,
+          "b": 800,
+          "pairsRejecting": 58,
+          "suppliersChoosing": 0
+        },
+        {
+          "a": 650,
+          "b": 1100,
+          "pairsRejecting": 12,
+          "suppliersChoosing": 0
+        },
+        {
+          "a": 800,
+          "b": 100,
+          "pairsRejecting": 191,
+          "suppliersChoosing": 82
+        },
+        {
+          "a": 800,
+          "b": 650,
+          "pairsRejecting": 34,
+          "suppliersChoosing": 0
+        },
+        {
+          "a": 800,
+          "b": 800,
+          "pairsRejecting": 40,
+          "suppliersChoosing": 0
+        },
+        {
+          "a": 800,
+          "b": 1100,
+          "pairsRejecting": 6,
+          "suppliersChoosing": 0
+        },
+        {
+          "a": 1100,
+          "b": 100,
+          "pairsRejecting": 9,
+          "suppliersChoosing": 66
+        },
+        {
+          "a": 1100,
+          "b": 650,
+          "pairsRejecting": 5,
+          "suppliersChoosing": 0
+        },
+        {
+          "a": 1100,
+          "b": 800,
+          "pairsRejecting": 9,
+          "suppliersChoosing": 0
+        }
+      ]
+    },
+    {
+      "pact": "optional",
+      "sharePercent": 0,
+      "pactActive": 32,
+      "pairsRejectingOwn": 0,
+      "pairsRejectingAll": 0,
+      "rejectionPercent": {
+        "targeted": 2,
+        "uniform": 32.333333333333336,
+        "swapped": 40.549609810479375,
+        "own": 0
+      },
+      "byOffer": [
+        {
+          "a": 100,
+          "b": 100,
+          "pairsRejecting": 300,
+          "suppliersChoosing": 0
+        },
+        {
+          "a": 100,
+          "b": 650,
+          "pairsRejecting": 295,
+          "suppliersChoosing": 4
+        },
+        {
+          "a": 100,
+          "b": 800,
+          "pairsRejecting": 160,
+          "suppliersChoosing": 104
+        },
+        {
+          "a": 100,
+          "b": 1100,
+          "pairsRejecting": 5,
+          "suppliersChoosing": 63
+        },
+        {
+          "a": 650,
+          "b": 100,
+          "pairsRejecting": 296,
+          "suppliersChoosing": 2
+        },
+        {
+          "a": 650,
+          "b": 650,
+          "pairsRejecting": 72,
+          "suppliersChoosing": 0
+        },
+        {
+          "a": 650,
+          "b": 800,
+          "pairsRejecting": 44,
+          "suppliersChoosing": 0
+        },
+        {
+          "a": 650,
+          "b": 1100,
+          "pairsRejecting": 5,
+          "suppliersChoosing": 0
+        },
+        {
+          "a": 800,
+          "b": 100,
+          "pairsRejecting": 180,
+          "suppliersChoosing": 85
+        },
+        {
+          "a": 800,
+          "b": 650,
+          "pairsRejecting": 50,
+          "suppliersChoosing": 0
+        },
+        {
+          "a": 800,
+          "b": 800,
+          "pairsRejecting": 26,
+          "suppliersChoosing": 0
+        },
+        {
+          "a": 800,
+          "b": 1100,
+          "pairsRejecting": 3,
+          "suppliersChoosing": 0
+        },
+        {
+          "a": 1100,
+          "b": 100,
+          "pairsRejecting": 7,
+          "suppliersChoosing": 42
+        },
+        {
+          "a": 1100,
+          "b": 650,
+          "pairsRejecting": 6,
+          "suppliersChoosing": 0
+        },
+        {
+          "a": 1100,
+          "b": 800,
+          "pairsRejecting": 6,
+          "suppliersChoosing": 0
+        }
+      ]
+    }
+  ]
+}
