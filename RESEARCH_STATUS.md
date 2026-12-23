@@ -1,6 +1,6 @@
 # Research status
 
-2026-12-23 11:55 UTC · **M5 · selecting and implementing the feedback intervention**
+2026-12-23 12:03 UTC · **M5 · prospective protocol v1, awaiting verified publication**
 
 ## Question and hypotheses
 
@@ -8,16 +8,16 @@ Which part of training makes feedback more valuable under fixed assignment than 
 
 ## Verified evidence
 
-M4 is complete. All 1,000 blocks, 1,320 series and the alternate worker reconstruction agree. [Release](https://github.com/ReloadLightly/divide-and-rule/releases/tag/m4-v1.0) tag `d19664e` and three uploaded digests verified. M4 corrected the interpretation of visit totals. More early exposure can lead to fewer total visits. The new [theory](docs/lab/experience.md) motivates balancing opportunities for joint exploration.
+M4 [release](https://github.com/ReloadLightly/divide-and-rule/releases/tag/m4-v1.0) verified. All 1,764 endpoints agree for 64 M5 development blocks. Independent from-zero replay of a complete pilot block, role-switch, identity, prefix isolation, seed and recovery tests passed. See the [design and competing predictions](docs/lab/m5_protocol.md).
 
 ## Execution
 
-M5 production 0 blocks. Sample size and runtime await disjoint development benchmarks. M6 awaits M5. No active jobs.
+Production 0/2,000. Projected 0.16-point primary half-width. About 6–12 minutes for generation on three workers, plus sealing, analysis and 40–90 minutes for full scalar replay. No M6 data.
 
 ## Obstacles
 
-M4's tied first trial and selected offers limit transport. M5 will use an unrestricted menu and matched populations. Carryover can persist indefinitely, so retain the full state across switches.
+No current blocker. Switching leaves learned values intact. The matched exploration calculation balances a reference probability, not realized visits.
 
 ## Next steps and recovery
 
-Implement all feedback histories across three epochs and both assignment regimes. Verify the exposure and prefix identities and original-learner endpoints. Pilot, specify and publish before production. Resume with `.venv/bin/python -m lab status` and [the operating guide](docs/lab/operations.md).
+Verify remote main and peeled `m5-protocol-v1` match. Only then execute `.venv/bin/python -u -m lab resume m5 --workers 3`. Monitor progress only until publication of the complete training seal. Publish scoring and independent audit separately. See [operations](docs/lab/operations.md).

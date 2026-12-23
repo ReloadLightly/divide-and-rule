@@ -1,5 +1,5 @@
 {
-  "frontier": "Does feedback during the middle of training outweigh equally long and nearly exploration-matched feedback at the edges?",
+  "frontier": "Which feedback epochs create the fixed-assignment advantage on a natural menu?",
   "studies": [
     {
       "id": "m1",
@@ -93,7 +93,7 @@
     {
       "id": "m5",
       "parent": "m4",
-      "status": "design",
+      "status": "prospective",
       "question": "When does the causal link from buyer responses back to offer selection create the fixed-training advantage?",
       "hypothesis": "H7 predicts a larger fixed-minus-rotating panel gap with own feedback in the middle half than in the outer halves combined.",
       "alternatives": [
@@ -106,7 +106,11 @@
         "docs/m3_retrospective.md",
         "docs/lab/m4_report.md",
         "docs/lab/experience.md"
-      ]
+      ],
+      "tag": "m5-protocol-v1",
+      "protocol": "docs/lab/m5_protocol.md",
+      "estimand": "gap/mid-outer/panel",
+      "limit": "The reference opportunity is based on both strictly favoring signing. Carryover and differences in single-agent exploration remain. Routing affects cohorts together."
     }
   ],
   "methods": "docs/lab/method.md",

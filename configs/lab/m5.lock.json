@@ -1,0 +1,38 @@
+{
+  "files": {
+    "configs/lab/m5.json": "b92d35dcaa656a732c9ddb47ed20c915703de998bc1f7c4dcceb04726ae5e615",
+    "configs/lab/m5.pilot.csv": "2747ae132fef40ad5140d1a1f8af212332e36eaa429abc631e55961112162fa5",
+    "divide_rule/game.py": "e1e792458ed08333d7b14912908c3ec925a288503ec088fa1007275239dee6e6",
+    "divide_rule/learning.py": "3d93797d51ca3bb993e01cbd0fea0ede430d70439ac4fd0c45995fb008ca223d",
+    "divide_rule/m3_engine.js": "610736695aa5c8d117f5154118d9aee744a2b373de8133843b4fb19b778d6afd",
+    "docs/lab/m5_protocol.md": "c415ad9a4a9da3818cc8d8658aef07798fb921c5b222e99640ebc99ae6fea069",
+    "docs/lab/method.md": "211bda110b386299784fe3e62cd52894d87816e12e1b870fc214e15a5849882b",
+    "lab/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "lab/archive.py": "0704834c551ff4a70ddf24cc740d4dbd04c56bd33aa88be66eff9f377cf66bfa",
+    "lab/audit.py": "3551321d465c1bf0a69473806107e1b863138d8bfffdde4a961f1b8a6928329d",
+    "lab/check_m5.py": "60eda2a07af1fb0f85b058500788835a8bfd3e3b115110e2802ca14d6a3e1412",
+    "lab/inference.py": "44c090083f1f36eec12b86f95c917c8cb97bd13409c583df66a09cc7c30caefe",
+    "lab/kernel.js": "437f4eb236bd65942d5b57a5f295c3958aff586709638f92245a1aa779c0dc3a",
+    "lab/m5.js": "7a25908d123a8562d78949f522a6d784ea556140f0eac6c328e1d29d1a95d138",
+    "lab/m5.py": "ad946180503ccaf962e49705537a8f0c99fcfec9d5db431a8d905b34f06b4f8d",
+    "lab/reference.py": "a0917cee0c0009e7e6e8c23ed1acc8a5436d6ff601f409fe2957152d545770f2",
+    "lab/worker.js": "cfd2b2ec76da400ea11252e85b9c58e1287acae7715fd3714f6a619d10e140ca",
+    "requirements.txt": "2d2f33e661e14393a0a855969ca7b1d3ecb3765c7906c86a40285253fe53d9a1",
+    "tests/test_lab_m5.py": "4cdd4c5e71c3a956f1033940513951cf1290391e0e2dc6c6a714e80c6ca36247"
+  },
+  "reserved": [
+    [
+      500000000,
+      516384000
+    ],
+    [
+      600000000,
+      616384000
+    ],
+    [
+      590000000,
+      590000001
+    ]
+  ],
+  "study": "m5"
+}

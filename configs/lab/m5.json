@@ -1,0 +1,10 @@
+{
+  "id": "m5",
+  "question": "When does linking supplier updates to the buyers' own outcomes create an advantage for fixed assignment?",
+  "primary": "gap/mid-outer/panel", "direction": 1,
+  "blocks": 2000, "seed": 500000000, "bootstrap": 590000000, "draws": 20000,
+  "pairs": 16, "panel": 8, "rounds": 8000, "cuts": [0,1552,5552,8000],
+  "sources": ["lab/reference.py","lab/check_m5.py","lab/audit.py","tests/test_lab_m5.py"],
+  "arms": ["F000","F001","F010","F011","F100","F101","F110","F111",
+           "R000","R001","R010","R011","R100","R101","R110","R111"]
+}
